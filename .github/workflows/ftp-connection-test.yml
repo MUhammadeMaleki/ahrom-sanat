@@ -1,0 +1,53 @@
+name: FTP connection test
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-ftp-upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Create harmless test marker
+        shell: bash
+        run: |
+          printf 'Ahrom Sanat FTP test\nRun: %s\n' "$GITHUB_RUN_ID" > ftp-test.txt
+
+      - name: Upload test marker
+        shell: bash
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_PORT: ${{ secrets.FTP_PORT }}
+          FTP_SERVER_DIR: ${{ secrets.FTP_SERVER_DIR }}
+        run: |
+          set -euo pipefail
+
+          for required in FTP_SERVER FTP_USERNAME FTP_PASSWORD FTP_PORT FTP_SERVER_DIR; do
+            if [ -z "${!required:-}" ]; then
+              echo "Required secret is missing: $required"
+              exit 1
+            fi
+          done
+
+          target_dir="${FTP_SERVER_DIR%/}"
+          target_url="ftp://${FTP_SERVER}:${FTP_PORT}${target_dir}/_ahrom-sanat-ftp-test.txt"
+
+          curl \
+            --fail \
+            --show-error \
+            --silent \
+            --ftp-create-dirs \
+            --connect-timeout 15 \
+            --max-time 60 \
+            --user "${FTP_USERNAME}:${FTP_PASSWORD}" \
+            --upload-file ftp-test.txt \
+            "$target_url"
+
+          echo "FTP connection and test upload succeeded."
+
