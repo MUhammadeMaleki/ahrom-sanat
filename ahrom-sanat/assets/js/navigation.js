@@ -63,8 +63,11 @@
   });
   document.addEventListener('click', event => {
     if (header.contains(event.target)) return;
+    const focused = toggles.find(button => button.parentElement.contains(document.activeElement));
+    const focusInNav = nav.contains(document.activeElement);
     closeSubmenus();
-    if (!desktop.matches) setMenu(false);
+    if (!desktop.matches) setMenu(false, focusInNav);
+    else if (focused) focused.focus();
   });
   const reset = () => setMenu(false);
   if (desktop.addEventListener) desktop.addEventListener('change', reset);

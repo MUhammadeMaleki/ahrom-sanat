@@ -48,7 +48,7 @@ jobs:
         run: |
           set -euo pipefail
           curl --fail --silent --show-error --location https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar -o "$RUNNER_TEMP/wp-cli.phar"
-          wp() { php "$RUNNER_TEMP/wp-cli.phar" --path="$RUNNER_TEMP/wp-test" "$@"; }
+          wp() { php "$RUNNER_TEMP/wp-cli.phar" --path="$RUNNER_TEMP/wp-test" --url=http://127.0.0.1:8080 "$@"; }
           wp core download --locale=en_US
           wp config create --dbname=wordpress_test --dbuser=root --dbpass=runner-only-password --dbhost=127.0.0.1:3306
           wp core install --url=http://127.0.0.1:8080 --title='Theme validation' --admin_user=runner_admin --admin_password="$(openssl rand -hex 24)" --admin_email=test@example.invalid --skip-email

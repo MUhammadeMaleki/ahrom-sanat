@@ -19,6 +19,7 @@ uploads/
 *.tar.gz
 tmp/
 .tmp/
+test-results/
 
 # IDE and OS metadata
 .idea/

@@ -93,7 +93,7 @@ function ahrom_sanat_header_fallback( $args = array() ) {
 	$items = array(
 		array( __( 'صفحه اصلی', 'ahrom-sanat' ), home_url( '/' ), is_front_page() ),
 		array( __( 'خدمات', 'ahrom-sanat' ), home_url( '/#services' ), is_singular( 'service' ) ),
-		array( __( 'یادداشت', 'ahrom-sanat' ), ahrom_sanat_notes_url(), is_home() || is_singular( 'post' ) || is_category() || is_tag() ),
+		array( __( 'یادداشت', 'ahrom-sanat' ), ahrom_sanat_notes_url(), ( is_home() && ! is_front_page() ) || is_singular( 'post' ) || is_category() || is_tag() ),
 		array( __( 'تماس با ما', 'ahrom-sanat' ), ahrom_sanat_contact_url(), is_page( 'contact' ) || is_page_template( 'page-contact.php' ) ),
 	);
 	echo '<ul id="header-menu" class="header-links">';

@@ -1,5 +1,6 @@
 /* Header dimensions, color and insert silhouette follow the approved previews. */
 .site-header { position: sticky; top: 0; z-index: var(--z-header); background: var(--header-bg); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+#main-content { scroll-margin-block-start: calc(var(--header-height) + 46px); }
 .admin-bar .site-header { top: 32px; }
 .header-inner { max-width: var(--container); margin-inline: auto; padding-inline: var(--spacing-gutter); min-height: var(--header-height); display: flex; align-items: center; justify-content: space-between; gap: 20px; }
 .header-brand { display: flex; align-items: center; gap: 12px; font-size: 16px; font-weight: 900; color: var(--ink); text-decoration: none; flex-shrink: 0; }
