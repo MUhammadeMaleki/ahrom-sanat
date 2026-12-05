@@ -17,7 +17,7 @@ npm ci
 npm run build
 ```
 
-برای بازسازی خودکار هنگام تغییر PHP یا JavaScript، `npm run dev` را اجرا کنید. ورودی `assets/tailwind/input.css` و خروجی فشرده `assets/css/tailwind.css` است. Tailwind 4 با تنظیم CSS-first استفاده می‌شود؛ توکن‌ها در تسک ۰۷ به همین ورودی اضافه خواهند شد و فایل config جاوااسکریپتی جدا لازم نیست.
+برای بازسازی خودکار هنگام تغییر PHP یا JavaScript، `npm run dev` را اجرا کنید. ورودی `assets/tailwind/input.css` و خروجی فشرده `assets/css/tailwind.css` است. Tailwind 4 با تنظیم CSS-first استفاده می‌شود؛ توکن‌ها در `assets/tailwind/tokens.css` تعریف شده‌اند و فایل config جاوااسکریپتی جدا لازم نیست. راهنمای نام‌ها و استفاده در `docs/design-tokens.md` ریشه مخزن قرار دارد.
 
 اسکن فقط فایل‌های PHP قالب و JavaScript داخل `assets/js` را پوشش می‌دهد؛ HTMLهای مرجع ریشه وارد خروجی نمی‌شوند. نام کلاس‌ها را کامل بنویسید (مثلاً `grid-cols-3`) و در PHP با الحاق رشته نسازید، تا Tailwind بتواند آن‌ها را تشخیص دهد.
 

@@ -1,0 +1,81 @@
+/* Canonical values from the approved HTML previews. Keep available for modular CSS. */
+@theme static {
+  --color-bg: #eef2f3;
+  --color-bg-alt: #e3eaec;
+  --color-surface: #ffffff;
+  --color-ink: #0e171d;
+  --color-ink-soft: #2b3c46;
+  --color-muted: #566b77;
+  --color-petrol: #007a87;
+  --color-petrol-dark: #005862;
+  --color-on-petrol: #ffffff;
+  --color-petrol-glow: rgba(0, 122, 135, 0.14);
+  --color-line: rgba(14, 23, 29, 0.13);
+  --color-line-strong: rgba(0, 122, 135, 0.32);
+  --color-header: rgba(238, 242, 243, 0.92);
+  --color-night: #0a1419;
+
+  --font-sans: 'Anjoman', 'Vazirmatn', 'Segoe UI', Tahoma, sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  --text-body: 1rem;
+  --text-body--line-height: 1.85;
+  --text-label: 0.875rem;
+  --text-label--line-height: 1.6;
+  --text-meta: 0.75rem;
+  --text-meta--line-height: 1.6;
+  --text-section: clamp(1.5rem, 3.2vw, 2.375rem);
+  --text-section--line-height: 1.25;
+  --text-hero: clamp(1.875rem, 3.8vw, 3rem);
+  --text-hero--line-height: 1.25;
+
+  --spacing: 0.25rem;
+  --spacing-gutter: 2rem;
+  --spacing-gutter-mobile: 1.25rem;
+  --container-site: 80rem;
+
+  /* Match the previews' 700px and 1024px transitions (at a 16px root). */
+  --breakpoint-*: initial;
+  --breakpoint-tablet: 43.75rem;
+  --breakpoint-desktop: 64rem;
+
+  --shadow-menu: 0 14px 30px rgba(14, 23, 29, 0.12);
+  --shadow-media: 0 22px 44px rgba(14, 23, 29, 0.16);
+  --shadow-plaque: 0 12px 28px rgba(14, 23, 29, 0.12);
+  --shadow-department: 0 16px 34px rgba(14, 23, 29, 0.08);
+}
+
+:root {
+  /* Aliases let page-level CSS retain the reference vocabulary. */
+  --bg: var(--color-bg);
+  --bg-alt: var(--color-bg-alt);
+  --surface: var(--color-surface);
+  --ink: var(--color-ink);
+  --ink-soft: var(--color-ink-soft);
+  --muted: var(--color-muted);
+  --accent: var(--color-petrol);
+  --accent-dark: var(--color-petrol-dark);
+  --accent-ink: var(--color-on-petrol);
+  --accent-glow: var(--color-petrol-glow);
+  --line: var(--color-line);
+  --line-strong: var(--color-line-strong);
+  --header-bg: var(--color-header);
+  --container: var(--container-site);
+  --mono: var(--font-mono);
+  --header-height: 4.75rem;
+  --z-header: 60;
+  --duration-ui: 200ms;
+
+  /* Physical corner directions are intentional in the RTL reference layouts. */
+  --clip-button: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+  --clip-button-outline: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  --clip-label: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+  --clip-cnmg: polygon(5% 0%, 96% 2%, 100% 10%, 95% 98%, 4% 96%, 0% 88%);
+  --clip-metric: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
+  --clip-about: polygon(0 0, calc(100% - 32px) 0, 100% 32px, 100% 100%, 32px 100%, 0 calc(100% - 32px));
+  --clip-department: polygon(0 0, calc(100% - 24px) 0, 100% 24px, 100% 100%, 0 100%);
+  --clip-department-reverse: polygon(24px 0, 100% 0, 100% calc(100% - 24px), calc(100% - 24px) 100%, 0 100%, 0 24px);
+  --clip-project-card: polygon(22px 0, 100% 0, 100% 100%, 0 100%, 0 22px);
+  --clip-article-media: polygon(32px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 32px), calc(100% - 32px) 100%, 10px 100%, 0 calc(100% - 10px), 0 32px);
+  --clip-project-media: polygon(36px 0, calc(100% - 12px) 0, 100% 12px, 100% calc(100% - 36px), calc(100% - 36px) 100%, 12px 100%, 0 calc(100% - 12px), 0 36px);
+  --clip-photo-cta: polygon(34px 0, 100% 0, 100% calc(100% - 34px), calc(100% - 34px) 100%, 0 100%, 0 34px);
+}
