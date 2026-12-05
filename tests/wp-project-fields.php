@@ -10,7 +10,7 @@ function ahrom_project_assert( $condition, $message ) {
 	}
 }
 $schema = json_decode( file_get_contents( get_template_directory() . '/acf-json/group_ahrom_project.json' ), true );
-$expected = array( 'project_code', 'project_category_label', 'project_material', 'project_tolerance', 'project_duration', 'project_quantity', 'project_qc_cert', 'project_status', 'project_gallery', 'project_video_poster', 'project_video_url', 'project_input_narrative', 'project_output_narrative', 'project_before_img', 'project_after_img', 'project_outcomes' );
+$expected = array( 'project_code', 'project_category_label', 'project_material', 'project_tolerance', 'project_duration', 'project_quantity', 'project_qc_cert', 'project_status', 'project_gallery', 'project_video_poster', 'project_video_url', 'project_input_narrative', 'project_output_narrative', 'project_before_img', 'project_after_img', 'project_outcomes', 'project_card_metric_label', 'project_card_metric_value' );
 ahrom_project_assert( $expected === array_column( $schema['fields'], 'name' ), 'Project field names/order changed.' );
 ahrom_project_assert( 'project' === $schema['location'][0][0]['value'], 'Wrong project group location.' );
 ahrom_project_assert( ! empty( $schema['show_in_rest'] ), 'Project REST fields disabled.' );

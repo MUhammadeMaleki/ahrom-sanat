@@ -169,6 +169,22 @@
                     "required": 0
                 }
             ]
+        },
+        {
+            "key": "field_ahrom_project_card_metric_label",
+            "label": "عنوان شاخص کارت منتخب",
+            "name": "project_card_metric_label",
+            "type": "text",
+            "required": 0,
+            "instructions": "اختیاری؛ مانند سختی سطح. فقط همراه مقدار نمایش داده می‌شود. در نبود جفت کامل، تلرانس یا تیراژ یا کنترل کیفیت موجود استفاده می‌شود."
+        },
+        {
+            "key": "field_ahrom_project_card_metric_value",
+            "label": "مقدار شاخص کارت منتخب",
+            "name": "project_card_metric_value",
+            "type": "text",
+            "required": 0,
+            "instructions": "فقط مقدار واقعی و تأییدشده؛ مقدار نمونه پیش‌فرض ندارد."
         }
     ],
     "location": [
@@ -188,5 +204,5 @@
     "active": true,
     "description": "فیلدهای پروژه مطابق Tech Design؛ گالری و دستاوردها به ACF Pro وابسته‌اند.",
     "show_in_rest": 1,
-    "modified": 1796486403
+    "modified": 1796486408
 }

@@ -68,6 +68,7 @@ jobs:
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-service-fields.php"
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-footer.php"
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-components.php"
+          wp eval-file "$GITHUB_WORKSPACE/tests/wp-home-projects.php"
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-home-departments.php"
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-home-about.php"
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-home-render.php"
@@ -75,6 +76,7 @@ jobs:
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-acf-json.php"
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-general-settings.php"
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-home-fields.php"
+          wp eval-file "$GITHUB_WORKSPACE/tests/wp-home-projects.php"
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-home-departments.php"
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-home-render.php"
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-article-fields.php"
@@ -105,12 +107,14 @@ jobs:
           cp "$RUNNER_TEMP/wp-test/"home*-ci.html test-results/
           cp "$RUNNER_TEMP/wp-test/"about*-ci.html test-results/
           cp "$RUNNER_TEMP/wp-test/"departments*-ci.html test-results/
+          cp "$RUNNER_TEMP/wp-test/"projects*-ci.html test-results/
           node tests/header-browser.cjs
           node tests/footer-browser.cjs
           node tests/components-browser.cjs
           node tests/home-browser.cjs
           node tests/about-browser.cjs
           node tests/departments-browser.cjs
+          node tests/projects-browser.cjs
       - name: Save header browser screenshots
         if: always()
         uses: actions/upload-artifact@v4
@@ -123,6 +127,7 @@ jobs:
             test-results/home-*
             test-results/about-*
             test-results/departments-*
+            test-results/projects-*
           if-no-files-found: ignore
       - name: Upload only theme files over FTP
         env:
