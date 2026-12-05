@@ -52,7 +52,9 @@ try {
 	}
 	wp_update_post( array( 'ID' => $service, 'post_status' => 'publish', 'post_password' => 'ci-password' ) );
 	ahrom_service_assert( ! ahrom_sanat_is_service_ready( $service ), 'Password-protected service became ready.' );
-	wp_update_post( array( 'ID' => $service, 'post_password' => '', 'post_title' => '' ) );
+	// Keep native content nonempty: WordPress rejects an update with title/content/excerpt all empty.
+	$result = wp_update_post( array( 'ID' => $service, 'post_password' => '', 'post_title' => '', 'post_content' => '<p>متن تست عنوان خالی</p>' ), true );
+	ahrom_service_assert( ! is_wp_error( $result ) && '' === get_post( $service )->post_password && '' === get_post( $service )->post_title, 'Untitled fixture did not save independently of password protection.' );
 	ahrom_service_assert( ! ahrom_sanat_is_service_ready( $service ), 'Untitled service became ready.' );
 	wp_update_post( array( 'ID' => $service, 'post_title' => 'CI service', 'post_content' => '<p>متن تأییدشده خدمت</p>' ) );
 	update_field( 'field_ahrom_service_intro', '', $service );
