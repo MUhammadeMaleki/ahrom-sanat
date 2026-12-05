@@ -15,11 +15,15 @@ function ahrom_header_capture() {
 function ahrom_header_fixture( $name ) {
 	$GLOBALS['wp_styles'] = new WP_Styles();
 	$GLOBALS['wp_scripts'] = new WP_Scripts();
+	// WP-CLI is not a normal front-end request; enqueue explicitly for the exported HTML.
+	ahrom_sanat_enqueue_assets();
 	ob_start();
 	load_template( get_template_directory() . '/header.php', false );
 	echo '<main id="main-content" tabindex="-1" style="min-height:1800px;padding:60px 32px"><h1>محیط تست هدر</h1><p>محتوای نمونه فقط برای بررسی فاصله‌ها و رفتار پیمایش.</p><section id="services" style="margin-top:400px">خدمات</section></main>';
 	load_template( get_template_directory() . '/footer.php', false );
-	file_put_contents( ABSPATH . $name . '.html', ob_get_clean() );
+	$html = ob_get_clean();
+	ahrom_header_assert( false !== strpos( $html, '/assets/js/navigation.js' ) && false !== strpos( $html, '/assets/css/header-footer.css' ), 'Exported header fixture is missing its assets.' );
+	file_put_contents( ABSPATH . $name . '.html', $html );
 }
 // All records below remain ONLY inside the disposable installation for browser checks.
 $contact = wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => 'تماس با ما', 'post_name' => 'contact' ) );

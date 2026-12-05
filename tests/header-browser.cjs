@@ -11,6 +11,7 @@ const fs = require('node:fs');
   for (const fixture of ['fallback', 'assigned']) {
     await page.goto(`${root}/header-${fixture}-ci.html`);
     await page.evaluate(() => document.fonts.ready);
+    await page.screenshot({ path: `test-results/header-${fixture}-initial.png` });
     const header = page.locator('.site-header');
     const nav = page.locator('#header-navigation');
     await expect(header).toHaveClass(/is-enhanced/);
