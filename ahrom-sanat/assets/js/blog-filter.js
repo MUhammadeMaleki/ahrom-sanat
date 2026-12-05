@@ -2,7 +2,7 @@
 (() => {
   'use strict';
   const main = document.querySelector('.journal-archive');
-  if (!main || !window.fetch || !window.AbortController || !window.DOMParser || !history.pushState) return;
+  if (!main?.querySelector('#journal-catalog .journal-search') || !window.fetch || !window.AbortController || !window.DOMParser || !history.pushState) return;
   let timer, controller, revision = 0, composing = false;
   const catalog = () => main.querySelector('#journal-catalog');
   const field = () => main.querySelector('#journal-search');
