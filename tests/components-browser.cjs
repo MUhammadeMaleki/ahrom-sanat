@@ -9,6 +9,11 @@ const fs = require('node:fs');
   page.on('pageerror', error => errors.push(error.message));
   await page.goto('http://127.0.0.1:8080/components-ci.html');
   await page.evaluate(() => document.fonts.ready);
+  // Full-page screenshots must include offscreen lazy images, not unloaded placeholders.
+  await page.locator('img').evaluateAll(async images => {
+    images.forEach(image => { image.loading = 'eager'; });
+    await Promise.all(images.map(image => image.decode()));
+  });
   const primary = page.locator('#ci-buttons .as-button--primary').first();
   const outline = page.locator('#ci-buttons .as-button--outline');
   await expect(primary).toHaveCSS('background-color', 'rgb(0, 122, 135)');
