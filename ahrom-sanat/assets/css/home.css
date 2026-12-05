@@ -1,4 +1,5 @@
 /* Homepage sections: geometry, dimensions and breakpoints from the approved home reference. */
+body.home { background-image: url('../images/tool-pattern.svg'); background-size: 180px 180px; background-attachment: fixed; }
 .home-container { max-width: var(--container); margin-inline: auto; padding-inline: var(--spacing-gutter); }
 .home-hero { position: relative; padding: 52px 0 48px; overflow: hidden; }
 .hero-bg-watermark { position: absolute; left: -60px; top: 50%; transform: translateY(-50%); width: 640px; height: 640px; pointer-events: none; z-index: 0; opacity: .55; color: var(--accent); }

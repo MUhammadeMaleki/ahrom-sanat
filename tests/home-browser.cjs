@@ -14,6 +14,7 @@ const fs = require('node:fs');
   await expect(page.locator('h1')).toHaveCount(1);
   await expect(page.locator('main')).toHaveCount(1);
   await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+  await expect(page.locator('body')).toHaveCSS('background-image', /tool-pattern\.svg/);
   await expect(page.locator('h1 span')).toHaveText('ماشین‌کاری سنگین');
   await expect(page.locator('h1 span')).toHaveCSS('color', 'rgb(0, 122, 135)');
   await expect(image).toHaveAttribute('loading', 'eager');
