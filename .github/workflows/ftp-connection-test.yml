@@ -35,19 +35,39 @@ jobs:
             fi
           done
 
+          for text_secret in FTP_SERVER FTP_USERNAME FTP_PORT FTP_SERVER_DIR; do
+            value="${!text_secret}"
+            if [ "$value" != "${value//$'\r'/}" ] || [ "$value" != "${value//$'\n'/}" ]; then
+              echo "$text_secret contains an unexpected line break. Recreate that secret."
+              exit 1
+            fi
+          done
+
           target_dir="${FTP_SERVER_DIR%/}"
           target_url="ftp://${FTP_SERVER}:${FTP_PORT}${target_dir}/_ahrom-sanat-ftp-test.txt"
+          common_args=(
+            --fail
+            --show-error
+            --silent
+            --ftp-create-dirs
+            --connect-timeout 15
+            --max-time 60
+            --user "${FTP_USERNAME}:${FTP_PASSWORD}"
+            --upload-file ftp-test.txt
+          )
 
-          curl \
-            --fail \
-            --show-error \
-            --silent \
-            --ftp-create-dirs \
-            --connect-timeout 15 \
-            --max-time 60 \
-            --user "${FTP_USERNAME}:${FTP_PASSWORD}" \
-            --upload-file ftp-test.txt \
-            "$target_url"
+          echo "Trying explicit FTPS on port ${FTP_PORT}..."
+          if curl "${common_args[@]}" --ssl-reqd "$target_url"; then
+            echo "Explicit FTPS connection and test upload succeeded."
+            exit 0
+          fi
 
-          echo "FTP connection and test upload succeeded."
+          echo "Explicit FTPS failed; trying plain FTP..."
+          if curl "${common_args[@]}" "$target_url"; then
+            echo "Plain FTP connection and test upload succeeded."
+            exit 0
+          fi
 
+          echo "Both explicit FTPS and plain FTP were rejected."
+          echo "Recheck that secrets contain raw values without quotes and that the password belongs to the limited FTP account."
+          exit 1
