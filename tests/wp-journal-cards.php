@@ -29,6 +29,8 @@ try {
 	$plain = journal_cards_capture( $minimal ); journal_cards_assert( false !== strpos( $plain, 'is-text-only' ) && false !== strpos( $plain, 'یادداشت بدون عنوان' ) && false === strpos( $plain, 'tpc-media-wrap' ) && false === strpos( $plain, '<p>' ) && false !== strpos( $plain, 'tpc-text-meta' ), 'Minimal card has empty media/body or lacks native date/title fallback.' );
 	$deleted = wp_insert_attachment( array( 'post_status' => 'inherit', 'post_mime_type' => 'image/png' ) ); update_post_meta( $minimal, '_thumbnail_id', $deleted ); wp_delete_attachment( $deleted, true ); journal_cards_assert( false === strpos( journal_cards_capture( $minimal ), 'tpc-media-wrap' ), 'Deleted thumbnail rendered an empty frame.' );
 	$draft = $create( array( 'post_status' => 'draft' ) ); $protected = $create( array( 'post_password' => 'ci-only' ) );
+	$long = $create( array( 'post_excerpt' => implode( ' ', array_fill( 0, 60, 'word' ) ) ) ); $long_data = ahrom_sanat_journal_card_data( $long );
+	journal_cards_assert( '…' === substr( $long_data['summary'], -3 ) && false === strpos( $long_data['summary'], '&hellip;' ), 'Long summary renders a literal HTML entity instead of an ellipsis.' );
 	journal_cards_assert( '' === journal_cards_capture( $draft ) && '' === journal_cards_capture( $protected ) && '' === journal_cards_capture( $front ) && '' === journal_cards_capture( 99999999 ), 'Private/wrong-type/missing cards rendered.' );
 	add_filter( 'language_attributes', static function () { return 'lang="fa-IR" dir="rtl"'; } );
 	$export = static function ( $file, $query_args, $expected, $editorial ) {

@@ -10,7 +10,7 @@ function ahrom_sanat_journal_card_data( $post_id ) {
 	$field = static function ( $name ) use ( $post ) { return function_exists( 'get_field' ) ? ahrom_sanat_component_text( get_field( $name, $post->ID ) ) : ''; };
 	$summary = $field( 'article_summary' );
 	if ( '' === $summary ) { $summary = get_the_excerpt( $post ); }
-	$summary = wp_trim_words( wp_strip_all_tags( strip_shortcodes( $summary ) ), 42 );
+	$summary = wp_trim_words( wp_strip_all_tags( strip_shortcodes( $summary ) ), 42, '…' );
 	$image_id = get_post_thumbnail_id( $post );
 	if ( ! $image_id || ! wp_attachment_is_image( $image_id ) || 'trash' === get_post_status( $image_id ) ) { $image_id = 0; }
 	$terms = get_the_category( $post->ID );
