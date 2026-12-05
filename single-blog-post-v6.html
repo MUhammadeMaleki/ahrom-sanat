@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>اصول حفظ هم‌محوری و جلوگیری از تابیدگی در تراشکاری شفت‌های طویل فولادی | بلاگ صنعت‌گستر پارس</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #eef2f3;
+      --bg-alt: #e3eaec;
+      --surface: #ffffff;
+      --ink: #0e171d;
+      --ink-soft: #2b3c46;
+      --muted: #566b77;
+      --accent: #007a87;
+      --accent-dark: #005862;
+      --accent-ink: #ffffff;
+      --accent-glow: rgba(0, 122, 135, 0.14);
+      --line: rgba(14, 23, 29, 0.13);
+      --line-strong: rgba(0, 122, 135, 0.32);
+      --header-bg: rgba(238, 242, 243, 0.92);
+      --tool-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg fill='none' stroke='%23007a87' stroke-opacity='0.075' stroke-width='1'%3E%3Cpath d='M45 14 L72 34 L62 72 L35 52 Z'/%3E%3Ccircle cx='53.5' cy='43' r='6.5' stroke='%23007a87' stroke-opacity='0.22'/%3E%3Cpath d='M138 22 L166 70 L110 70 Z' stroke-linejoin='round'/%3E%3Ccircle cx='138' cy='53' r='6' stroke='%23007a87' stroke-opacity='0.22'/%3E%3Cpolygon points='135,112 158,125 158,151 135,164 112,151 112,125'/%3E%3Ccircle cx='135' cy='138' r='8'/%3E%3Crect x='22' y='128' width='52' height='14' rx='7'/%3E%3Cpath d='M90 84 V96 M84 90 H96' stroke='%23007a87' stroke-opacity='0.28'/%3E%3C/g%3E%3C/svg%3E");
+      --container: 1280px;
+      --mono: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Vazirmatn', 'Segoe UI', Tahoma, sans-serif;
+      background-color: var(--bg);
+      background-image: var(--tool-pattern);
+      background-size: 180px 180px;
+      background-attachment: fixed;
+      color: var(--ink);
+      line-height: 1.9;
+      font-size: 15.5px;
+      overflow-x: clip;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; }
+    img { display: block; max-width: 100%; }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    .mono {
+      font-family: var(--mono);
+      font-variant-numeric: tabular-nums;
+      direction: ltr;
+      display: inline-block;
+    }
+
+    /* ================= Primitives ================= */
+    .btn-insert {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 26px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-size: 14px;
+      font-weight: 800;
+      border: none;
+      cursor: pointer;
+      clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+      transition: transform 0.2s, background-color 0.2s;
+    }
+    .btn-insert:hover { transform: translateY(-2px); background: var(--accent-dark); }
+
+    .btn-wire {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--accent-dark);
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 4px;
+      transition: gap 0.2s, color 0.2s;
+    }
+    .btn-wire:hover { gap: 12px; color: var(--accent); }
+
+    .slot-divider {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 10px 0 18px;
+    }
+    .slot-divider .slots { display: flex; gap: 7px; flex-shrink: 0; }
+    .slot-divider .slots i {
+      display: block;
+      width: 24px;
+      height: 6px;
+      border-radius: 99px;
+      border: 1.5px solid var(--accent);
+    }
+    .slot-divider .slots i:first-child { background: var(--accent); }
+    .slot-divider .rule { flex: 1; height: 1px; background: var(--line); }
+    .slot-divider .coord { font-family: var(--mono); font-size: 11px; color: var(--muted); font-weight: 700; }
+
+    .sec-kicker {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .sec-heading {
+      font-size: clamp(23px, 3vw, 34px);
+      font-weight: 900;
+      line-height: 1.25;
+    }
+
+    /* ================= Header ================= */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: var(--header-bg);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 76px;
+      gap: 20px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 900;
+      font-size: 16px;
+    }
+    .brand-insert-svg { width: 32px; height: 32px; color: var(--accent); flex-shrink: 0; }
+    .nav-links {
+      display: flex;
+      gap: 26px;
+      list-style: none;
+      align-items: center;
+    }
+    .nav-links > li { position: relative; }
+    .nav-links a {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--muted);
+      transition: color 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 8px 0;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+    .dropdown-menu {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      min-width: 260px;
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-top: 3px solid var(--accent);
+      padding: 8px;
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      box-shadow: 0 14px 30px rgba(14, 23, 29, 0.12);
+      clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+    }
+    .nav-links > li:hover .dropdown-menu { display: flex; }
+    .dropdown-menu a { padding: 10px 14px; font-size: 13px; color: var(--ink); }
+    .dropdown-menu a:hover { background: var(--accent-glow); color: var(--accent); }
+
+    /* ================= ۱. باکس هدر مقاله: متن و خلاصه راست + عکس شاخص چپ ================= */
+    .post-hero-section {
+      padding: 38px 0 32px;
+    }
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+    .breadcrumb a:hover { color: var(--accent); }
+    .breadcrumb .sep { color: var(--accent); }
+
+    /* در RTL: ستون اول در راست (متن و خلاصه) و ستون دوم در چپ (عکس شاخص) */
+    .post-header-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--accent);
+      display: grid;
+      grid-template-columns: 0.96fr 1.04fr;
+      overflow: hidden;
+      clip-path: polygon(0 0, calc(100% - 28px) 0, 100% 28px, 100% 100%, 0 100%);
+    }
+
+    /* ستون راست: متادیتا، تیتر و باکس خلاصه */
+    .hero-info-pane {
+      padding: 36px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .meta-line-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 14px;
+      border-bottom: 1px dashed var(--line-strong);
+    }
+    .post-doc-code {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--accent-dark);
+      background: var(--accent-glow);
+      padding: 4px 10px;
+    }
+    .post-info-txt {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .hero-info-pane h1 {
+      font-size: clamp(24px, 2.8vw, 35px);
+      font-weight: 900;
+      line-height: 1.35;
+      color: var(--ink);
+    }
+    .excerpt-summary-box {
+      background: var(--bg);
+      border-right: 4px solid var(--accent);
+      padding: 16px 20px;
+    }
+    .excerpt-label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 900;
+      color: var(--accent-dark);
+      margin-bottom: 4px;
+    }
+    .excerpt-summary-box p {
+      font-size: 14.2px;
+      color: var(--ink-soft);
+      line-height: 1.88;
+      margin: 0;
+    }
+
+    /* ستون چپ: قاب مرتبط با برش هندسی اینسرتی و خط‌چین CAD دور تصویر شاخص */
+    .hero-cover-pane {
+      position: relative;
+      padding: 24px;
+      background: var(--bg);
+      border-right: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .cover-cad-stage {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 360px;
+      padding: 10px;
+    }
+    .cover-cad-outline {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .cover-insert-frame {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      min-height: 340px;
+      overflow: hidden;
+      background: var(--ink);
+      clip-path: polygon(32px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 32px), calc(100% - 32px) 100%, 10px 100%, 0 calc(100% - 10px), 0 32px);
+      box-shadow: 0 16px 34px rgba(14, 23, 29, 0.14);
+    }
+    .cover-insert-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .cover-insert-frame::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(14, 23, 29, 0.12) 0%, transparent 45%, rgba(14, 23, 29, 0.84) 100%);
+      pointer-events: none;
+    }
+    .cover-top-tag {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      z-index: 3;
+      background: var(--accent);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 5px 14px;
+      clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+    }
+    .cover-bottom-bar {
+      position: absolute;
+      bottom: 14px;
+      right: 16px;
+      left: 16px;
+      z-index: 3;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .cover-bottom-bar small {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: #5eead4;
+      font-weight: 800;
+    }
+
+    /* ================= ۲. بدنه تمام‌عرض مقاله + ویدئو و صوت داینامیک در ابتدای متن ================= */
+    .post-body-section {
+      padding: 12px 0 80px;
+    }
+    .fullwidth-article-card {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 44px 52px;
+      clip-path: polygon(0 0, calc(100% - 26px) 0, 100% 26px, 100% 100%, 0 100%);
+    }
+
+    /* در قالب داینامیک: اگر ویدئو یا صوت خالی/ناموجود باشند، فقط بخش موجود نمایش داده می‌شود و اگر هر دو نباشند کل باکس حذف می‌شود */
+    .intro-media-stack {
+      margin-bottom: 34px;
+      padding-bottom: 28px;
+      border-bottom: 1px dashed var(--line-strong);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .media-video-box {
+      background: var(--ink);
+      color: #fff;
+      padding: 18px;
+      border-right: 4px solid var(--accent);
+      clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%);
+    }
+    .mv-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 13.5px;
+      font-weight: 800;
+    }
+    .mv-head small {
+      font-family: var(--mono);
+      color: #5eead4;
+      font-size: 11px;
+    }
+    .mv-player-frame {
+      position: relative;
+      aspect-ratio: 21 / 9;
+      min-height: 280px;
+      background: #060b0e;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .mv-player-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.76;
+    }
+    .mv-play-btn {
+      position: absolute;
+      inset: 0;
+      margin: auto;
+      width: 62px;
+      height: 62px;
+      background: var(--accent);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 17px;
+      clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+    }
+
+    .media-audio-box {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-right: 4px solid var(--accent);
+      padding: 18px 22px;
+    }
+    .ma-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .ma-top strong {
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--ink);
+    }
+    .ma-top span {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--accent-dark);
+    }
+    .media-audio-box audio {
+      width: 100%;
+      height: 40px;
+      accent-color: var(--accent);
+    }
+
+    /* تایپوگرافی متن مقاله */
+    .article-prose h2 {
+      font-size: 21px;
+      font-weight: 900;
+      color: var(--ink);
+      margin-top: 30px;
+      margin-bottom: 12px;
+      padding-right: 14px;
+      border-right: 4px solid var(--accent);
+      line-height: 1.4;
+    }
+    .article-prose h2:first-child { margin-top: 0; }
+    .article-prose p {
+      font-size: 15.5px;
+      color: var(--ink-soft);
+      line-height: 2.05;
+      margin-bottom: 16px;
+      text-align: justify;
+    }
+
+    /* قاب تصویر داخل متن (لای متن) */
+    .inline-figure {
+      margin: 28px 0;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      padding: 14px;
+      clip-path: polygon(18px 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%, 0 18px);
+    }
+    .inline-figure img {
+      width: 100%;
+      aspect-ratio: 21 / 9;
+      min-height: 260px;
+      object-fit: cover;
+      background: var(--ink);
+    }
+    .inline-figure figcaption {
+      padding: 10px 8px 4px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .inline-figure figcaption .fig-tag {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--accent-dark);
+      font-weight: 800;
+    }
+
+    /* باکس نکته مهندسی لای متن */
+    .tech-callout {
+      margin: 26px 0;
+      background: linear-gradient(90deg, rgba(0, 122, 135, 0.08) 0%, var(--bg) 100%);
+      border-right: 4px solid var(--accent);
+      padding: 18px 22px;
+    }
+    .tech-callout strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--accent-dark);
+      margin-bottom: 4px;
+    }
+    .tech-callout p {
+      margin-bottom: 0 !important;
+      font-size: 14.5px !important;
+      line-height: 1.95 !important;
+    }
+
+    /* بلوک فایل قابل دانلود / ضمیمه در انتهای متن */
+    .media-file-box {
+      margin-top: 32px;
+      background: var(--bg);
+      border: 1px solid var(--line-strong);
+      border-right: 4px solid var(--accent);
+      padding: 18px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
+    }
+    .mf-info strong {
+      display: block;
+      font-size: 14.5px;
+      font-weight: 900;
+      color: var(--ink);
+    }
+    .mf-info span {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    /* ================= ۳. CTA تمام‌عرض در انتهای متن با بک‌گراند تصویری ================= */
+    .photo-cta-box {
+      position: relative;
+      margin-top: 36px;
+      min-height: 320px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background: #0a1419;
+      clip-path: polygon(30px 0, 100% 0, 100% calc(100% - 30px), calc(100% - 30px) 100%, 0 100%, 0 30px);
+    }
+    .photo-cta-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.44;
+      filter: contrast(1.08);
+    }
+    .photo-cta-box::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(270deg, rgba(10, 20, 25, 0.94) 0%, rgba(10, 20, 25, 0.74) 55%, rgba(10, 20, 25, 0.35) 100%);
+      z-index: 1;
+    }
+    .photo-cta-content {
+      position: relative;
+      z-index: 2;
+      max-width: 680px;
+      padding: 44px 52px;
+      color: #fff;
+    }
+    .photo-cta-pill {
+      display: inline-block;
+      background: rgba(0, 122, 135, 0.32);
+      border-right: 3px solid #2dd4bf;
+      color: #5eead4;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 12px;
+      margin-bottom: 14px;
+    }
+    .photo-cta-content h3 {
+      font-size: clamp(22px, 2.8vw, 32px);
+      font-weight: 900;
+      line-height: 1.35;
+      margin-bottom: 12px;
+      color: #fff;
+    }
+    .photo-cta-content p {
+      font-size: 14.5px;
+      color: #cbd5e1;
+      line-height: 1.9;
+      margin-bottom: 24px;
+    }
+
+    /* ================= ۴. مطالب مرتبط ================= */
+    .related-posts-section {
+      padding: 12px 0 88px;
+    }
+    .related-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .tech-post-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+      transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+    }
+    .tech-post-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--accent);
+      box-shadow: 0 18px 34px rgba(14, 23, 29, 0.09);
+    }
+    .tpc-header-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 18px;
+      background: var(--bg);
+      border-bottom: 1px solid var(--line);
+      font-size: 11.5px;
+    }
+    .tpc-doc-id { font-family: var(--mono); font-weight: 800; color: var(--muted); }
+    .tpc-cat-chip {
+      font-weight: 800;
+      color: var(--accent-dark);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tpc-cat-chip::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      background: var(--accent);
+      clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+    }
+    .tpc-media-wrap {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: var(--ink);
+    }
+    .tpc-media-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s ease;
+    }
+    .tech-post-card:hover .tpc-media-wrap img { transform: scale(1.05); }
+    .tpc-body {
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+    .tpc-body h4 {
+      font-size: 16.5px;
+      font-weight: 900;
+      line-height: 1.45;
+      color: var(--ink);
+    }
+    .tpc-body p {
+      font-size: 13.5px;
+      color: var(--ink-soft);
+      line-height: 1.8;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .tpc-footer {
+      padding: 13px 22px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--ink);
+      transition: background-color 0.25s, color 0.25s;
+    }
+    .tech-post-card:hover .tpc-footer {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 2px solid var(--accent);
+      background: var(--surface);
+      padding: 44px 0 26px;
+      font-size: 13.5px;
+      color: var(--ink-soft);
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1fr;
+      gap: 40px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--line);
+    }
+    .footer-title { font-weight: 900; font-size: 15px; margin-bottom: 12px; }
+    .footer-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .footer-list a:hover { color: var(--accent); }
+    .footer-bottom {
+      padding-top: 18px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 1024px) {
+      .post-header-card, .related-grid, .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-cover-pane {
+        min-height: 280px;
+        border-right: none;
+        border-top: 1px solid var(--line);
+      }
+    }
+    @media (max-width: 700px) {
+      .nav-links { display: none; }
+      .hero-info-pane, .fullwidth-article-card { padding: 26px 20px; }
+      .photo-cta-content { padding: 32px 22px; }
+      .mv-player-frame, .inline-figure img {
+        aspect-ratio: 16 / 9;
+        min-height: 200px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- هدر چسبنده -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="home-page.html" class="brand">
+        <svg class="brand-insert-svg" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <path d="M9 3 L32 8 L27 33 L4 28 Z" stroke="currentColor" stroke-width="2.4" fill="currentColor" fill-opacity="0.12"/>
+          <circle cx="18" cy="18" r="5" stroke="currentColor" stroke-width="2.2"/>
+        </svg>
+        <span>هلدینگ صنعتی صنعت‌گستر پارس</span>
+      </a>
+
+      <nav>
+        <ul class="nav-links">
+          <li><a href="home-page.html">صفحه اصلی</a></li>
+          <li><a href="home-page.html#about">معرفی مجموعه</a></li>
+          <li>
+            <a href="home-page.html#services">دپارتمان‌های ساخت ▾</a>
+            <div class="dropdown-menu">
+              <a href="service-page.html">۰۱. برش لیزر فایبر و فرم‌دهی</a>
+              <a href="single-project-page.html">۰۲. تراشکاری و ماشین‌کاری CNC</a>
+            </div>
+          </li>
+          <li><a href="blog-archive-v2.html" class="active">بلاگ و مقالات فنی</a></li>
+          <li><a href="contact-page-v4.html">تماس با ما</a></li>
+        </ul>
+      </nav>
+
+      <a href="contact-page-v4.html" class="btn-insert" style="padding:10px 20px; font-size:13px;">ارسال نقشه پروژه ←</a>
+    </div>
+  </header>
+
+  <!-- ================= ۱. باکس هدر مقاله: متن و خلاصه راست + عکس شاخص چپ ================= -->
+  <section class="post-hero-section">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="مسیر صفحه">
+        <a href="home-page.html">صفحه اصلی</a>
+        <span class="sep">/</span>
+        <a href="blog-archive-v2.html">بلاگ و یادداشت‌های فنی</a>
+        <span class="sep">/</span>
+        <span style="color:var(--ink);">اصول حفظ هم‌محوری در تراشکاری شفت‌های طویل</span>
+      </nav>
+
+      <div class="post-header-card">
+        <!-- ستون راست: متادیتا، تیتر و باکس خلاصه -->
+        <div class="hero-info-pane">
+          <div>
+            <div class="meta-line-top">
+              <span class="post-doc-code">ARTICLE // ART-01</span>
+              <div class="post-info-txt">
+                <span>۱۸ آذر ۱۴۰۴</span>
+                <span>•</span>
+                <span>زمان مطالعه: ۶ دقیقه</span>
+              </div>
+            </div>
+
+            <h1 style="margin-top:18px;">اصول حفظ هم‌محوری و جلوگیری از تابیدگی در تراشکاری شفت‌های طویل فولادی</h1>
+          </div>
+
+          <div class="excerpt-summary-box">
+            <span class="excerpt-label">خلاصه یادداشت فنی</span>
+            <p>
+              در ماشین‌کاری قطعات دوار با طول بیش از ۲ متر، ترکیب خطاهای ناشی از وزن قطعه، نیروهای براده‌برداری و تنش‌های پسماند حرارتی می‌تواند هم‌محوری نشیمنگاه‌ها را از محدوده تلرانس خارج کند. در این یادداشت فنی، راهکارهای اجرایی تست‌شده در کارگاه را مرور می‌کنیم.
+            </p>
+          </div>
+        </div>
+
+        <!-- ستون چپ: قاب هندسی اینسرتی با کادر خط‌چین CAD هماهنگ با زبان بصری مجموعه -->
+        <div class="hero-cover-pane">
+          <div class="cover-cad-stage">
+            <svg class="cover-cad-outline" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <polygon points="8,0 98,0 100,2 100,92 92,100 2,100 0,98 0,8" fill="none" stroke="#007a87" stroke-opacity="0.45" stroke-width="0.45" stroke-dasharray="1.6 1.3"/>
+            </svg>
+            <div class="cover-insert-frame">
+              <span class="cover-top-tag">ماشین‌کاری و CNC</span>
+              <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1200&q=85" alt="تصویر شاخص مقاله: تراشکاری شفت‌های طویل فولادی" />
+              <div class="cover-bottom-bar">
+                <span>سالن تراشکاری سنگین و کنترل هم‌محوری</span>
+                <small>FIG-COVER // ART-01</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ۲. باکس متن تمام‌عرض + ویدئو و صوت در ابتدای متن + CTA با بک‌گراند تصویری ================= -->
+  <section class="post-body-section">
+    <div class="container">
+      <div class="slot-divider">
+        <div class="slots"><i></i><i></i><i></i></div>
+        <div class="rule"></div>
+        <span class="coord">SEC-01 // TECHNICAL ARTICLE BODY &amp; MEDIA</span>
+      </div>
+
+      <article class="fullwidth-article-card">
+        <!-- ویدئو و صوت داینامیک در ابتدای متن (در وردپرس اگر خالی باشند، نمایش داده نمی‌شوند) -->
+        <div class="intro-media-stack" id="introMediaStack">
+          <div class="media-video-box" data-dynamic-media="video">
+            <div class="mv-head">
+              <span>ویدیوی کوتاه بررسی کارگاهی این مقاله</span>
+              <small>VIDEO // MP4 - 01:20</small>
+            </div>
+            <div class="mv-player-frame" onclick="alert('در نسخه وردپرس، ویدیوی اختصاصی این مقاله در این قاب پخش می‌شود.')">
+              <img src="https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?auto=format&fit=crop&w=1400&q=85" alt="پیش‌نمایش ویدیوی مقاله" />
+              <div class="mv-play-btn">▶</div>
+            </div>
+          </div>
+
+          <div class="media-audio-box" data-dynamic-media="audio">
+            <div class="ma-top">
+              <strong>نسخه صوتی / پادکست خلاصه یادداشت فنی</strong>
+              <span>AUDIO // 04:35</span>
+            </div>
+            <audio controls preload="none">
+              <source src="" type="audio/mpeg" />
+              مرورگر شما از پخش صوت پشتیبانی نمی‌کند.
+            </audio>
+          </div>
+        </div>
+
+        <!-- متن تمام‌عرض مقاله و عکس‌های لای متن -->
+        <div class="article-prose">
+          <h2>۱. کنترل تکیه‌گاه و جلوگیری از خمش الاستیک هنگام براده‌برداری</h2>
+          <p>
+            وقتی نسبت طول به قطر در یک شفت فولادی افزایش می‌یابد، نیروی شعاعی و مماسی ابزار تراش باعث خمش موقت قطعه در ناحیه میانی می‌شود. اگر این انحراف در مرحله خشن‌تراشی کنترل نشود، قطر نهایی قطعه در نقاط مختلف یکسان نخواهد بود و پس از آزاد شدن از فیکسچر، تابیدگی خود را نشان می‌دهد.
+          </p>
+          <p>
+            استفاده هم‌زمان از مرغک متحرک، لینت‌های هیدرولیک با تنظیم فشار دقیق روی سطوح تماس و تقسیم براده‌برداری به پاس‌های متعادل، از مهم‌ترین اقدامات پیشگیرانه در سالن ماشین‌کاری سنگین است.
+          </p>
+
+          <!-- عکس اول لای متن -->
+          <figure class="inline-figure">
+            <img src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=1400&q=85" alt="ماشین‌کاری دقیق شفت و کنترل هم‌محوری" />
+            <figcaption>
+              <span>کنترل هم‌محوری و وضعیت سطح شفت پس از پاس‌های ماشین‌کاری دقیق</span>
+              <span class="fig-tag">FIG // 01</span>
+            </figcaption>
+          </figure>
+
+          <h2>۲. مدیریت تنش پسماند پیش و پس از عملیات حرارتی</h2>
+          <p>
+            شمش‌های فورج‌شده و قطعات آلیاژی مانند فولاد MO40 پس از گرم شدن و سرد شدن در کوره‌های عملیات حرارتی، مستعد آزادسازی تنش‌های داخلی هستند. اگر براده‌برداری نهایی پیش از پایداری حرارتی انجام شود، تغییر شکل‌های جزئی در نشیمنگاه بلبرینگ‌ها ایجاد خواهد شد.
+          </p>
+
+          <div class="tech-callout">
+            <strong>نکته اجرایی کارگاه</strong>
+            <p>
+              همواره پیش از سنگ‌زنی نهایی نشیمنگاه‌ها، ذخیره براده‌برداری متعادل نگه داشته شود و پس از عملیات حرارتی کنترل‌شده، راستی و هم‌محوری قطعه روی دستگاه‌های اندازه‌گیری دقیق راستی‌آزمایی گردد.
+            </p>
+          </div>
+
+          <p>
+            علاوه بر این، انتخاب سرعت پیشروی و خنک‌کاری یکنواخت در طول قطعه مانع از ایجاد گرادیان دمایی موضعی می‌شود و به رسیدن به صافی سطح یکنواخت کمک می‌کند.
+          </p>
+
+          <!-- عکس دوم لای متن -->
+          <figure class="inline-figure">
+            <img src="https://images.unsplash.com/photo-1537462715879-360eeb61a0ad?auto=format&fit=crop&w=1400&q=85" alt="بررسی فرآیند حرارتی و تجهیزات صنعتی" />
+            <figcaption>
+              <span>پایش شرایط حرارتی و آماده‌سازی قطعات برای مرحله پرداخت نهایی</span>
+              <span class="fig-tag">FIG // 02</span>
+            </figcaption>
+          </figure>
+
+          <h2>۳. جمع‌بندی و تحویل مستند</h2>
+          <p>
+            رعایت توالی منطقی بین خشن‌تراشی، تنش‌زدایی، سنگ‌زنی دقیق و کنترل ابعادی نهایی باعث می‌شود قطعه بدون نیاز به بازکاری در خط مونتاژ نصب شود و پایداری بهره‌برداری در بلندمدت حفظ گردد.
+          </p>
+        </div>
+
+        <!-- فایل ضمیمه قابل دانلود (در وردپرس اگر خالی باشد، نمایش داده نمی‌شود) -->
+        <div class="media-file-box" data-dynamic-media="file">
+          <div class="mf-info">
+            <strong>چک‌لیست خلاصه کنترل هم‌محوری شفت‌های طویل (PDF)</strong>
+            <span>ATTACHMENT // PDF • 1.4 MB</span>
+          </div>
+          <a href="#" class="btn-insert" onclick="event.preventDefault(); alert('فایل ضمیمه مقاله آماده دانلود است.');">دانلود فایل ←</a>
+        </div>
+      </article>
+
+      <!-- باکس CTA تمام‌عرض در انتهای متن با بک‌گراند تصویری -->
+      <div class="photo-cta-box">
+        <img class="photo-cta-bg" src="https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?auto=format&fit=crop&w=1600&q=85" alt="سالن تولید و ماشین‌کاری صنعت‌گستر پارس" />
+        <div class="photo-cta-content">
+          <span class="photo-cta-pill">مشاوره فنی و ساخت سفارشی</span>
+          <h3>نقشه قطعه یا پروژه مشابهی برای اجرا دارید؟</h3>
+          <p>
+            فایل فنی خود را برای ما ارسال کنید یا با کارشناسان مجموعه صنعت‌گستر پارس در ارتباط باشید تا زمان‌بندی و برآورد دقیق ساخت اعلام شود.
+          </p>
+          <a href="contact-page-v4.html" class="btn-insert">ارتباط با مجموعه و ارسال نقشه ←</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ۳. مطالب مرتبط ================= -->
+  <section class="related-posts-section">
+    <div class="container">
+      <div class="slot-divider">
+        <div class="slots"><i></i><i></i><i></i></div>
+        <div class="rule"></div>
+        <span class="coord">SEC-02 // RELATED TECHNICAL ARTICLES</span>
+      </div>
+
+      <div class="related-head">
+        <div>
+          <div class="sec-kicker">CONTINUE READING</div>
+          <h2 class="sec-heading">مطالب مرتبط</h2>
+        </div>
+        <a href="blog-archive-v2.html" class="btn-wire">مشاهده همه مقالات بلاگ ←</a>
+      </div>
+
+      <div class="related-grid">
+        <article class="tech-post-card">
+          <div>
+            <div class="tpc-header-strip">
+              <span class="tpc-cat-chip">ماشین‌کاری و CNC</span>
+              <span class="tpc-doc-id">ART // 04</span>
+            </div>
+            <div class="tpc-media-wrap">
+              <img src="https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?auto=format&fit=crop&w=800&q=80" alt="انتخاب اینسرت برای فولاد MO40" />
+            </div>
+            <div class="tpc-body">
+              <h4>انتخاب اینسرت و پارامترهای براده‌برداری بهینه برای فولاد آلیاژی MO40</h4>
+              <p>
+                چگونه با انتخاب گرید مناسب اینسرت کاربایدی، سرعت برشی و عمق بار، عمر ابزار را افزایش دهیم.
+              </p>
+            </div>
+          </div>
+          <a href="#" class="tpc-footer">
+            <span>مطالعه مقاله</span>
+            <span>←</span>
+          </a>
+        </article>
+
+        <article class="tech-post-card">
+          <div>
+            <div class="tpc-header-strip">
+              <span class="tpc-cat-chip">متالورژی و کنترل کیفیت</span>
+              <span class="tpc-doc-id">ART // 03</span>
+            </div>
+            <div class="tpc-media-wrap">
+              <img src="https://images.unsplash.com/photo-1537462715879-360eeb61a0ad?auto=format&fit=crop&w=800&q=80" alt="تفسیر تلرانس‌های GD&T" />
+            </div>
+            <div class="tpc-body">
+              <h4>راهنمای تفسیر تلرانس‌های هندسی GD&amp;T در نقشه‌های ساخت صنعتی</h4>
+              <p>
+                آشنایی با نمادهای هم‌محوری، توازی، تعامد و تختی و نحوه اندازه‌گیری دقیق آن‌ها با دستگاه CMM.
+              </p>
+            </div>
+          </div>
+          <a href="#" class="tpc-footer">
+            <span>مطالعه مقاله</span>
+            <span>←</span>
+          </a>
+        </article>
+
+        <article class="tech-post-card">
+          <div>
+            <div class="tpc-header-strip">
+              <span class="tpc-cat-chip">ماشین‌کاری و CNC</span>
+              <span class="tpc-doc-id">ART // 07</span>
+            </div>
+            <div class="tpc-media-wrap">
+              <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80" alt="فرزکاری ۵ محور هم‌زمان" />
+            </div>
+            <div class="tpc-body">
+              <h4>مزایای فرزکاری ۵ محور هم‌زمان در ساخت پروانه‌ها و قطعات پیچیده</h4>
+              <p>
+                کاهش تعداد دفعات بستن قطعه، حذف خطاهای تجمعی و دستیابی به سطوح آزاد با کیفیت بالا.
+              </p>
+            </div>
+          </div>
+          <a href="#" class="tpc-footer">
+            <span>مطالعه مقاله</span>
+            <span>←</span>
+          </a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-title">هلدینگ صنعتی صنعت‌گستر پارس</div>
+          <p>ارائه‌دهنده خدمات تخصصی ماشین‌کاری سنگین، برش لیزر و ساخت قطعات صنعتی با کنترل کیفیت مستند.</p>
+        </div>
+        <div>
+          <div class="footer-title">دسترسی سریع</div>
+          <ul class="footer-list">
+            <li><a href="home-page.html">صفحه اصلی</a></li>
+            <li><a href="blog-archive-v2.html">آرشیو بلاگ</a></li>
+            <li><a href="single-project-page.html">پرونده‌های اجرایی</a></li>
+            <li><a href="contact-page-v4.html">تماس با ما</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-title">اطلاعات تماس</div>
+          <ul class="footer-list">
+            <li>تلفن: <span class="mono">021-88776655</span></li>
+            <li>ایمیل: <span class="mono">info@sanatgostar.ir</span></li>
+            <li>شهرک صنعتی، بلوار صنعتگران، پلاک ۴۲</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© ۱۴۰۴ هلدینگ صنعتی صنعت‌گستر پارس — تمامی حقوق محفوظ است.</span>
+        <span class="mono">SINGLE BLOG // V5-FINAL-LAYOUT</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // در نسخه وردپرس، اگر فیلد ویدئو، صوت یا فایل ضمیمه خالی باشد، عنصر مربوطه به صورت خودکار حذف/مخفی می‌شود
+    document.addEventListener('DOMContentLoaded', () => {
+      const stack = document.getElementById('introMediaStack');
+      if (stack) {
+        const visibleIntroBlocks = Array.from(stack.children).filter(el => el.offsetParent !== null);
+        if (visibleIntroBlocks.length === 0) {
+          stack.style.display = 'none';
+        }
+      }
+    });
+  </script>
+</body>
+</html>

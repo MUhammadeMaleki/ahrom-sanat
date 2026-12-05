@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تماس با ما و مجموعه‌های همکار | اهرم صنعت</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://cdn.jsdelivr.net/gh/rastikerdar/anjoman-font@v1.0.0/dist/font-face.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #eef2f3;
+      --surface: #ffffff;
+      --ink: #0e171d;
+      --ink-soft: #2b3c46;
+      --muted: #566b77;
+      --accent: #007a87;
+      --accent-dark: #005862;
+      --accent-ink: #ffffff;
+      --accent-glow: rgba(0, 122, 135, 0.14);
+      --line: rgba(14, 23, 29, 0.13);
+      --line-strong: rgba(0, 122, 135, 0.32);
+      --header-bg: rgba(238, 242, 243, 0.92);
+      --tool-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg fill='none' stroke='%23007a87' stroke-opacity='0.075' stroke-width='1'%3E%3Cpath d='M45 14 L72 34 L62 72 L35 52 Z'/%3E%3Ccircle cx='53.5' cy='43' r='6.5' stroke='%23007a87' stroke-opacity='0.22'/%3E%3Cpath d='M138 22 L166 70 L110 70 Z' stroke-linejoin='round'/%3E%3Ccircle cx='138' cy='53' r='6' stroke='%23007a87' stroke-opacity='0.22'/%3E%3Cpolygon points='135,112 158,125 158,151 135,164 112,151 112,125'/%3E%3Ccircle cx='135' cy='138' r='8'/%3E%3Crect x='22' y='128' width='52' height='14' rx='7'/%3E%3Cpath d='M90 84 V96 M84 90 H96' stroke='%23007a87' stroke-opacity='0.28'/%3E%3C/g%3E%3C/svg%3E");
+      --container: 1280px;
+      --mono: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Anjoman', 'Vazirmatn', 'Segoe UI', Tahoma, sans-serif;
+      background-color: var(--bg);
+      background-image: var(--tool-pattern);
+      background-size: 180px 180px;
+      background-attachment: fixed;
+      color: var(--ink);
+      line-height: 1.85;
+      font-size: 15.5px;
+      overflow-x: clip;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea { font-family: inherit; }
+    img { display: block; max-width: 100%; }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    .mono {
+      font-family: var(--mono);
+      font-variant-numeric: tabular-nums;
+      direction: ltr;
+      display: inline-block;
+    }
+
+    /* ================= Primitives ================= */
+    .btn-insert {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 28px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-size: 14px;
+      font-weight: 800;
+      border: none;
+      cursor: pointer;
+      clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+      transition: transform 0.2s, background-color 0.2s;
+    }
+    .btn-insert:hover { transform: translateY(-2px); background: var(--accent-dark); }
+
+    .btn-outline-insert {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 20px;
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 800;
+      border: 1.5px solid var(--line-strong);
+      cursor: pointer;
+      clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+      transition: all 0.2s;
+    }
+    .btn-outline-insert:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .slot-divider {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 10px 0 18px;
+    }
+    .slot-divider .slots { display: flex; gap: 7px; flex-shrink: 0; }
+    .slot-divider .slots i {
+      display: block;
+      width: 24px;
+      height: 6px;
+      border-radius: 99px;
+      border: 1.5px solid var(--accent);
+    }
+    .slot-divider .slots i:first-child { background: var(--accent); }
+    .slot-divider .rule { flex: 1; height: 1px; background: var(--line); }
+    .slot-divider .coord { font-family: var(--mono); font-size: 11px; color: var(--muted); font-weight: 700; }
+
+    .sec-kicker {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .sec-heading {
+      font-size: clamp(24px, 3.2vw, 38px);
+      font-weight: 900;
+      line-height: 1.25;
+    }
+
+    /* ================= Header ================= */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: var(--header-bg);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 76px;
+      gap: 20px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 900;
+      font-size: 16px;
+    }
+    .brand-insert-svg { width: 32px; height: 32px; color: var(--accent); flex-shrink: 0; }
+    .nav-links {
+      display: flex;
+      gap: 26px;
+      list-style: none;
+      align-items: center;
+    }
+    .nav-links > li { position: relative; }
+    .nav-links a {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--muted);
+      transition: color 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 8px 0;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+    .dropdown-menu {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      min-width: 260px;
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-top: 3px solid var(--accent);
+      padding: 8px;
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      box-shadow: 0 14px 30px rgba(14, 23, 29, 0.12);
+      clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+    }
+    .nav-links > li:hover .dropdown-menu { display: flex; }
+    .dropdown-menu a { padding: 10px 14px; font-size: 13px; color: var(--ink); }
+    .dropdown-menu a:hover { background: var(--accent-glow); color: var(--accent); }
+
+    /* ================= 1. Editorial Photo-Collage Hero + Floating Contact Dock ================= */
+    .contact-hero-wrap {
+      padding: 36px 0 64px;
+    }
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+    .breadcrumb a:hover { color: var(--accent); }
+    .breadcrumb .sep { color: var(--accent); }
+
+    /* بنر عریض تصویری در بالای صفحه */
+    .hero-visual-banner {
+      position: relative;
+      min-height: 430px;
+      background: #0a1419;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      clip-path: polygon(34px 0, 100% 0, 100% calc(100% - 34px), calc(100% - 34px) 100%, 0 100%, 0 34px);
+    }
+    .hero-banner-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.42;
+      filter: contrast(1.08);
+    }
+    .hero-visual-banner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(270deg, rgba(10, 20, 25, 0.94) 0%, rgba(10, 20, 25, 0.78) 52%, rgba(10, 20, 25, 0.35) 100%);
+      z-index: 1;
+    }
+    .hero-banner-inner {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      padding: 54px 56px 96px 56px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 36px;
+      align-items: center;
+      color: #fff;
+    }
+    .hero-banner-chip {
+      display: inline-block;
+      background: rgba(0, 122, 135, 0.32);
+      border-right: 3px solid #2dd4bf;
+      color: #5eead4;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 5px 14px;
+      margin-bottom: 16px;
+    }
+    .hero-banner-inner h1 {
+      font-size: clamp(28px, 3.6vw, 46px);
+      font-weight: 900;
+      line-height: 1.24;
+      margin-bottom: 14px;
+      color: #fff;
+    }
+    .hero-banner-inner h1 span { color: #5eead4; }
+    .hero-banner-inner p {
+      font-size: 15px;
+      color: #cbd5e1;
+      line-height: 1.9;
+      max-width: 580px;
+    }
+
+    /* کلاژ دو تصویر کارگاهی کوچک‌تر در سمت چپ هیرو */
+    .hero-mini-collage {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .collage-tile {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
+    }
+    .collage-tile:nth-child(2) {
+      transform: translateY(18px);
+    }
+    .collage-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .collage-tile span {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      left: 10px;
+      background: rgba(14, 23, 29, 0.85);
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-right: 3px solid var(--accent);
+    }
+
+    /* نوار شناور اطلاعات تماس که روی لبه پایین بنر هیرو می‌نشیند */
+    .floating-contact-dock {
+      position: relative;
+      z-index: 5;
+      margin: -54px 36px 0 36px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--accent);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      box-shadow: 0 20px 42px rgba(14, 23, 29, 0.11);
+      clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 0 100%);
+    }
+    .dock-cell {
+      padding: 22px 24px;
+      border-left: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .dock-cell:last-child { border-left: none; }
+    .dock-lbl {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .dock-val {
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--ink);
+      line-height: 1.45;
+    }
+    .dock-val a:hover { color: var(--accent); }
+
+    /* ================= 2. Split Studio Section: عکس تمام‌قد کارگاه + فرم درخواست ساده ================= */
+    .form-studio-section {
+      padding: 24px 0 80px;
+    }
+    .studio-split-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: 0.86fr 1.14fr;
+      overflow: hidden;
+      clip-path: polygon(26px 0, 100% 0, 100% calc(100% - 26px), calc(100% - 26px) 100%, 0 100%, 0 26px);
+    }
+
+    /* ستون راست: پنل تصویری تمام‌قد با زیرنویس مهندسی */
+    .studio-visual-pane {
+      position: relative;
+      min-height: 520px;
+      background: var(--ink);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 32px;
+      color: #fff;
+    }
+    .studio-visual-pane img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.52;
+    }
+    .studio-visual-pane::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(14, 23, 29, 0.72) 0%, rgba(14, 23, 29, 0.25) 45%, rgba(14, 23, 29, 0.92) 100%);
+      z-index: 1;
+    }
+    .studio-top-tag, .studio-bottom-quote {
+      position: relative;
+      z-index: 2;
+    }
+    .studio-top-tag {
+      align-self: flex-start;
+      background: var(--accent);
+      color: #fff;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 5px 12px;
+    }
+    .studio-bottom-quote {
+      border-right: 4px solid #2dd4bf;
+      padding-right: 16px;
+    }
+    .studio-bottom-quote h3 {
+      font-size: 20px;
+      font-weight: 900;
+      line-height: 1.4;
+      margin-bottom: 8px;
+    }
+    .studio-bottom-quote p {
+      font-size: 13.5px;
+      color: #cbd5e1;
+      line-height: 1.8;
+    }
+
+    /* ستون چپ: فرم تمیز و ساده */
+    .studio-form-pane {
+      padding: 40px 44px;
+    }
+    .studio-form-pane h2 {
+      font-size: 22px;
+      font-weight: 900;
+      margin-bottom: 6px;
+    }
+    .studio-form-pane .form-lead {
+      font-size: 14px;
+      color: var(--ink-soft);
+      margin-bottom: 26px;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px 20px;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .form-group.full-width { grid-column: 1 / -1; }
+    .form-group label {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .form-group label span { color: var(--accent); }
+    .form-control {
+      width: 100%;
+      padding: 12px 15px;
+      background: var(--bg);
+      border: 1.5px solid var(--line);
+      font-size: 14px;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.2s, background-color 0.2s;
+    }
+    .form-control:focus {
+      border-color: var(--accent);
+      background: #ffffff;
+    }
+    textarea.form-control {
+      min-height: 125px;
+      resize: vertical;
+    }
+    .file-attach-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: var(--bg);
+      border: 1.5px dashed var(--line-strong);
+      padding: 12px 16px;
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+    .file-attach-row:hover { border-color: var(--accent); }
+    .file-attach-row span { font-size: 13px; font-weight: 700; color: var(--ink-soft); }
+    .file-attach-row small { font-family: var(--mono); font-size: 11px; color: var(--accent-dark); font-weight: 800; }
+
+    .form-submit-row {
+      margin-top: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .form-status-msg {
+      display: none;
+      margin-top: 18px;
+      padding: 14px 18px;
+      background: var(--accent-glow);
+      border-right: 4px solid var(--accent);
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--accent-dark);
+    }
+
+    /* ================= 3. مجموعه‌های همکار (فقط لوگو در ریل معماری) ================= */
+    .partners-band {
+      padding: 12px 0 80px;
+    }
+    .partners-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 26px;
+    }
+    .logos-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .logo-tile {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      min-height: 114px;
+      padding: 20px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 14px;
+      clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+      transition: border-color 0.25s, transform 0.25s;
+    }
+    .logo-tile:hover {
+      border-color: var(--accent);
+      transform: translateY(-3px);
+    }
+    .logo-tile svg {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      color: var(--ink-soft);
+      opacity: 0.82;
+      transition: color 0.25s, opacity 0.25s;
+    }
+    .logo-tile:hover svg {
+      color: var(--accent);
+      opacity: 1;
+    }
+    .partner-name-box {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .partner-name-box strong {
+      font-size: 14.5px;
+      font-weight: 900;
+      color: var(--ink);
+      line-height: 1.35;
+      transition: color 0.25s;
+    }
+    .logo-tile:hover .partner-name-box strong {
+      color: var(--accent);
+    }
+    .partner-name-box span {
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    /* ================= 4. نقشه موقعیت مکانی + گالری کوچک محیط کارخانه ================= */
+    .location-gallery-section {
+      padding: 12px 0 80px;
+    }
+    .loc-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+    .map-frame-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      clip-path: polygon(0 0, calc(100% - 24px) 0, 100% 24px, 100% 100%, 0 100%);
+    }
+    .map-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .map-canvas {
+      position: relative;
+      width: 100%;
+      min-height: 290px;
+      flex: 1;
+      background: var(--ink);
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+    }
+    .map-bg-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.45;
+    }
+    .map-pin-card {
+      position: relative;
+      z-index: 2;
+      background: var(--ink);
+      color: #fff;
+      padding: 18px 24px;
+      border-right: 4px solid var(--accent);
+      box-shadow: 0 16px 34px rgba(14, 23, 29, 0.35);
+      max-width: 390px;
+      clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
+    }
+    .map-pin-card strong { display: block; font-size: 15px; font-weight: 900; margin-bottom: 4px; }
+    .map-pin-card p { font-size: 13px; color: #cbd5e1; line-height: 1.75; }
+
+    /* ستون کناری نقشه: دو عکس از فضای کارگاه و آزمایشگاه */
+    .facility-side-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .side-photo-card {
+      position: relative;
+      flex: 1;
+      min-height: 170px;
+      overflow: hidden;
+      background: var(--ink);
+      border: 1px solid var(--line);
+      clip-path: polygon(18px 0, 100% 0, 100% 100%, 0 100%, 0 18px);
+    }
+    .side-photo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s;
+    }
+    .side-photo-card:hover img { transform: scale(1.04); }
+    .side-photo-label {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      background: rgba(14, 23, 29, 0.88);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-right: 3px solid var(--accent);
+    }
+
+    /* ================= 5. سوالات متداول (FAQ) ================= */
+    .faq-section {
+      padding: 12px 0 88px;
+    }
+    .faq-layout {
+      display: grid;
+      grid-template-columns: 0.78fr 1.22fr;
+      gap: 44px;
+      align-items: start;
+    }
+    .faq-intro p {
+      font-size: 14.5px;
+      color: var(--ink-soft);
+      margin-top: 12px;
+      line-height: 1.9;
+    }
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-right: 4px solid var(--line-strong);
+      transition: border-color 0.2s;
+    }
+    .faq-item.is-open { border-right-color: var(--accent); }
+    .faq-question {
+      width: 100%;
+      text-align: right;
+      background: none;
+      border: none;
+      padding: 20px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      cursor: pointer;
+      font-size: 15.5px;
+      font-weight: 900;
+      color: var(--ink);
+    }
+    .faq-question:hover { color: var(--accent); }
+    .faq-icon {
+      width: 26px;
+      height: 26px;
+      background: var(--bg);
+      color: var(--accent);
+      font-family: var(--mono);
+      font-size: 16px;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: transform 0.2s, background-color 0.2s, color 0.2s;
+    }
+    .faq-item.is-open .faq-icon {
+      background: var(--accent);
+      color: #fff;
+      transform: rotate(45deg);
+    }
+    .faq-answer {
+      display: none;
+      padding: 0 24px 22px 24px;
+      font-size: 14.5px;
+      color: var(--ink-soft);
+      line-height: 1.9;
+      border-top: 1px dashed var(--line);
+      padding-top: 14px;
+    }
+    .faq-item.is-open .faq-answer { display: block; }
+
+    /* Footer */
+    .site-footer {
+      border-top: 2px solid var(--accent);
+      background: var(--surface);
+      padding: 44px 0 26px;
+      font-size: 13.5px;
+      color: var(--ink-soft);
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1fr;
+      gap: 40px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--line);
+    }
+    .footer-title { font-weight: 900; font-size: 15px; margin-bottom: 12px; }
+    .footer-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .footer-list a:hover { color: var(--accent); }
+    .footer-bottom {
+      padding-top: 18px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 1024px) {
+      .hero-banner-inner, .studio-split-card, .loc-grid, .faq-layout, .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+      .floating-contact-dock {
+        margin: 20px 0 0 0;
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .dock-cell { border-bottom: 1px solid var(--line); }
+      .logos-grid { grid-template-columns: repeat(2, 1fr); }
+      .studio-visual-pane { min-height: 300px; }
+      .collage-tile:nth-child(2) { transform: none; }
+    }
+    @media (max-width: 700px) {
+      .nav-links { display: none; }
+      .hero-banner-inner { padding: 36px 24px; }
+      .floating-contact-dock, .form-grid { grid-template-columns: 1fr; }
+      .studio-form-pane { padding: 28px 22px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- هدر چسبنده -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="home-day-petrol-preview-v2_4.html" class="brand">
+        <svg class="brand-insert-svg" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <path d="M9 3 L32 8 L27 33 L4 28 Z" stroke="currentColor" stroke-width="2.4" fill="currentColor" fill-opacity="0.12"/>
+          <circle cx="18" cy="18" r="5" stroke="currentColor" stroke-width="2.2"/>
+        </svg>
+        <span>اهرم صنعت</span>
+      </a>
+
+      <nav>
+        <ul class="nav-links">
+          <li><a href="home-day-petrol-preview-v2_4.html">صفحه اصلی</a></li>
+          <li>
+            <a href="home-day-petrol-preview-v2_4.html#services">خدمات ▾</a>
+            <div class="dropdown-menu">
+              <a href="service-laser-day-petrol-preview.html">۰۱. برش لیزر فایبر و فرم‌دهی</a>
+              <a href="single-project-preview-v11.html">۰۲. تراشکاری و ماشین‌کاری CNC</a>
+            </div>
+          </li>
+          <li><a href="blog-archive-v2.html">یادداشت</a></li>
+          <li><a href="#" class="active">تماس با ما</a></li>
+        </ul>
+      </nav>
+
+      <a href="#contact-form" class="btn-insert" style="padding:10px 20px; font-size:13px;">تماس با ما ←</a>
+    </div>
+  </header>
+
+  <!-- ================= ۱. بنر عریض تصویری + کلاژ کارگاهی + نوار شناور تماس ================= -->
+  <section class="contact-hero-wrap">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="مسیر صفحه">
+        <a href="home-page.html">صفحه اصلی</a>
+        <span class="sep">/</span>
+        <span style="color:var(--ink);">تماس با ما</span>
+      </nav>
+
+      <div class="hero-visual-banner">
+        <img class="hero-banner-img" src="https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?auto=format&fit=crop&w=1600&q=85" alt="سالن تولید اهرم صنعت" />
+
+        <div class="hero-banner-inner">
+          <div>
+            <span class="hero-banner-chip">DIRECT CONNECTION // AHROM SANAT</span>
+            <h1>ارتباط مستقیم با <span>مجموعه اهرم صنعت</span></h1>
+            <p>
+              برای مشاوره فنی، هماهنگی بازدید از مجموعه یا ارسال نقشه و درخواست همکاری، با دفتر مرکزی اهرم صنعت در ارتباط باشید.
+            </p>
+          </div>
+
+          <div class="hero-mini-collage">
+            <div class="collage-tile">
+              <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=700&q=80" alt="ماشین‌کاری سنگین CNC" />
+              <span>سالن ماشین‌کاری CNC</span>
+            </div>
+            <div class="collage-tile">
+              <img src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=700&q=80" alt="برش لیزر فایبر" />
+              <span>خط برش لیزر فایبر</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- نوار شناور اطلاعات تماس دفتر مرکزی -->
+      <div class="floating-contact-dock">
+        <div class="dock-cell">
+          <span class="dock-lbl">تلفن تماس مستقیم</span>
+          <div class="dock-val"><a href="tel:02166140927" class="mono">021-66140927</a></div>
+        </div>
+        <div class="dock-cell">
+          <span class="dock-lbl">شماره تماس موبایل</span>
+          <div class="dock-val"><a href="tel:09122262187" class="mono">09122262187</a></div>
+        </div>
+        <div class="dock-cell">
+          <span class="dock-lbl">ساعات پاسخگویی</span>
+          <div class="dock-val" style="font-size:13.5px;">شنبه تا چهارشنبه ۸ تا ۱۷ • پنج‌شنبه تا ۱۳</div>
+        </div>
+        <div class="dock-cell">
+          <span class="dock-lbl">نشانی دفتر مرکزی</span>
+          <div class="dock-val" style="font-size:13px;">تهران، بازار آهن شاد آباد، بلوار مدائن، میدان شهیدان انصاری و رامندی</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ۲. باکس دوپارچه: تصویر تمام‌قد کارگاه + فرم درخواست ساده ================= -->
+  <section id="contact-form" class="form-studio-section">
+    <div class="container">
+      <div class="studio-split-card">
+        <div class="studio-visual-pane">
+          <img src="https://images.unsplash.com/photo-1537462715879-360eeb61a0ad?auto=format&fit=crop&w=1000&q=85" alt="تجهیزات دقیق و کنترل کیفیت" />
+          <span class="studio-top-tag">FACILITY VISIT &amp; INQUIRY</span>
+          <div class="studio-bottom-quote">
+            <h3>آماده بررسی نقشه‌ها و هماهنگی بازدید حضوری هستیم</h3>
+            <p>
+              پیام یا فایل فنی خود را از طریق فرم مقابل ارسال کنید تا همکاران ما در کوتاه‌ترین زمان با شما تماس بگیرند.
+            </p>
+          </div>
+        </div>
+
+        <div class="studio-form-pane">
+          <div class="sec-kicker">REQUEST &amp; MESSAGE FORM</div>
+          <h2>فرم ارسال درخواست و پیام</h2>
+          <p class="form-lead">
+            مشخصات خود و شرح کوتاه درخواست را وارد کنید.
+          </p>
+
+          <form id="inquiryForm" onsubmit="handleContactSubmit(event)">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="fullName">نام و نام خانوادگی <span>*</span></label>
+                <input type="text" id="fullName" class="form-control" placeholder="مثلاً: مهندس علی رضایی" required />
+              </div>
+
+              <div class="form-group">
+                <label for="companyName">نام شرکت یا مجموعه</label>
+                <input type="text" id="companyName" class="form-control" placeholder="نام سازمان یا مجموعه (اختیاری)" />
+              </div>
+
+              <div class="form-group">
+                <label for="phoneNumber">شماره تماس <span>*</span></label>
+                <input type="tel" id="phoneNumber" class="form-control" placeholder="09120000000" required />
+              </div>
+
+              <div class="form-group">
+                <label for="emailAddr">ایمیل</label>
+                <input type="email" id="emailAddr" class="form-control" placeholder="name@company.com" />
+              </div>
+
+              <div class="form-group full-width">
+                <label for="messageBody">شرح درخواست یا پیام شما <span>*</span></label>
+                <textarea id="messageBody" class="form-control" placeholder="توضیحات مربوط به قطعه، خدمات مورد نیاز یا زمان پیشنهادی برای تماس را بنویسید..." required></textarea>
+              </div>
+
+              <div class="form-group full-width">
+                <label>پیوست نقشه یا مستندات (اختیاری)</label>
+                <label class="file-attach-row" for="fileUpload">
+                  <span id="fileNameDisplay">انتخاب فایل از سیستم...</span>
+                  <small>PDF / STEP / DXF / ZIP</small>
+                </label>
+                <input type="file" id="fileUpload" style="display:none;" onchange="updateFileName(this)" />
+              </div>
+            </div>
+
+            <div class="form-submit-row">
+              <button type="submit" class="btn-insert">ارسال درخواست ←</button>
+              <span style="font-size:12.5px; color:var(--muted);">اطلاعات و نقشه‌های شما محرمانه باقی می‌ماند.</span>
+            </div>
+
+            <div class="form-status-msg" id="formStatusMsg">
+              درخواست شما با موفقیت ثبت شد. همکاران ما در اسرع وقت با شما تماس خواهند گرفت.
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ۳. بخش مجموعه‌های همکار (فقط لوگو) ================= -->
+  <section id="partners" class="partners-band">
+    <div class="container">
+      <div class="slot-divider">
+        <div class="slots"><i></i><i></i><i></i></div>
+        <div class="rule"></div>
+        <span class="coord">SEC-02 // PARTNER ORGANIZATIONS</span>
+      </div>
+
+      <div class="partners-top">
+        <div>
+          <div class="sec-kicker">TRUSTED PARTNERS</div>
+          <h2 class="sec-heading">مجموعه‌های همکار</h2>
+        </div>
+      </div>
+
+      <div class="logos-grid" aria-label="لوگوی مجموعه‌های همکار">
+        <div class="logo-tile">
+          <svg viewBox="0 0 56 56" fill="none" aria-hidden="true">
+            <polygon points="28,6 48,17 48,39 28,50 8,39 8,17" stroke="currentColor" stroke-width="3.2"/>
+            <circle cx="28" cy="28" r="8" fill="currentColor"/>
+          </svg>
+          <div class="partner-name-box">
+            <strong>نیروگاه توس</strong>
+            <span>TOOS POWER GEN</span>
+          </div>
+        </div>
+
+        <div class="logo-tile">
+          <svg viewBox="0 0 56 56" fill="none" aria-hidden="true">
+            <rect x="9" y="9" width="38" height="38" stroke="currentColor" stroke-width="3.2"/>
+            <path d="M9 28 H47 M28 9 V47" stroke="currentColor" stroke-width="2.6"/>
+          </svg>
+          <div class="partner-name-box">
+            <strong>پتروپالایش پارس</strong>
+            <span>PARS REFINING CO</span>
+          </div>
+        </div>
+
+        <div class="logo-tile">
+          <svg viewBox="0 0 56 56" fill="none" aria-hidden="true">
+            <path d="M28 8 L48 46 H8 Z" stroke="currentColor" stroke-width="3.2"/>
+            <circle cx="28" cy="34" r="5.5" fill="currentColor"/>
+          </svg>
+          <div class="partner-name-box">
+            <strong>فولاد آلیاژی سپاهان</strong>
+            <span>SEPAHAN ALLOY</span>
+          </div>
+        </div>
+
+        <div class="logo-tile">
+          <svg viewBox="0 0 56 56" fill="none" aria-hidden="true">
+            <circle cx="28" cy="28" r="19" stroke="currentColor" stroke-width="3.2"/>
+            <path d="M18 28 L25 35 L39 21" stroke="currentColor" stroke-width="3.2"/>
+          </svg>
+          <div class="partner-name-box">
+            <strong>توربین‌سازان البرز</strong>
+            <span>ALBORZ TURBINE</span>
+          </div>
+        </div>
+
+        <div class="logo-tile">
+          <svg viewBox="0 0 56 56" fill="none" aria-hidden="true">
+            <path d="M11 11 H45 L37 45 H19 Z" stroke="currentColor" stroke-width="3.2"/>
+          </svg>
+          <div class="partner-name-box">
+            <strong>صنایع سیمان شرق</strong>
+            <span>SHARGH CEMENT</span>
+          </div>
+        </div>
+
+        <div class="logo-tile">
+          <svg viewBox="0 0 56 56" fill="none" aria-hidden="true">
+            <rect x="10" y="13" width="15" height="30" fill="currentColor"/>
+            <rect x="31" y="13" width="15" height="30" stroke="currentColor" stroke-width="3.2"/>
+          </svg>
+          <div class="partner-name-box">
+            <strong>ماشین‌سازی اراک</strong>
+            <span>ARAK HEAVY IND</span>
+          </div>
+        </div>
+
+        <div class="logo-tile">
+          <svg viewBox="0 0 56 56" fill="none" aria-hidden="true">
+            <polygon points="28,7 49,28 28,49 7,28" stroke="currentColor" stroke-width="3.2"/>
+            <circle cx="28" cy="28" r="6.5" fill="currentColor"/>
+          </svg>
+          <div class="partner-name-box">
+            <strong>نفت و گاز فلات</strong>
+            <span>FALAT OIL &amp; GAS</span>
+          </div>
+        </div>
+
+        <div class="logo-tile">
+          <svg viewBox="0 0 56 56" fill="none" aria-hidden="true">
+            <circle cx="21" cy="28" r="12" stroke="currentColor" stroke-width="3.2"/>
+            <circle cx="35" cy="28" r="12" stroke="currentColor" stroke-width="3.2"/>
+          </svg>
+          <div class="partner-name-box">
+            <strong>مهندسی خطوط انتقال</strong>
+            <span>PIPELINE ENG</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ۴. نقشه موقعیت مکانی + دو تصویر کارگاهی ================= -->
+  <section class="location-gallery-section">
+    <div class="container">
+      <div class="slot-divider">
+        <div class="slots"><i></i><i></i><i></i></div>
+        <div class="rule"></div>
+        <span class="coord">SEC-03 // FACILITY LOCATION &amp; WORKSHOP</span>
+      </div>
+
+      <div class="loc-grid">
+        <div class="map-frame-box">
+          <div class="map-top-bar">
+            <div>
+              <div class="sec-kicker">LOCATION MAP</div>
+              <h3 style="font-size:19px; font-weight:900;">نشانی دفتر مرکزی</h3>
+            </div>
+            <a href="https://maps.google.com" target="_blank" rel="noopener" class="btn-outline-insert">باز کردن در مسیریاب ↗</a>
+          </div>
+
+          <div class="map-canvas">
+            <img class="map-bg-photo" src="https://images.unsplash.com/photo-1513828583688-c52646db42da?auto=format&fit=crop&w=1500&q=80" alt="موقعیت دفتر مرکزی اهرم صنعت" />
+
+            <div class="map-pin-card">
+              <strong>اهرم صنعت</strong>
+              <p>تهران، بازار آهن شاد آباد، بلوار مدائن، میدان شهیدان انصاری و رامندی</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="facility-side-stack">
+          <div class="side-photo-card">
+            <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80" alt="سالن ماشین‌کاری و تراش سنگین" />
+            <span class="side-photo-label">دپارتمان ماشین‌کاری سنگین CNC</span>
+          </div>
+          <div class="side-photo-card">
+            <img src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=800&q=80" alt="سالن برش لیزر و فرم‌دهی" />
+            <span class="side-photo-label">دپارتمان برش لیزر فایبر و فرم‌دهی</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ۵. سوالات متداول (FAQ) ================= -->
+  <section id="faq" class="faq-section">
+    <div class="container">
+      <div class="slot-divider">
+        <div class="slots"><i></i><i></i><i></i></div>
+        <div class="rule"></div>
+        <span class="coord">SEC-04 // FREQUENTLY ASKED QUESTIONS</span>
+      </div>
+
+      <div class="faq-layout">
+        <div class="faq-intro">
+          <div class="sec-kicker">FAQ // راهنمای همکاری</div>
+          <h2 class="sec-heading">سوالات متداول پیش از ثبت سفارش</h2>
+          <p>
+            پاسخ به پرتکرارترین پرسش‌های کارفرمایان درباره فرمت فایل‌های نقشه، تیراژ ساخت و نحوه تحویل قطعات.
+          </p>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item is-open">
+            <button type="button" class="faq-question" onclick="toggleFaq(this)">
+              <span>چه فرمت‌هایی از نقشه فنی برای بررسی و ساخت قابل پذیرش است؟</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              فایل‌های سه‌بعدی با فرمت‌های STEP، IGES و SolidWorks به همراه نقشه‌های دوبعدی ساخت (PDF، DWG یا DXF) که تلرانس‌های ابعادی و هندسی روی آن‌ها مشخص شده باشد قابل پذیرش است. در صورتی که تنها قطعه نمونه فیزیکی در اختیار دارید، واحد مهندسی امکان مهندسی معکوس و تهیه نقشه ساخت را دارد.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" onclick="toggleFaq(this)">
+              <span>آیا امکان ساخت تک‌قطعه یا نمونه اولیه (Prototype) وجود دارد؟</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              بله؛ علاوه بر تولید تیراژ و سری‌تراشی، ساخت تک‌قطعات حساس، قطعات اورهال اضطراری و نمونه اولیه (First Article) پیش از ورود به تولید انبوه در هر دو دپارتمان برش لیزر و ماشین‌کاری CNC انجام می‌شود.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" onclick="toggleFaq(this)">
+              <span>آیا امکان بازدید حضوری از خط تولید وجود دارد؟</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              بله؛ کارفرمایان و نمایندگان فنی شرکت‌ها می‌توانند پیش از عقد قرارداد یا در حین اجرای پروژه، با هماهنگی قبلی از سالن‌های ماشین‌کاری و برش لیزر بازدید کنند.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-title">اهرم صنعت</div>
+          <p>ارائه‌دهنده خدمات تخصصی ماشین‌کاری سنگین، برش لیزر و ساخت قطعات صنعتی با کنترل کیفیت مستند.</p>
+        </div>
+        <div>
+          <div class="footer-title">دسترسی سریع</div>
+          <ul class="footer-list">
+            <li><a href="home-day-petrol-preview-v2_4.html#about">معرفی مجموعه</a></li>
+            <li><a href="home-day-petrol-preview-v2_4.html#services">خدمات</a></li>
+            <li><a href="blog-archive-v2.html">یادداشت</a></li>
+            <li><a href="#">تماس با ما</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-title">واحد فنی و فروش</div>
+          <ul class="footer-list">
+            <li>تلفن: <span class="mono">021-66140927</span></li>
+            <li>موبایل: <span class="mono">09122262187</span></li>
+            <li>ایمیل: <span class="mono">info@ahromsanat.ir</span></li>
+            <li>تهران، بازار آهن شاد آباد، بلوار مدائن، میدان شهیدان انصاری و رامندی</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© ۱۴۰۴ اهرم صنعت — تمامی حقوق محفوظ است.</span>
+        <span class="mono">CONTACT // V4-VISUAL-DOCK-STUDIO</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function toggleFaq(btn) {
+      const item = btn.closest('.faq-item');
+      const isOpen = item.classList.contains('is-open');
+      document.querySelectorAll('.faq-item').forEach(el => el.classList.remove('is-open'));
+      if (!isOpen) {
+        item.classList.add('is-open');
+      }
+    }
+
+    function updateFileName(input) {
+      const display = document.getElementById('fileNameDisplay');
+      if (input.files && input.files.length > 0) {
+        display.textContent = input.files[0].name;
+      } else {
+        display.textContent = 'انتخاب فایل از سیستم...';
+      }
+    }
+
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      const msg = document.getElementById('formStatusMsg');
+      msg.style.display = 'block';
+      e.target.reset();
+      document.getElementById('fileNameDisplay').textContent = 'انتخاب فایل از سیستم...';
+    }
+  </script>
+</body>
+</html>

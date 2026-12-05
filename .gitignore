@@ -1,0 +1,29 @@
+# Dependencies and build caches
+node_modules/
+.cache/
+.parcel-cache/
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+*.local
+
+# WordPress/runtime artifacts
+wp-config.php
+uploads/
+*.log
+
+# Generated archives and temporary files
+*.zip
+*.tar.gz
+tmp/
+.tmp/
+
+# IDE and OS metadata
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
+

@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>آرشیو بلاگ و یادداشت‌های فنی | هلدینگ صنعتی صنعت‌گستر پارس</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #eef2f3;
+      --bg-alt: #e3eaec;
+      --surface: #ffffff;
+      --ink: #0e171d;
+      --ink-soft: #2b3c46;
+      --muted: #566b77;
+      --accent: #007a87;
+      --accent-dark: #005862;
+      --accent-ink: #ffffff;
+      --accent-glow: rgba(0, 122, 135, 0.14);
+      --line: rgba(14, 23, 29, 0.13);
+      --line-strong: rgba(0, 122, 135, 0.32);
+      --header-bg: rgba(238, 242, 243, 0.92);
+      --tool-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg fill='none' stroke='%23007a87' stroke-opacity='0.075' stroke-width='1'%3E%3Cpath d='M45 14 L72 34 L62 72 L35 52 Z'/%3E%3Ccircle cx='53.5' cy='43' r='6.5' stroke='%23007a87' stroke-opacity='0.22'/%3E%3Cpath d='M138 22 L166 70 L110 70 Z' stroke-linejoin='round'/%3E%3Ccircle cx='138' cy='53' r='6' stroke='%23007a87' stroke-opacity='0.22'/%3E%3Cpolygon points='135,112 158,125 158,151 135,164 112,151 112,125'/%3E%3Ccircle cx='135' cy='138' r='8'/%3E%3Crect x='22' y='128' width='52' height='14' rx='7'/%3E%3Cpath d='M90 84 V96 M84 90 H96' stroke='%23007a87' stroke-opacity='0.28'/%3E%3C/g%3E%3C/svg%3E");
+      --container: 1280px;
+      --mono: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Vazirmatn', 'Segoe UI', Tahoma, sans-serif;
+      background-color: var(--bg);
+      background-image: var(--tool-pattern);
+      background-size: 180px 180px;
+      background-attachment: fixed;
+      color: var(--ink);
+      line-height: 1.85;
+      font-size: 15.5px;
+      overflow-x: clip;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input { font-family: inherit; }
+    img { display: block; max-width: 100%; }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    .mono {
+      font-family: var(--mono);
+      font-variant-numeric: tabular-nums;
+      direction: ltr;
+      display: inline-block;
+    }
+
+    /* ================= Primitives ================= */
+    .btn-insert {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 26px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-size: 14px;
+      font-weight: 800;
+      border: none;
+      cursor: pointer;
+      clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+      transition: transform 0.2s, background-color 0.2s;
+    }
+    .btn-insert:hover { transform: translateY(-2px); background: var(--accent-dark); }
+
+    .slot-divider {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 10px 0 18px;
+    }
+    .slot-divider .slots { display: flex; gap: 7px; flex-shrink: 0; }
+    .slot-divider .slots i {
+      display: block;
+      width: 24px;
+      height: 6px;
+      border-radius: 99px;
+      border: 1.5px solid var(--accent);
+    }
+    .slot-divider .slots i:first-child { background: var(--accent); }
+    .slot-divider .rule { flex: 1; height: 1px; background: var(--line); }
+    .slot-divider .coord { font-family: var(--mono); font-size: 11px; color: var(--muted); font-weight: 700; }
+
+    /* ================= Header ================= */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: var(--header-bg);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 76px;
+      gap: 20px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 900;
+      font-size: 16px;
+    }
+    .brand-insert-svg { width: 32px; height: 32px; color: var(--accent); flex-shrink: 0; }
+    .nav-links {
+      display: flex;
+      gap: 26px;
+      list-style: none;
+      align-items: center;
+    }
+    .nav-links > li { position: relative; }
+    .nav-links a {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--muted);
+      transition: color 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 8px 0;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+    .dropdown-menu {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      min-width: 260px;
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-top: 3px solid var(--accent);
+      padding: 8px;
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      box-shadow: 0 14px 30px rgba(14, 23, 29, 0.12);
+      clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+    }
+    .nav-links > li:hover .dropdown-menu { display: flex; }
+    .dropdown-menu a { padding: 10px 14px; font-size: 13px; color: var(--ink); }
+    .dropdown-menu a:hover { background: var(--accent-glow); color: var(--accent); }
+
+    /* ================= 1. Editorial Blueprint Hero (نامتقارن و معماری، بدون مقاله ویژه تکراری) ================= */
+    .blueprint-hero {
+      position: relative;
+      padding: 38px 0 42px;
+      overflow: hidden;
+    }
+    .hero-bg-watermark {
+      position: absolute;
+      left: -90px;
+      top: -50px;
+      width: 480px;
+      height: 480px;
+      pointer-events: none;
+      opacity: 0.38;
+    }
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+    .breadcrumb a:hover { color: var(--accent); }
+    .breadcrumb .sep { color: var(--accent); }
+
+    .hero-split-box {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 32px;
+      align-items: stretch;
+    }
+
+    .hero-title-pane {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-right: 5px solid var(--accent);
+      padding: 36px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      clip-path: polygon(0 0, calc(100% - 26px) 0, 100% 26px, 100% 100%, 0 100%);
+    }
+    .archive-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      align-self: flex-start;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 800;
+      background: var(--accent);
+      color: #fff;
+      padding: 5px 14px;
+      margin-bottom: 16px;
+      clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+    }
+    .hero-title-pane h1 {
+      font-size: clamp(28px, 3.5vw, 44px);
+      font-weight: 900;
+      line-height: 1.24;
+      margin-bottom: 12px;
+    }
+    .hero-title-pane h1 span { color: var(--accent); }
+    .hero-title-pane p {
+      color: var(--ink-soft);
+      font-size: 15px;
+      line-height: 1.9;
+      max-width: 620px;
+    }
+
+    /* پنل شاخص آماری و ناوبری سریع در سمت چپ هیرو */
+    .hero-telemetry-pane {
+      background: var(--ink);
+      color: #fff;
+      padding: 30px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-top: 4px solid var(--accent);
+      clip-path: polygon(22px 0, 100% 0, 100% 100%, 0 100%, 0 22px);
+    }
+    .tele-kicker {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 800;
+      color: #5eead4;
+      letter-spacing: 0.04em;
+      margin-bottom: 14px;
+    }
+    .tele-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.18);
+    }
+    .tele-stat-item strong {
+      display: block;
+      font-family: var(--mono);
+      font-size: 26px;
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.2;
+    }
+    .tele-stat-item span {
+      font-size: 12px;
+      color: #94a3b8;
+    }
+    .tele-note {
+      padding-top: 16px;
+      font-size: 13px;
+      color: #cbd5e1;
+      line-height: 1.75;
+    }
+
+    /* ================= 2. Archive Section: نوار فیلتر چسبیده + چیدمان مهندسی پله‌ای کارت‌ها ================= */
+    .archive-catalog-section {
+      padding: 10px 0 92px;
+    }
+
+    /* نوار فیلتر دسته‌بندی دقیقاً متصل به بالای کارت‌ها */
+    .attached-filter-dock {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--accent);
+      padding: 18px 22px;
+      margin-bottom: 34px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      box-shadow: 0 12px 28px rgba(14, 23, 29, 0.05);
+      clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 0 100%);
+    }
+    .cat-pills {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .cat-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 18px;
+      background: var(--bg);
+      color: var(--ink-soft);
+      border: 1px solid var(--line);
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+      transition: all 0.2s;
+    }
+    .cat-btn .count-tag {
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 1px 6px;
+      background: rgba(14, 23, 29, 0.08);
+      border-radius: 2px;
+    }
+    .cat-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .cat-btn.is-active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .cat-btn.is-active .count-tag {
+      background: rgba(255, 255, 255, 0.22);
+      color: #fff;
+    }
+
+    .toolbar-left-tools {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .search-box {
+      position: relative;
+      min-width: 250px;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 10px 14px 10px 38px;
+      background: var(--bg);
+      border: 1.5px solid var(--line);
+      font-size: 13.5px;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.2s, background-color 0.2s;
+    }
+    .search-box input:focus {
+      border-color: var(--accent);
+      background: #fff;
+    }
+    .search-box .search-ico {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--accent);
+      font-weight: 900;
+      pointer-events: none;
+    }
+
+    /* ================= چیدمان نوآورانه گرید: ترکیب ریتم نامتقارن پله‌ای (Staggered Blueprint Grid) ================= */
+    .innovative-posts-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    /* کارت‌های استاندارد با همان طراحی محبوب نسخه قبل */
+    .tech-post-card {
+      grid-column: span 4;
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      clip-path: polygon(0 0, calc(100% - 24px) 0, 100% 24px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
+      transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.28s, border-color 0.28s;
+    }
+
+    /* نوآوری در چیدمان وقتی همه مطالب نمایش داده می‌شوند:
+       - کارت ۱: پهن‌تر (۷ ستون) با چیدمان افقی داخلی
+       - کارت ۲: ۵ ستون عمودی در کنار کارت ۱
+       - کارت‌های ۳، ۴، ۵: ۳ ستونه منظم با آفست پله‌ای ظریف روی کارت میانی
+       - کارت ۶ و ۷: چیدمان نامتقارن ۵ و ۷ ستونه در ردیف سوم */
+    .innovative-posts-grid.is-editorial-mode .tech-post-card:nth-child(1) {
+      grid-column: span 7;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      grid-template-rows: auto 1fr auto;
+    }
+    .innovative-posts-grid.is-editorial-mode .tech-post-card:nth-child(1) .tpc-top-wrap {
+      display: contents;
+    }
+    .innovative-posts-grid.is-editorial-mode .tech-post-card:nth-child(1) .tpc-header-strip {
+      grid-column: 1 / -1;
+    }
+    .innovative-posts-grid.is-editorial-mode .tech-post-card:nth-child(1) .tpc-media-wrap {
+      aspect-ratio: auto;
+      min-height: 270px;
+    }
+    .innovative-posts-grid.is-editorial-mode .tech-post-card:nth-child(1) .tpc-body {
+      padding: 26px 28px;
+      justify-content: center;
+    }
+    .innovative-posts-grid.is-editorial-mode .tech-post-card:nth-child(1) .tpc-body h3 {
+      font-size: 20px;
+    }
+    .innovative-posts-grid.is-editorial-mode .tech-post-card:nth-child(1) .tpc-footer {
+      grid-column: 1 / -1;
+    }
+
+    .innovative-posts-grid.is-editorial-mode .tech-post-card:nth-child(2) {
+      grid-column: span 5;
+    }
+
+    /* ردیف دوم: ۳ کارت ۴ ستونه با شیفت پله‌ای معماری */
+    .innovative-posts-grid.is-editorial-mode .tech-post-card:nth-child(4) {
+      transform: translateY(16px);
+    }
+    .innovative-posts-grid.is-editorial-mode .tech-post-card:nth-child(4):hover {
+      transform: translateY(10px);
+    }
+
+    /* ردیف سوم: کارت ۶ عمودی ۵ ستونه + کارت ۷ افقی ۷ ستونه */
+    .innovative-posts-grid.is-editorial-mode .tech-post-card:nth-child(6) {
+      grid-column: span 5;
+      margin-top: 16px;
+    }
+    .innovative-posts-grid.is-editorial-mode .tech-post-card:nth-child(7) {
+      grid-column: span 7;
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      grid-template-rows: auto 1fr auto;
+    }
+    .innovative-posts-grid.is-editorial-mode .tech-post-card:nth-child(7) .tpc-top-wrap {
+      display: contents;
+    }
+    .innovative-posts-grid.is-editorial-mode .tech-post-card:nth-child(7) .tpc-header-strip {
+      grid-column: 1 / -1;
+    }
+    .innovative-posts-grid.is-editorial-mode .tech-post-card:nth-child(7) .tpc-media-wrap {
+      aspect-ratio: auto;
+      min-height: 270px;
+      order: 2;
+    }
+    .innovative-posts-grid.is-editorial-mode .tech-post-card:nth-child(7) .tpc-body {
+      padding: 26px 28px;
+      justify-content: center;
+      order: 1;
+    }
+    .innovative-posts-grid.is-editorial-mode .tech-post-card:nth-child(7) .tpc-body h3 {
+      font-size: 20px;
+    }
+    .innovative-posts-grid.is-editorial-mode .tech-post-card:nth-child(7) .tpc-footer {
+      grid-column: 1 / -1;
+      order: 3;
+    }
+
+    .tech-post-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--accent);
+      box-shadow: 0 20px 38px rgba(14, 23, 29, 0.1);
+    }
+    .tech-post-card.is-hidden {
+      display: none !important;
+    }
+
+    /* نوار بالایی کارت شبیه سربرگ برگه فنی */
+    .tpc-header-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 18px;
+      background: var(--bg);
+      border-bottom: 1px solid var(--line);
+      font-size: 11.5px;
+    }
+    .tpc-doc-id {
+      font-family: var(--mono);
+      font-weight: 800;
+      color: var(--muted);
+    }
+    .tpc-cat-chip {
+      font-weight: 800;
+      color: var(--accent-dark);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tpc-cat-chip::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      background: var(--accent);
+      clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+    }
+
+    /* قاب تصویر کارت */
+    .tpc-media-wrap {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: var(--ink);
+    }
+    .tpc-media-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s ease;
+    }
+    .tech-post-card:hover .tpc-media-wrap img {
+      transform: scale(1.06);
+    }
+    .tpc-media-wrap::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 55%, rgba(14, 23, 29, 0.72) 100%);
+      pointer-events: none;
+    }
+    .tpc-date-badge {
+      position: absolute;
+      bottom: 12px;
+      right: 14px;
+      z-index: 2;
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .tpc-read-badge {
+      position: absolute;
+      bottom: 12px;
+      left: 14px;
+      z-index: 2;
+      background: rgba(0, 122, 135, 0.92);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 9px;
+      clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+    }
+
+    /* بدنه محتوایی کارت */
+    .tpc-body {
+      padding: 22px 24px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+      border-right: 3px solid transparent;
+      transition: border-color 0.25s;
+    }
+    .tech-post-card:hover .tpc-body {
+      border-right-color: var(--accent);
+    }
+    .tpc-body h3 {
+      font-size: 17.5px;
+      font-weight: 900;
+      line-height: 1.45;
+      color: var(--ink);
+      transition: color 0.2s;
+    }
+    .tech-post-card:hover .tpc-body h3 {
+      color: var(--accent-dark);
+    }
+    .tpc-body p {
+      font-size: 13.8px;
+      color: var(--ink-soft);
+      line-height: 1.85;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* فوتر کارت */
+    .tpc-footer {
+      padding: 14px 24px;
+      border-top: 1px solid var(--line);
+      background: linear-gradient(90deg, rgba(0, 122, 135, 0.04) 0%, transparent 100%);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--ink);
+      transition: background-color 0.25s, color 0.25s;
+    }
+    .tech-post-card:hover .tpc-footer {
+      background: var(--accent);
+      color: #fff;
+    }
+    .tpc-arrow {
+      display: inline-grid;
+      place-items: center;
+      width: 26px;
+      height: 26px;
+      background: var(--accent-glow);
+      color: var(--accent-dark);
+      font-weight: 900;
+      transition: background-color 0.25s, color 0.25s, transform 0.25s;
+    }
+    .tech-post-card:hover .tpc-arrow {
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+      transform: translateX(-4px);
+    }
+
+    .empty-filter-msg {
+      display: none;
+      grid-column: 1 / -1;
+      background: var(--surface);
+      border: 1px dashed var(--line-strong);
+      padding: 40px;
+      text-align: center;
+      font-weight: 800;
+      color: var(--muted);
+    }
+
+    /* ================= Pagination ================= */
+    .pagination-bar {
+      margin-top: 54px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .page-btn {
+      min-width: 42px;
+      height: 42px;
+      padding: 0 14px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--ink);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+      transition: all 0.2s;
+    }
+    .page-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .page-btn.is-current {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 2px solid var(--accent);
+      background: var(--surface);
+      padding: 44px 0 26px;
+      font-size: 13.5px;
+      color: var(--ink-soft);
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1fr;
+      gap: 40px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--line);
+    }
+    .footer-title { font-weight: 900; font-size: 15px; margin-bottom: 12px; }
+    .footer-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .footer-list a:hover { color: var(--accent); }
+    .footer-bottom {
+      padding-top: 18px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 1024px) {
+      .hero-split-box, .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .tech-post-card,
+      .innovative-posts-grid.is-editorial-mode .tech-post-card:nth-child(1),
+      .innovative-posts-grid.is-editorial-mode .tech-post-card:nth-child(2),
+      .innovative-posts-grid.is-editorial-mode .tech-post-card:nth-child(6),
+      .innovative-posts-grid.is-editorial-mode .tech-post-card:nth-child(7) {
+        grid-column: span 6;
+        display: flex;
+        flex-direction: column;
+        margin-top: 0;
+      }
+      .innovative-posts-grid.is-editorial-mode .tech-post-card:nth-child(1) .tpc-top-wrap,
+      .innovative-posts-grid.is-editorial-mode .tech-post-card:nth-child(7) .tpc-top-wrap {
+        display: block;
+      }
+      .innovative-posts-grid.is-editorial-mode .tech-post-card:nth-child(7) .tpc-media-wrap,
+      .innovative-posts-grid.is-editorial-mode .tech-post-card:nth-child(7) .tpc-body {
+        order: unset;
+      }
+      .innovative-posts-grid.is-editorial-mode .tech-post-card:nth-child(4) {
+        transform: none;
+      }
+    }
+    @media (max-width: 700px) {
+      .nav-links { display: none; }
+      .tech-post-card,
+      .innovative-posts-grid.is-editorial-mode .tech-post-card:nth-child(1),
+      .innovative-posts-grid.is-editorial-mode .tech-post-card:nth-child(2),
+      .innovative-posts-grid.is-editorial-mode .tech-post-card:nth-child(6),
+      .innovative-posts-grid.is-editorial-mode .tech-post-card:nth-child(7) {
+        grid-column: span 12;
+      }
+      .hero-title-pane { padding: 26px 22px; }
+      .search-box { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- هدر چسبنده -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="home-page.html" class="brand">
+        <svg class="brand-insert-svg" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <path d="M9 3 L32 8 L27 33 L4 28 Z" stroke="currentColor" stroke-width="2.4" fill="currentColor" fill-opacity="0.12"/>
+          <circle cx="18" cy="18" r="5" stroke="currentColor" stroke-width="2.2"/>
+        </svg>
+        <span>هلدینگ صنعتی صنعت‌گستر پارس</span>
+      </a>
+
+      <nav>
+        <ul class="nav-links">
+          <li><a href="home-page.html">صفحه اصلی</a></li>
+          <li><a href="home-page.html#about">معرفی مجموعه</a></li>
+          <li>
+            <a href="home-page.html#services">دپارتمان‌های ساخت ▾</a>
+            <div class="dropdown-menu">
+              <a href="service-page.html">۰۱. برش لیزر فایبر و فرم‌دهی</a>
+              <a href="single-project-page.html">۰۲. تراشکاری و ماشین‌کاری CNC</a>
+            </div>
+          </li>
+          <li><a href="#" class="active">بلاگ و مقالات فنی</a></li>
+          <li><a href="contact-page-v4.html">تماس با ما</a></li>
+        </ul>
+      </nav>
+
+      <a href="contact-page-v4.html" class="btn-insert" style="padding:10px 20px; font-size:13px;">ارسال نقشه پروژه ←</a>
+    </div>
+  </header>
+
+  <!-- ================= ۱. هدر معماری آرشیو (بدون باکس مقاله ویژه) ================= -->
+  <section class="blueprint-hero">
+    <svg class="hero-bg-watermark" viewBox="0 0 400 400" fill="none" aria-hidden="true">
+      <polygon points="200,20 356,110 356,290 200,380 44,290 44,110" stroke="#007a87" stroke-opacity="0.2" stroke-width="1.5"/>
+      <circle cx="200" cy="200" r="95" stroke="#007a87" stroke-opacity="0.18" stroke-width="1.5"/>
+    </svg>
+
+    <div class="container">
+      <nav class="breadcrumb" aria-label="مسیر صفحه">
+        <a href="home-page.html">صفحه اصلی</a>
+        <span class="sep">/</span>
+        <span style="color:var(--ink);">بلاگ و یادداشت‌های فنی</span>
+      </nav>
+
+      <div class="hero-split-box">
+        <div class="hero-title-pane">
+          <div>
+            <div class="archive-badge">ENGINEERING JOURNAL // ARCHIVE</div>
+            <h1>بلاگ تخصصی و <span>یادداشت‌های مهندسی</span></h1>
+            <p>
+              مقالات کاربردی درباره ماشین‌کاری دقیق، متالورژی و عملیات حرارتی، استانداردهای کنترل کیفیت و تجربه‌های اجرایی خط تولید در مجموعه صنعت‌گستر پارس.
+            </p>
+          </div>
+        </div>
+
+        <aside class="hero-telemetry-pane" aria-label="آمار آرشیو مقالات">
+          <div>
+            <div class="tele-kicker">PUBLICATION INDEX</div>
+            <div class="tele-stats">
+              <div class="tele-stat-item">
+                <strong>۰۷</strong>
+                <span>مقاله فنی منتشرشده</span>
+              </div>
+              <div class="tele-stat-item">
+                <strong>۰۳</strong>
+                <span>حوزه تخصصی ساخت</span>
+              </div>
+            </div>
+          </div>
+          <p class="tele-note">
+            تمامی یادداشت‌ها بر پایه تجربیات واقعی سالن‌های ماشین‌کاری CNC، برش لیزر و آزمایشگاه کنترل کیفیت تدوین شده‌اند.
+          </p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ۲. نوار فیلتر دسته‌بندی دقیقاً بالای کارت‌ها + گرید نامتقارن پله‌ای ================= -->
+  <section class="archive-catalog-section">
+    <div class="container">
+      <!-- نوار فیلتر دسته‌بندی دقیقاً بالای کارت‌ها -->
+      <div class="attached-filter-dock" role="region" aria-label="فیلتر دسته‌بندی مقالات">
+        <div class="cat-pills">
+          <button type="button" class="cat-btn is-active" onclick="filterPosts('all', this)">
+            <span>همه مطالب</span>
+            <span class="count-tag">۰۷</span>
+          </button>
+          <button type="button" class="cat-btn" onclick="filterPosts('cnc', this)">
+            <span>ماشین‌کاری و CNC</span>
+            <span class="count-tag">۰۳</span>
+          </button>
+          <button type="button" class="cat-btn" onclick="filterPosts('laser', this)">
+            <span>برش لیزر و فرم‌دهی</span>
+            <span class="count-tag">۰۲</span>
+          </button>
+          <button type="button" class="cat-btn" onclick="filterPosts('qc', this)">
+            <span>متالورژی و کنترل کیفیت</span>
+            <span class="count-tag">۰۲</span>
+          </button>
+        </div>
+
+        <div class="toolbar-left-tools">
+          <div class="search-box">
+            <input type="search" id="blogSearchInput" placeholder="جستجو در عنوان مقالات..." oninput="searchPosts(this.value)" />
+            <span class="search-ico">⌕</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- گرید ۱۲ ستونه با ریتم نامتقارن و پله‌ای -->
+      <div class="innovative-posts-grid is-editorial-mode" id="postsGrid">
+        <!-- کارت ۱ (عریض ۷ ستونه افقی در ردیف اول) -->
+        <article class="tech-post-card" data-cat="cnc" data-title="اصول حفظ هم‌محوری و جلوگیری از تابیدگی در تراشکاری شفت‌های طویل فولادی">
+          <div class="tpc-top-wrap">
+            <div class="tpc-header-strip">
+              <span class="tpc-cat-chip">ماشین‌کاری و CNC</span>
+              <span class="tpc-doc-id">ART // 01</span>
+            </div>
+            <div class="tpc-media-wrap">
+              <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=900&q=85" alt="کنترل هم‌محوری شفت‌های طویل" />
+              <span class="tpc-date-badge">۱۸ آذر ۱۴۰۴</span>
+              <span class="tpc-read-badge">۶ دقیقه</span>
+            </div>
+            <div class="tpc-body">
+              <h3>اصول حفظ هم‌محوری و جلوگیری از تابیدگی در تراشکاری شفت‌های طویل فولادی</h3>
+              <p>
+                در ماشین‌کاری قطعات دوار با طول بیش از ۲ متر، انتخاب صحیح ذخیره سنگ‌زنی، استفاده از لینت‌های هیدرولیک و توالی تنش‌زدایی میان‌مرحله‌ای نقش تعیین‌کننده‌ای در رسیدن به تلرانس صدم میلی‌متر دارد.
+              </p>
+            </div>
+          </div>
+          <a href="#" class="tpc-footer">
+            <span>ادامه مطلب و بررسی فنی</span>
+            <span class="tpc-arrow">←</span>
+          </a>
+        </article>
+
+        <!-- کارت ۲ (۵ ستونه عمودی در کنار کارت ۱) -->
+        <article class="tech-post-card" data-cat="laser" data-title="مقایسه گاز نیتروژن و اکسیژن در برش لیزر فایبر ورق‌های استنلس استیل">
+          <div class="tpc-top-wrap">
+            <div class="tpc-header-strip">
+              <span class="tpc-cat-chip">برش لیزر و فرم‌دهی</span>
+              <span class="tpc-doc-id">ART // 02</span>
+            </div>
+            <div class="tpc-media-wrap">
+              <img src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=800&q=80" alt="برش لیزر فایبر ورق استیل" />
+              <span class="tpc-date-badge">۱۲ آذر ۱۴۰۴</span>
+              <span class="tpc-read-badge">۵ دقیقه</span>
+            </div>
+            <div class="tpc-body">
+              <h3>مقایسه گاز نیتروژن و اکسیژن در برش لیزر فایبر ورق‌های استنلس استیل</h3>
+              <p>
+                بررسی تاثیر نوع گاز کمکی بر کیفیت لبه برش، جلوگیری از اکسیداسیون سطح و آماده‌سازی مستقیم قطعات برای جوشکاری TIG در تجهیزات پالایشگاهی.
+              </p>
+            </div>
+          </div>
+          <a href="#" class="tpc-footer">
+            <span>ادامه مطلب و بررسی فنی</span>
+            <span class="tpc-arrow">←</span>
+          </a>
+        </article>
+
+        <!-- کارت ۳ (ردیف دوم - ستون اول) -->
+        <article class="tech-post-card" data-cat="qc" data-title="راهنمای تفسیر تلرانس‌های هندسی GD&T در نقشه‌های ساخت صنعتی">
+          <div class="tpc-top-wrap">
+            <div class="tpc-header-strip">
+              <span class="tpc-cat-chip">متالورژی و کنترل کیفیت</span>
+              <span class="tpc-doc-id">ART // 03</span>
+            </div>
+            <div class="tpc-media-wrap">
+              <img src="https://images.unsplash.com/photo-1537462715879-360eeb61a0ad?auto=format&fit=crop&w=800&q=80" alt="کنترل ابعادی و تلرانس‌های GD&T" />
+              <span class="tpc-date-badge">۰۴ آذر ۱۴۰۴</span>
+              <span class="tpc-read-badge">۷ دقیقه</span>
+            </div>
+            <div class="tpc-body">
+              <h3>راهنمای تفسیر تلرانس‌های هندسی GD&amp;T در نقشه‌های ساخت صنعتی</h3>
+              <p>
+                آشنایی با نمادهای هم‌محوری، توازی، تعامد و تختی و نحوه اندازه‌گیری دقیق آن‌ها با دستگاه CMM برای جلوگیری از خطا در خط مونتاژ.
+              </p>
+            </div>
+          </div>
+          <a href="#" class="tpc-footer">
+            <span>ادامه مطلب و بررسی فنی</span>
+            <span class="tpc-arrow">←</span>
+          </a>
+        </article>
+
+        <!-- کارت ۴ (ردیف دوم - ستون میانی با آفست پله‌ای) -->
+        <article class="tech-post-card" data-cat="cnc" data-title="انتخاب اینسرت و پارامترهای براده‌برداری بهینه برای فولاد آلیاژی MO40">
+          <div class="tpc-top-wrap">
+            <div class="tpc-header-strip">
+              <span class="tpc-cat-chip">ماشین‌کاری و CNC</span>
+              <span class="tpc-doc-id">ART // 04</span>
+            </div>
+            <div class="tpc-media-wrap">
+              <img src="https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?auto=format&fit=crop&w=800&q=80" alt="تراشکاری فولاد MO40" />
+              <span class="tpc-date-badge">۲۵ آبان ۱۴۰۴</span>
+              <span class="tpc-read-badge">۴ دقیقه</span>
+            </div>
+            <div class="tpc-body">
+              <h3>انتخاب اینسرت و پارامترهای براده‌برداری بهینه برای فولاد آلیاژی MO40</h3>
+              <p>
+                چگونه با انتخاب گرید مناسب اینسرت کاربایدی، سرعت برشی و عمق بار، عمر ابزار را افزایش دهیم و به زبری سطح مطلوب پیش از سنگ‌زنی برسیم.
+              </p>
+            </div>
+          </div>
+          <a href="#" class="tpc-footer">
+            <span>ادامه مطلب و بررسی فنی</span>
+            <span class="tpc-arrow">←</span>
+          </a>
+        </article>
+
+        <!-- کارت ۵ (ردیف دوم - ستون سوم) -->
+        <article class="tech-post-card" data-cat="qc" data-title="اهمیت آزمون التراسونیک (UT) روی شمش‌های فورج پیش از شروع ماشین‌کاری">
+          <div class="tpc-top-wrap">
+            <div class="tpc-header-strip">
+              <span class="tpc-cat-chip">متالورژی و کنترل کیفیت</span>
+              <span class="tpc-doc-id">ART // 05</span>
+            </div>
+            <div class="tpc-media-wrap">
+              <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80" alt="آزمون غیرمخرب التراسونیک" />
+              <span class="tpc-date-badge">۱۶ آبان ۱۴۰۴</span>
+              <span class="tpc-read-badge">۵ دقیقه</span>
+            </div>
+            <div class="tpc-body">
+              <h3>اهمیت آزمون التراسونیک (UT) روی شمش‌های فورج پیش از شروع ماشین‌کاری</h3>
+              <p>
+                شناسایی ناپیوستگی‌ها، حفره‌های داخلی و ترک‌های میکروسکوپی در متریال خام پیش از صرف زمان و هزینه ماشین‌کاری سنگین روی قطعات حساس.
+              </p>
+            </div>
+          </div>
+          <a href="#" class="tpc-footer">
+            <span>ادامه مطلب و بررسی فنی</span>
+            <span class="tpc-arrow">←</span>
+          </a>
+        </article>
+
+        <!-- کارت ۶ (ردیف سوم - ۵ ستونه عمودی) -->
+        <article class="tech-post-card" data-cat="laser" data-title="محاسبه ضریب K-Factor و شعاع خمش مجاز در طراحی قطعات ورق‌کاری">
+          <div class="tpc-top-wrap">
+            <div class="tpc-header-strip">
+              <span class="tpc-cat-chip">برش لیزر و فرم‌دهی</span>
+              <span class="tpc-doc-id">ART // 06</span>
+            </div>
+            <div class="tpc-media-wrap">
+              <img src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=800&q=80" alt="خم‌کاری دقیق ورق CNC" />
+              <span class="tpc-date-badge">۰۷ آبان ۱۴۰۴</span>
+              <span class="tpc-read-badge">۶ دقیقه</span>
+            </div>
+            <div class="tpc-body">
+              <h3>محاسبه ضریب K-Factor و شعاع خمش مجاز در طراحی قطعات ورق‌کاری</h3>
+              <p>
+                نکات کلیدی در گسترده‌گیری (Sheet Metal Flat Pattern) برای جلوگیری از ترک‌خوردگی در خط خم و رسیدن به ابعاد نهایی دقیق در پرس برک CNC.
+              </p>
+            </div>
+          </div>
+          <a href="#" class="tpc-footer">
+            <span>ادامه مطلب و بررسی فنی</span>
+            <span class="tpc-arrow">←</span>
+          </a>
+        </article>
+
+        <!-- کارت ۷ (ردیف سوم - عریض ۷ ستونه افقی برعکس کارت ۱) -->
+        <article class="tech-post-card" data-cat="cnc" data-title="مزایای فرزکاری ۵ محور هم‌زمان در ساخت پروانه‌ها و قطعات پیچیده">
+          <div class="tpc-top-wrap">
+            <div class="tpc-header-strip">
+              <span class="tpc-cat-chip">ماشین‌کاری و CNC</span>
+              <span class="tpc-doc-id">ART // 07</span>
+            </div>
+            <div class="tpc-media-wrap">
+              <img src="https://images.unsplash.com/photo-1537462715879-360eeb61a0ad?auto=format&fit=crop&w=900&q=85" alt="فرزکاری ۵ محور CNC" />
+              <span class="tpc-date-badge">۲۸ مهر ۱۴۰۴</span>
+              <span class="tpc-read-badge">۵ دقیقه</span>
+            </div>
+            <div class="tpc-body">
+              <h3>مزایای فرزکاری ۵ محور هم‌زمان در ساخت پروانه‌ها و قطعات پیچیده</h3>
+              <p>
+                کاهش تعداد دفعات بستن قطعه (Setup)، حذف خطاهای تجمعی و دستیابی به سطوح آزاد با کیفیت بالا در یک مرحله ماشین‌کاری یکپارچه بدون نیاز به فیکسچرهای متعدد.
+              </p>
+            </div>
+          </div>
+          <a href="#" class="tpc-footer">
+            <span>ادامه مطلب و بررسی فنی</span>
+            <span class="tpc-arrow">←</span>
+          </a>
+        </article>
+
+        <div class="empty-filter-msg" id="emptyFilterMsg">
+          مقاله‌ای با این فیلتر یا عبارت جستجو یافت نشد.
+        </div>
+      </div>
+
+      <!-- صفحه‌بندی -->
+      <nav class="pagination-bar" aria-label="صفحه‌بندی مقالات">
+        <button type="button" class="page-btn is-current">۱</button>
+        <button type="button" class="page-btn">۲</button>
+        <button type="button" class="page-btn">۳</button>
+        <button type="button" class="page-btn">صفحه بعد ←</button>
+      </nav>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-title">هلدینگ صنعتی صنعت‌گستر پارس</div>
+          <p>ارائه‌دهنده خدمات تخصصی ماشین‌کاری سنگین، برش لیزر و ساخت قطعات صنعتی با کنترل کیفیت مستند.</p>
+        </div>
+        <div>
+          <div class="footer-title">دسترسی سریع</div>
+          <ul class="footer-list">
+            <li><a href="home-page.html">صفحه اصلی</a></li>
+            <li><a href="service-page.html">دپارتمان‌های ساخت</a></li>
+            <li><a href="single-project-page.html">پرونده‌های اجرایی</a></li>
+            <li><a href="contact-page-v4.html">تماس با ما</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-title">اطلاعات تماس</div>
+          <ul class="footer-list">
+            <li>تلفن: <span class="mono">021-88776655</span></li>
+            <li>ایمیل: <span class="mono">info@sanatgostar.ir</span></li>
+            <li>شهرک صنعتی، بلوار صنعتگران، پلاک ۴۲</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© ۱۴۰۴ هلدینگ صنعتی صنعت‌گستر پارس — تمامی حقوق محفوظ است.</span>
+        <span class="mono">BLOG ARCHIVE // V2-STAGGERED-BLUEPRINT</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    let currentCategory = 'all';
+    let currentQuery = '';
+
+    function applyBlogFilters() {
+      const grid = document.getElementById('postsGrid');
+      const cards = document.querySelectorAll('.tech-post-card');
+      let visibleCount = 0;
+
+      // وقتی فیلتر یا جستجو فعال می‌شود، چیدمان به گرید ۳ ستونه منظم برمی‌گردد تا هیچ حفره‌ای ایجاد نشود
+      const isDefaultView = currentCategory === 'all' && !currentQuery;
+      grid.classList.toggle('is-editorial-mode', isDefaultView);
+
+      cards.forEach(card => {
+        const cat = card.dataset.cat;
+        const title = (card.dataset.title || '').toLowerCase();
+        const matchCat = currentCategory === 'all' || cat === currentCategory;
+        const matchQuery = !currentQuery || title.includes(currentQuery);
+
+        if (matchCat && matchQuery) {
+          card.classList.remove('is-hidden');
+          visibleCount++;
+        } else {
+          card.classList.add('is-hidden');
+        }
+      });
+
+      const emptyMsg = document.getElementById('emptyFilterMsg');
+      if (emptyMsg) {
+        emptyMsg.style.display = visibleCount === 0 ? 'block' : 'none';
+      }
+    }
+
+    function filterPosts(cat, btn) {
+      currentCategory = cat;
+      document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      applyBlogFilters();
+    }
+
+    function searchPosts(val) {
+      currentQuery = val.trim().toLowerCase();
+      applyBlogFilters();
+    }
+  </script>
+</body>
+</html>
