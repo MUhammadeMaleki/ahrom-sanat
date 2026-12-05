@@ -58,6 +58,11 @@ function ahrom_sanat_journal_categories() {
 			$categories[] = array( 'term' => $term, 'count' => $count );
 		}
 	}
+	usort( $categories, static function ( $a, $b ) use ( $seed_slugs ) {
+		$a_order = array_search( $a['term']->slug, $seed_slugs, true );
+		$b_order = array_search( $b['term']->slug, $seed_slugs, true );
+		return ( false === $a_order ? 3 : $a_order ) <=> ( false === $b_order ? 3 : $b_order );
+	} );
 	return $categories;
 }
 

@@ -4,6 +4,7 @@ defined( 'ABSPATH' ) || exit;
 $categories = ahrom_sanat_journal_categories();
 $total = ahrom_sanat_journal_count();
 $current_category = is_category() ? get_queried_object_id() : absint( get_query_var( 'cat' ) );
+$all_categories = ! $current_category && ! is_tag() && ! is_date() && ! is_author();
 ?>
 <main id="main-content" class="journal-archive" tabindex="-1">
 	<section class="blueprint-hero" aria-labelledby="journal-title">
@@ -12,16 +13,20 @@ $current_category = is_category() ? get_queried_object_id() : absint( get_query_
 			<nav class="journal-breadcrumb" aria-label="مسیر صفحه"><a href="<?php echo esc_url( home_url( '/' ) ); ?>">صفحه اصلی</a><span aria-hidden="true">/</span><span>بلاگ و یادداشت‌های فنی</span></nav>
 			<div class="hero-split-box">
 				<div class="hero-title-pane">
+					<div>
 					<span class="archive-badge" lang="en" dir="ltr">ENGINEERING JOURNAL // ARCHIVE</span>
 					<h1 id="journal-title">بلاگ تخصصی و <span>یادداشت‌های مهندسی</span></h1>
 					<p>یادداشت‌ها و مقالات فنی درباره ماشین‌کاری، فرآیندهای ساخت و کنترل کیفیت؛ برای مرور مطالب، دسته‌بندی موردنظر را انتخاب کنید یا در عنوان‌ها جستجو کنید.</p>
+					</div>
 				</div>
 				<aside class="hero-telemetry-pane" aria-label="آمار انتشار">
+					<div>
 					<p class="tele-kicker" lang="en" dir="ltr">PUBLICATION INDEX</p>
 					<dl class="tele-stats">
 						<div><dt>مطلب منتشرشده</dt><dd><?php echo esc_html( number_format_i18n( $total ) ); ?></dd></div>
 						<div><dt>دسته‌بندی قابل مرور</dt><dd><?php echo esc_html( number_format_i18n( count( $categories ) ) ); ?></dd></div>
 					</dl>
+					</div>
 					<p class="tele-note">آمار این بخش از نوشته‌های عمومی سایت محاسبه می‌شود. با انتشار یادداشت‌های جدید، فهرست مطالب به‌روز خواهد شد.</p>
 				</aside>
 			</div>
@@ -30,7 +35,7 @@ $current_category = is_category() ? get_queried_object_id() : absint( get_query_
 	<section class="archive-catalog-section journal-container" aria-label="فهرست یادداشت‌ها">
 		<div class="attached-filter-dock">
 			<nav class="cat-pills" aria-label="دسته‌بندی یادداشت‌ها">
-				<a class="cat-btn<?php echo ! $current_category ? ' is-active' : ''; ?>" href="<?php echo esc_url( ahrom_sanat_journal_filter_url() ); ?>"<?php echo ! $current_category ? ' aria-current="page"' : ''; ?>>همه مطالب <span class="count"><?php echo esc_html( number_format_i18n( $total ) ); ?></span></a>
+				<a class="cat-btn<?php echo $all_categories ? ' is-active' : ''; ?>" href="<?php echo esc_url( ahrom_sanat_journal_filter_url() ); ?>"<?php echo $all_categories ? ' aria-current="page"' : ''; ?>>همه مطالب <span class="count"><?php echo esc_html( number_format_i18n( $total ) ); ?></span></a>
 				<?php foreach ( $categories as $category ) : $term = $category['term']; ?>
 					<a class="cat-btn<?php echo $current_category === $term->term_id ? ' is-active' : ''; ?>" href="<?php echo esc_url( ahrom_sanat_journal_filter_url( $term->term_id ) ); ?>"<?php echo $current_category === $term->term_id ? ' aria-current="page"' : ''; ?>><?php echo esc_html( $term->name ); ?> <span class="count"><?php echo esc_html( number_format_i18n( $category['count'] ) ); ?></span></a>
 				<?php endforeach; ?>

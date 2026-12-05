@@ -25,7 +25,7 @@ const fs = require('node:fs');
   const category = page.locator('.cat-btn').first(); await category.focus(); assert.notEqual(await category.evaluate(el => getComputedStyle(el).boxShadow), 'none');
   const field = page.getByRole('searchbox', { name: 'جستجو در عنوان یادداشت‌ها' }); await field.focus(); await page.keyboard.press('Tab'); await expect(page.getByRole('button', { name: 'جستجو در عنوان یادداشت‌ها' })).toBeFocused();
   await page.emulateMedia({ reducedMotion: 'reduce' }); await expect(category).toHaveCSS('transition-duration', '0s');
-  for (const selector of ['#journal-title', '.hero-title-pane > p', '.archive-badge', '.tele-note', '.tele-stats dd', '.cat-btn']) await page.locator(selector).first().evaluate(el => { el.append('LONGUNBROKENCONTENT'.repeat(14)); });
+  for (const selector of ['#journal-title', '.hero-title-pane p', '.archive-badge', '.tele-note', '.tele-stats dd', '.cat-btn']) await page.locator(selector).first().evaluate(el => { el.append('LONGUNBROKENCONTENT'.repeat(14)); });
   await page.setViewportSize({ width: 320, height: 1000 }); assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Long journal text overflow');
   await page.goto('http://127.0.0.1:8080/journal-search-ci.html');
   await expect(page.locator('#journal-search')).toHaveValue('AHROMTITLE26'); await expect(page.locator('.cat-btn.is-active')).toHaveCount(1); await expect(page.locator('.journal-preview')).toHaveCount(1);
