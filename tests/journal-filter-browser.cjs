@@ -10,6 +10,7 @@ const assert = require('node:assert/strict');
   const count = value => expect(page.locator('.journal-response')).toHaveAttribute('data-result-count', String(value));
   const errors = []; page.on('pageerror', e => errors.push(e.message));
   await page.goto(url('AHROM28')); await count(15); await expect(cards()).toHaveCount(7);
+  await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
   await page.evaluate(() => { window.__journalDocumentToken = 'integration28'; });
   let navigations = 0; page.on('request', request => { if (request.isNavigationRequest() && request.frame() === page.mainFrame()) navigations++; });
   await expect(page.locator('.pagination-bar .prev')).toHaveCount(0);
@@ -55,7 +56,7 @@ const assert = require('node:assert/strict');
   let composingRequests = 0; const onRequest = request => { if (new URL(request.url()).searchParams.get('s') === 'AHROM28') composingRequests++; }; page.on('request', onRequest);
   await field().dispatchEvent('compositionstart'); await field().fill('AHROM28'); await page.waitForTimeout(350); assert.equal(composingRequests, 0, 'IME composition triggered premature search');
   await field().dispatchEvent('compositionend'); await count(15); page.off('request', onRequest); await expect(field()).toBeFocused();
-  for (const width of [1440, 768, 390, 320]) { await page.setViewportSize({ width, height: 1000 }); assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `Pagination overflow ${width}`); if ([1440, 390].includes(width)) await page.screenshot({ path: `test-results/journal-filter-${width}.png`, fullPage: true }); }
+  for (const width of [1440, 768, 390, 320]) { await page.setViewportSize({ width, height: 1000 }); assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `Pagination overflow ${width}`); if ([1440, 390].includes(width)) { await page.evaluate(async () => { scrollTo(0, 0); await document.fonts.ready; await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))); }); await page.screenshot({ path: `test-results/journal-filter-${width}.png`, fullPage: true }); } }
   const plain = await browser.newPage({ javaScriptEnabled: false, viewport: { width: 390, height: 1000 } });
   await plain.goto(bookmark); await expect(plain.locator('.tech-post-card')).toHaveCount(2); await plain.locator('.pagination-bar .prev').click(); await expect(plain.locator('.tech-post-card')).toHaveCount(7); assert.equal(new URL(plain.url()).searchParams.get('cat'), String(config.category_a));
   await plain.locator('#journal-search').fill(''); await plain.getByRole('button', { name: 'جستجو در عنوان یادداشت‌ها' }).click(); await expect(plain).toHaveURL(config.category_url);
