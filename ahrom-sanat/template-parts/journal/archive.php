@@ -1,5 +1,5 @@
 <?php
-/** Archive shell; final article cards follow in sprint 27. @package AhromSanat */
+/** Journal archive shell. @package AhromSanat */
 defined( 'ABSPATH' ) || exit;
 $categories = ahrom_sanat_journal_categories();
 $total = ahrom_sanat_journal_count();
@@ -51,12 +51,6 @@ $all_categories = ! $current_category && ! is_tag() && ! is_date() && ! is_autho
 		<?php if ( is_search() || is_category() || is_tag() || is_date() || is_author() ) : ?>
 			<p class="journal-query-context"><?php echo esc_html( is_search() ? sprintf( 'نتایج جستجو برای «%s»', get_search_query( false ) ) : wp_strip_all_tags( get_the_archive_title() ) ); ?></p>
 		<?php endif; ?>
-		<div class="journal-results">
-			<?php if ( have_posts() ) : while ( have_posts() ) : the_post(); ?>
-				<article class="journal-preview"><h2><a href="<?php the_permalink(); ?>"><?php echo esc_html( get_the_title() ?: 'یادداشت بدون عنوان' ); ?></a></h2><div><?php the_excerpt(); ?></div></article>
-			<?php endwhile; the_posts_pagination( array( 'prev_text' => 'قبلی', 'next_text' => 'بعدی' ) ); else : ?>
-				<p>یادداشتی برای نمایش وجود ندارد.</p>
-			<?php endif; ?>
-		</div>
+		<?php get_template_part( 'template-parts/journal/results' ); ?>
 	</section>
 </main>

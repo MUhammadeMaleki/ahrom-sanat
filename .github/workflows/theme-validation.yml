@@ -69,6 +69,7 @@ jobs:
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-footer.php"
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-components.php"
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-journal.php"
+          wp eval-file "$GITHUB_WORKSPACE/tests/wp-journal-cards.php"
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-home-closing.php"
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-home-projects.php"
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-home-departments.php"
@@ -78,6 +79,7 @@ jobs:
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-acf-json.php"
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-general-settings.php"
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-home-fields.php"
+          wp eval-file "$GITHUB_WORKSPACE/tests/wp-journal-cards.php"
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-journal.php"
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-home-closing.php"
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-home-projects.php"
@@ -123,6 +125,7 @@ jobs:
           node tests/projects-browser.cjs
           node tests/closing-browser.cjs
           node tests/journal-browser.cjs
+          node tests/journal-cards-browser.cjs
       - name: Save header browser screenshots
         if: always()
         uses: actions/upload-artifact@v4

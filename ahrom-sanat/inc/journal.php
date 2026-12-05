@@ -2,6 +2,28 @@
 /** Public journal controls. No ACF dependency. @package AhromSanat */
 defined( 'ABSPATH' ) || exit;
 
+/** Card values are editorial; do not invent codes, reading times or stock media. */
+function ahrom_sanat_journal_card_data( $post_id ) {
+	if ( ! is_numeric( $post_id ) || (int) $post_id <= 0 || (float) $post_id !== (float) (int) $post_id ) { return array(); }
+	$post = get_post( absint( $post_id ) );
+	if ( ! $post || 'post' !== $post->post_type || 'publish' !== $post->post_status || '' !== $post->post_password ) { return array(); }
+	$field = static function ( $name ) use ( $post ) { return function_exists( 'get_field' ) ? ahrom_sanat_component_text( get_field( $name, $post->ID ) ) : ''; };
+	$summary = $field( 'article_summary' );
+	if ( '' === $summary ) { $summary = get_the_excerpt( $post ); }
+	$summary = wp_trim_words( wp_strip_all_tags( strip_shortcodes( $summary ) ), 42 );
+	$image_id = get_post_thumbnail_id( $post );
+	if ( ! $image_id || ! wp_attachment_is_image( $image_id ) || 'trash' === get_post_status( $image_id ) ) { $image_id = 0; }
+	$terms = get_the_category( $post->ID );
+	$category = $terms ? $terms[0]->name : '';
+	$current = is_category() ? get_queried_object_id() : absint( get_query_var( 'cat' ) );
+	foreach ( $terms as $term ) { if ( $current === $term->term_id ) { $category = $term->name; break; } }
+	return array(
+		'id' => $post->ID, 'title' => get_the_title( $post ) ?: 'یادداشت بدون عنوان', 'url' => get_permalink( $post ),
+		'code' => $field( 'article_code' ), 'reading_time' => $field( 'reading_time' ), 'summary' => $summary,
+		'image_id' => $image_id, 'category' => $category, 'date' => get_the_date( '', $post ), 'datetime' => get_post_time( 'c', false, $post ),
+	);
+}
+
 function ahrom_sanat_journal_number( $number, $padded = false ) {
 	$value = $padded && $number < 10 ? sprintf( '%02d', $number ) : number_format_i18n( $number );
 	return strtr( $value, array_combine( str_split( '0123456789' ), preg_split( '//u', '۰۱۲۳۴۵۶۷۸۹', -1, PREG_SPLIT_NO_EMPTY ) ) );
