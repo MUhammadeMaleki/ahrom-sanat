@@ -10,4 +10,4 @@ $editorial = is_home() && ! is_search() && ! is_category() && ! is_tag() && ! is
 		<div class="empty-filter-msg"><h2><?php echo esc_html( $editorial ? 'هنوز یادداشتی منتشر نشده است.' : 'یادداشتی با این فیلتر یا عبارت جستجو یافت نشد.' ); ?></h2><p><?php echo esc_html( $editorial ? 'پس از انتشار یادداشت‌های فنی، مطالب در این بخش نمایش داده می‌شوند.' : 'عبارت دیگری را جستجو کنید یا همه یادداشت‌ها را ببینید.' ); ?></p><?php if ( ! $editorial ) : ?><a href="<?php echo esc_url( ahrom_sanat_notes_url() ); ?>">مشاهده همه یادداشت‌ها</a><?php endif; ?></div>
 	<?php endif; ?>
 </div>
-<?php the_posts_pagination( array( 'prev_text' => 'قبلی', 'next_text' => 'بعدی' ) ); ?>
+<?php ahrom_sanat_journal_pagination(); ?>

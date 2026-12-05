@@ -32,12 +32,13 @@ $all_categories = ! $current_category && ! is_tag() && ! is_date() && ! is_autho
 			</div>
 		</div>
 	</section>
-	<section class="archive-catalog-section journal-container" aria-label="فهرست یادداشت‌ها">
+	<p id="journal-status" class="journal-status sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
+	<section id="journal-catalog" class="archive-catalog-section journal-container" aria-label="فهرست یادداشت‌ها" data-index-url="<?php echo esc_url( ahrom_sanat_notes_url() ); ?>" data-search-url="<?php echo esc_url( home_url( '/' ) ); ?>">
 		<div class="attached-filter-dock">
 			<nav class="cat-pills" aria-label="دسته‌بندی یادداشت‌ها">
-				<a class="cat-btn<?php echo $all_categories ? ' is-active' : ''; ?>" href="<?php echo esc_url( ahrom_sanat_journal_filter_url() ); ?>"<?php echo $all_categories ? ' aria-current="page"' : ''; ?>>همه مطالب <span class="count"><?php echo esc_html( ahrom_sanat_journal_number( $total ) ); ?></span></a>
+				<a class="cat-btn<?php echo $all_categories ? ' is-active' : ''; ?>" data-category-id="0" data-category-url="<?php echo esc_url( ahrom_sanat_notes_url() ); ?>" href="<?php echo esc_url( ahrom_sanat_journal_filter_url() ); ?>"<?php echo $all_categories ? ' aria-current="page"' : ''; ?>>همه مطالب <span class="count"><?php echo esc_html( ahrom_sanat_journal_number( $total ) ); ?></span></a>
 				<?php foreach ( $categories as $category ) : $term = $category['term']; ?>
-					<a class="cat-btn<?php echo $current_category === $term->term_id ? ' is-active' : ''; ?>" href="<?php echo esc_url( ahrom_sanat_journal_filter_url( $term->term_id ) ); ?>"<?php echo $current_category === $term->term_id ? ' aria-current="page"' : ''; ?>><?php echo esc_html( $term->name ); ?> <span class="count"><?php echo esc_html( ahrom_sanat_journal_number( $category['count'] ) ); ?></span></a>
+					<a class="cat-btn<?php echo $current_category === $term->term_id ? ' is-active' : ''; ?>" data-category-id="<?php echo (int) $term->term_id; ?>" data-category-url="<?php echo esc_url( get_category_link( $term->term_id ) ); ?>" href="<?php echo esc_url( ahrom_sanat_journal_filter_url( $term->term_id ) ); ?>"<?php echo $current_category === $term->term_id ? ' aria-current="page"' : ''; ?>><?php echo esc_html( $term->name ); ?> <span class="count"><?php echo esc_html( ahrom_sanat_journal_number( $category['count'] ) ); ?></span></a>
 				<?php endforeach; ?>
 			</nav>
 			<form class="journal-search" role="search" method="get" action="<?php echo esc_url( home_url( '/' ) ); ?>">
@@ -48,9 +49,11 @@ $all_categories = ! $current_category && ! is_tag() && ! is_date() && ! is_autho
 				<button type="submit" aria-label="جستجو در عنوان یادداشت‌ها"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></button>
 			</form>
 		</div>
+		<div class="journal-response" tabindex="-1" data-result-count="<?php echo (int) $GLOBALS['wp_query']->found_posts; ?>" data-result-message="<?php echo esc_attr( sprintf( '%s یادداشت؛ صفحه %s از %s', ahrom_sanat_journal_number( $GLOBALS['wp_query']->found_posts ), ahrom_sanat_journal_number( max( 1, (int) get_query_var( 'paged' ) ) ), ahrom_sanat_journal_number( max( 1, (int) $GLOBALS['wp_query']->max_num_pages ) ) ) ); ?>">
 		<?php if ( is_search() || is_category() || is_tag() || is_date() || is_author() ) : ?>
 			<p class="journal-query-context"><?php echo esc_html( is_search() ? sprintf( 'نتایج جستجو برای «%s»', get_search_query( false ) ) : wp_strip_all_tags( get_the_archive_title() ) ); ?></p>
 		<?php endif; ?>
 		<?php get_template_part( 'template-parts/journal/results' ); ?>
+		</div>
 	</section>
 </main>
