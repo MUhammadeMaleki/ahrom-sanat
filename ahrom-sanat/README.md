@@ -10,6 +10,8 @@
 
 مسیرهای ACF Local JSON در `inc/acf.php` آماده‌اند؛ گروه‌های فیلد در `acf-json/` نسخه‌پذیر می‌شوند. راهنمای ذخیره، sync و استقرار در `docs/acf-local-json.md` ریشه مخزن است. گروه‌های واقعی در تسک‌های ۱۲ تا ۱۷ تعریف می‌شوند.
 
+تنظیمات عمومی مجموعه در `inc/settings.php` و گروه `group_ahrom_general_settings.json` قرار دارد. صفحه مدیریت با ACF Pro یا فرم بومی وردپرس کار می‌کند؛ برای خواندن مقادیر از `ahrom_sanat_get_setting()` استفاده کنید. جزئیات فیلدها و fallback در `docs/general-settings.md` ریشه مخزن است.
+
 ## ساخت CSS
 
 دستورها را از ریشه مخزن با Node.js 24 اجرا کنید:
