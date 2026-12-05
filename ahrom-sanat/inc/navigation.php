@@ -19,6 +19,24 @@ function ahrom_sanat_notes_url() {
 	return 'posts' === get_option( 'show_on_front' ) ? home_url( '/' ) : add_query_arg( 'post_type', 'post', home_url( '/' ) );
 }
 
+/** Resolve both pretty service URLs and WordPress's plain ?service=slug URLs. */
+function ahrom_sanat_service_id_from_url( $url ) {
+	$host = wp_parse_url( $url, PHP_URL_HOST );
+	if ( $host && $host !== wp_parse_url( home_url(), PHP_URL_HOST ) ) {
+		return 0;
+	}
+	$id = url_to_postid( $url );
+	if ( $id && 'service' === get_post_type( $id ) ) {
+		return $id;
+	}
+	$query = array();
+	parse_str( wp_parse_url( $url, PHP_URL_QUERY ) ?? '', $query );
+	$type = get_post_type_object( 'service' );
+	$slug = $type && is_string( $type->query_var ) ? ( $query[ $type->query_var ] ?? null ) : null;
+	$post = is_string( $slug ) ? get_page_by_path( $slug, OBJECT, 'service' ) : null;
+	return $post && 'service' === $post->post_type ? $post->ID : 0;
+}
+
 /** Apply readiness to both service-type items and local custom links, only in primary navigation. */
 function ahrom_sanat_filter_header_menu( $items, $args ) {
 	if ( 'primary' !== ( $args->theme_location ?? '' ) ) {
@@ -28,11 +46,7 @@ function ahrom_sanat_filter_header_menu( $items, $args ) {
 	foreach ( $items as $item ) {
 		$id = 'post_type' === $item->type && 'service' === $item->object ? (int) $item->object_id : 0;
 		if ( ! $id && 'custom' === $item->type ) {
-			$host = wp_parse_url( $item->url, PHP_URL_HOST );
-			if ( ! $host || $host === wp_parse_url( home_url(), PHP_URL_HOST ) ) {
-				$id = url_to_postid( $item->url );
-				$id = 'service' === get_post_type( $id ) ? $id : 0;
-			}
+			$id = ahrom_sanat_service_id_from_url( $item->url );
 		}
 		if ( $id && ! ahrom_sanat_is_service_ready( $id ) ) {
 			$removed[ $item->ID ] = true;
