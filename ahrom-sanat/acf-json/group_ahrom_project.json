@@ -1,0 +1,192 @@
+{
+    "key": "group_ahrom_project",
+    "title": "اهرم صنعت — پرونده پروژه",
+    "fields": [
+        {
+            "key": "field_ahrom_project_code",
+            "label": "کد پرونده",
+            "name": "project_code",
+            "type": "text",
+            "required": 0,
+            "placeholder": "PRJ-1404-12"
+        },
+        {
+            "key": "field_ahrom_project_category_label",
+            "label": "عنوان دسته خدمت",
+            "name": "project_category_label",
+            "type": "text",
+            "required": 0
+        },
+        {
+            "key": "field_ahrom_project_material",
+            "label": "متریال",
+            "name": "project_material",
+            "type": "text",
+            "required": 0
+        },
+        {
+            "key": "field_ahrom_project_tolerance",
+            "label": "تلرانس / دقت",
+            "name": "project_tolerance",
+            "type": "text",
+            "required": 0
+        },
+        {
+            "key": "field_ahrom_project_duration",
+            "label": "زمان اجرا",
+            "name": "project_duration",
+            "type": "text",
+            "required": 0
+        },
+        {
+            "key": "field_ahrom_project_quantity",
+            "label": "تعداد قطعات",
+            "name": "project_quantity",
+            "type": "text",
+            "required": 0
+        },
+        {
+            "key": "field_ahrom_project_qc_cert",
+            "label": "گواهی / روش کنترل کیفیت",
+            "name": "project_qc_cert",
+            "type": "text",
+            "required": 0
+        },
+        {
+            "key": "field_ahrom_project_status",
+            "label": "وضعیت پروژه",
+            "name": "project_status",
+            "type": "text",
+            "required": 0
+        },
+        {
+            "key": "field_ahrom_project_gallery",
+            "label": "گالری تصاویر پروژه",
+            "name": "project_gallery",
+            "type": "gallery",
+            "required": 0,
+            "return_format": "id",
+            "preview_size": "medium",
+            "insert": "append",
+            "library": "all",
+            "min": 0,
+            "max": 0,
+            "instructions": "به ACF Pro نیاز دارد؛ ترتیب تصاویر همان ترتیب گالری و بندانگشتی‌ها است."
+        },
+        {
+            "key": "field_ahrom_project_video_poster",
+            "label": "تصویر پیش‌نمایش ویدئو",
+            "name": "project_video_poster",
+            "type": "image",
+            "required": 0,
+            "return_format": "id",
+            "preview_size": "medium",
+            "library": "all",
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_ahrom_project_video_url",
+                        "operator": "!=empty"
+                    }
+                ]
+            ]
+        },
+        {
+            "key": "field_ahrom_project_video_url",
+            "label": "آدرس ویدئوی فرآیند",
+            "name": "project_video_url",
+            "type": "url",
+            "required": 0,
+            "instructions": "لینک مستقیم MP4/WebM از کتابخانه رسانه یا منبع بیرونی؛ لینک صفحه سرویس ویدئو وارد نشود."
+        },
+        {
+            "key": "field_ahrom_project_input_narrative",
+            "label": "روایت ورودی مهندسی",
+            "name": "project_input_narrative",
+            "type": "wysiwyg",
+            "required": 0,
+            "tabs": "all",
+            "toolbar": "full",
+            "media_upload": 1,
+            "delay": 1
+        },
+        {
+            "key": "field_ahrom_project_output_narrative",
+            "label": "روایت خروجی مهندسی",
+            "name": "project_output_narrative",
+            "type": "wysiwyg",
+            "required": 0,
+            "tabs": "all",
+            "toolbar": "full",
+            "media_upload": 1,
+            "delay": 1
+        },
+        {
+            "key": "field_ahrom_project_before_img",
+            "label": "تصویر قبل از عملیات",
+            "name": "project_before_img",
+            "type": "image",
+            "required": 0,
+            "return_format": "id",
+            "preview_size": "medium",
+            "library": "all"
+        },
+        {
+            "key": "field_ahrom_project_after_img",
+            "label": "تصویر بعد از عملیات",
+            "name": "project_after_img",
+            "type": "image",
+            "required": 0,
+            "return_format": "id",
+            "preview_size": "medium",
+            "library": "all"
+        },
+        {
+            "key": "field_ahrom_project_outcomes",
+            "label": "دستاوردهای عددی",
+            "name": "project_outcomes",
+            "type": "repeater",
+            "required": 0,
+            "layout": "row",
+            "min": 0,
+            "max": 3,
+            "button_label": "افزودن دستاورد",
+            "collapsed": "field_ahrom_project_outcome_label",
+            "instructions": "به ACF Pro نیاز دارد؛ حداکثر سه دستاورد مطابق طرح مرجع.",
+            "sub_fields": [
+                {
+                    "key": "field_ahrom_project_outcome_value",
+                    "label": "مقدار",
+                    "name": "value",
+                    "type": "text",
+                    "required": 0
+                },
+                {
+                    "key": "field_ahrom_project_outcome_label",
+                    "label": "عنوان",
+                    "name": "label",
+                    "type": "text",
+                    "required": 0
+                }
+            ]
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "project"
+            }
+        ]
+    ],
+    "menu_order": 30,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "description": "فیلدهای پروژه مطابق Tech Design؛ گالری و دستاوردها به ACF Pro وابسته‌اند.",
+    "show_in_rest": 1,
+    "modified": 1796486403
+}
