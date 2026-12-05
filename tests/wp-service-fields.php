@@ -56,7 +56,8 @@ try {
 	ahrom_service_assert( ! ahrom_sanat_is_service_ready( $service ), 'Untitled service became ready.' );
 	wp_update_post( array( 'ID' => $service, 'post_title' => 'CI service', 'post_content' => '<p>متن تأییدشده خدمت</p>' ) );
 	update_field( 'field_ahrom_service_intro', '', $service );
-	ahrom_service_assert( ahrom_sanat_is_service_ready( $service ), 'Native post content was not accepted.' );
+	$state = get_post( $service );
+	ahrom_service_assert( ahrom_sanat_is_service_ready( $service ), 'Native post content was not accepted: ' . wp_json_encode( array( 'status' => $state->post_status, 'title' => $state->post_title, 'has_password' => '' !== $state->post_password, 'content' => $state->post_content, 'approval' => get_field( 'service_content_ready', $service ) ) ) );
 	update_field( 'field_ahrom_service_content_ready', false, $service );
 	ahrom_service_assert( ! ahrom_sanat_is_service_ready( $service ), 'Unapproved content became ready.' );
 	update_field( 'field_ahrom_service_content_ready', true, $created[1] );
