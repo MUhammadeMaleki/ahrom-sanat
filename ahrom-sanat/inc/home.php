@@ -3,7 +3,7 @@
 defined( 'ABSPATH' ) || exit;
 
 function ahrom_sanat_home_group( $name, $post_id ) {
-	if ( ! function_exists( 'get_field' ) || ! in_array( $name, array( 'home_hero', 'home_metrics' ), true ) || 'page' !== get_post_type( $post_id ) || post_password_required( $post_id ) ) {
+	if ( ! function_exists( 'get_field' ) || ! in_array( $name, array( 'home_hero', 'home_metrics', 'home_about' ), true ) || 'page' !== get_post_type( $post_id ) || post_password_required( $post_id ) ) {
 		return array();
 	}
 	$value = get_field( $name, $post_id );
