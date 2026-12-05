@@ -15,8 +15,9 @@ const fs = require('node:fs');
     for (const width of [1440, 1025, 1024, 768, 701, 700, 390, 320]) {
       await page.setViewportSize({ width, height: 1000 }); await imagesReady();
       const spans = await page.locator('.tech-post-card').evaluateAll(els => els.map(el => getComputedStyle(el).gridColumnStart));
-      const expected = width <= 700 ? Array(7).fill('span 12') : width <= 1024 ? Array(7).fill('span 6') : filtered ? Array(7).fill('span 4') : [7, 5, 4, 4, 4, 5, 7].map(n => `span ${n}`);
+      const expected = width <= 1024 ? Array(7).fill('span 1') : filtered ? Array(7).fill('span 4') : [7, 5, 4, 4, 4, 5, 7].map(n => `span ${n}`);
       assert.deepEqual(spans, expected, `Grid spans ${width}, filtered=${filtered}`);
+      if (width <= 1024 || filtered) { const columns = await page.locator('.tech-post-card').evaluateAll(els => new Set(els.map(el => Math.round(el.getBoundingClientRect().x))).size); assert.equal(columns, width <= 700 ? 1 : width <= 1024 ? 2 : 3, `Real columns ${width}`); }
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `Card overflow ${width}`);
       if (width === 1440 && !filtered) {
         const geometry = await page.locator('.tech-post-card').evaluateAll(els => els.map(el => { const r = el.getBoundingClientRect(); return { x: r.x, y: r.y, width: r.width }; }));

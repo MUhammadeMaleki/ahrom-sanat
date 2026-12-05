@@ -43,6 +43,10 @@
 .is-editorial-mode .tech-post-card:nth-child(7).has-media { grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); }
 .is-editorial-mode .tech-post-card:nth-child(1) .tpc-header-strip, .is-editorial-mode .tech-post-card:nth-child(7) .tpc-header-strip, .is-editorial-mode .tech-post-card:nth-child(1) .tpc-footer, .is-editorial-mode .tech-post-card:nth-child(7) .tpc-footer { grid-column: 1 / -1; }
 .is-editorial-mode .tech-post-card:nth-child(1) .tpc-media-wrap, .is-editorial-mode .tech-post-card:nth-child(7) .tpc-media-wrap { aspect-ratio: auto; min-height: 270px; }
+.is-editorial-mode .tech-post-card:nth-child(1).has-media .tpc-media-wrap { grid-column: 1; grid-row: 2; }
+.is-editorial-mode .tech-post-card:nth-child(1).has-media .tpc-body { grid-column: 2; grid-row: 2; }
+.is-editorial-mode .tech-post-card.has-media .tpc-header-strip { grid-row: 1; }
+.is-editorial-mode .tech-post-card.has-media .tpc-footer { grid-row: 3; }
 .is-editorial-mode .tech-post-card:nth-child(1) .tpc-body, .is-editorial-mode .tech-post-card:nth-child(7) .tpc-body { padding: 26px 28px; justify-content: center; }
 .is-editorial-mode .tech-post-card:nth-child(1) h2, .is-editorial-mode .tech-post-card:nth-child(7) h2 { font-size: 20px; }
 .is-editorial-mode .tech-post-card:nth-child(7).has-media .tpc-media-wrap { grid-column: 2; grid-row: 2; }
@@ -80,12 +84,13 @@
 .empty-filter-msg a { display: inline-block; color: var(--accent-dark); text-decoration: underline; padding: 8px; }
 .archive-catalog-section > .pagination { margin-top: 54px; }
 @media (max-width: 1024px) {
-  .innovative-posts-grid .tech-post-card:nth-child(n) { grid-column: span 6; display: flex; flex-direction: column; margin-top: 0; }
+  .innovative-posts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .innovative-posts-grid .tech-post-card:nth-child(n) { grid-column: span 1; display: flex; flex-direction: column; margin-top: 0; }
   .innovative-posts-grid.is-editorial-mode .tech-post-card.has-media { display: flex; }
   .is-editorial-mode .tech-post-card:nth-child(4), .is-editorial-mode .tech-post-card:nth-child(4):hover { transform: none; }
   .is-editorial-mode .tech-post-card:nth-child(1) .tpc-media-wrap, .is-editorial-mode .tech-post-card:nth-child(7) .tpc-media-wrap { aspect-ratio: 16 / 10; min-height: 0; }
 }
-@media (max-width: 700px) { .innovative-posts-grid .tech-post-card:nth-child(n) { grid-column: span 12; } .empty-filter-msg { padding: 28px 22px; } }
+@media (max-width: 700px) { .innovative-posts-grid { grid-template-columns: minmax(0, 1fr); } .empty-filter-msg { padding: 28px 22px; } }
 @media (prefers-reduced-motion: reduce) { .innovative-posts-grid .tech-post-card, .tpc-image, .tpc-body, .tpc-body h2, .tpc-footer, .tpc-arrow { transition: none; } .innovative-posts-grid .tech-post-card:nth-child(n), .innovative-posts-grid .tech-post-card:nth-child(n):hover, .tech-post-card:hover .tpc-image, .tech-post-card:hover .tpc-arrow { transform: none; } }
 @media (max-width: 1024px) { .hero-split-box { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 700px) {
