@@ -2,6 +2,11 @@
 /** Public journal controls. No ACF dependency. @package AhromSanat */
 defined( 'ABSPATH' ) || exit;
 
+function ahrom_sanat_journal_number( $number, $padded = false ) {
+	$value = $padded && $number < 10 ? sprintf( '%02d', $number ) : number_format_i18n( $number );
+	return strtr( $value, array_combine( str_split( '0123456789' ), preg_split( '//u', '۰۱۲۳۴۵۶۷۸۹', -1, PREG_SPLIT_NO_EMPTY ) ) );
+}
+
 function ahrom_sanat_is_journal_query( $query ) {
 	return $query->is_home() || $query->is_category() || $query->is_tag() || $query->is_date() || $query->is_author() || ( $query->is_search() && 'post' === $query->get( 'post_type' ) );
 }

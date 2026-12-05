@@ -8,6 +8,7 @@ $old_query = $GLOBALS['wp_query']; $old_main = $GLOBALS['wp_the_query']; $old_po
 $ids = array(); $terms = array(); $options = array();
 foreach ( array( 'show_on_front', 'page_on_front', 'page_for_posts' ) as $key ) { $options[$key] = get_option( $key ); }
 try {
+	journal_assert( '۰۳' === ahrom_sanat_journal_number( 3, true ) && '۰' === ahrom_sanat_journal_number( 0 ), 'Persian reference numerals failed.' );
 	$before = ahrom_sanat_journal_count();
 	$parent = wp_insert_term( 'کنترل کیفیت آزمایشی', 'category', array( 'slug' => 'journal-ci-parent' ) ); $terms[] = $parent['term_id'];
 	$child = wp_insert_term( 'اندازه‌گیری آزمایشی', 'category', array( 'parent' => $parent['term_id'], 'slug' => 'journal-ci-child' ) ); $terms[] = $child['term_id'];

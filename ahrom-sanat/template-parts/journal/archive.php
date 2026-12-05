@@ -23,8 +23,8 @@ $all_categories = ! $current_category && ! is_tag() && ! is_date() && ! is_autho
 					<div>
 					<p class="tele-kicker" lang="en" dir="ltr">PUBLICATION INDEX</p>
 					<dl class="tele-stats">
-						<div><dt>مطلب منتشرشده</dt><dd><?php echo esc_html( number_format_i18n( $total ) ); ?></dd></div>
-						<div><dt>دسته‌بندی قابل مرور</dt><dd><?php echo esc_html( number_format_i18n( count( $categories ) ) ); ?></dd></div>
+						<div><dt>مطلب منتشرشده</dt><dd><?php echo esc_html( ahrom_sanat_journal_number( $total, true ) ); ?></dd></div>
+						<div><dt>دسته‌بندی قابل مرور</dt><dd><?php echo esc_html( ahrom_sanat_journal_number( count( $categories ), true ) ); ?></dd></div>
 					</dl>
 					</div>
 					<p class="tele-note">آمار این بخش از نوشته‌های عمومی سایت محاسبه می‌شود. با انتشار یادداشت‌های جدید، فهرست مطالب به‌روز خواهد شد.</p>
@@ -35,9 +35,9 @@ $all_categories = ! $current_category && ! is_tag() && ! is_date() && ! is_autho
 	<section class="archive-catalog-section journal-container" aria-label="فهرست یادداشت‌ها">
 		<div class="attached-filter-dock">
 			<nav class="cat-pills" aria-label="دسته‌بندی یادداشت‌ها">
-				<a class="cat-btn<?php echo $all_categories ? ' is-active' : ''; ?>" href="<?php echo esc_url( ahrom_sanat_journal_filter_url() ); ?>"<?php echo $all_categories ? ' aria-current="page"' : ''; ?>>همه مطالب <span class="count"><?php echo esc_html( number_format_i18n( $total ) ); ?></span></a>
+				<a class="cat-btn<?php echo $all_categories ? ' is-active' : ''; ?>" href="<?php echo esc_url( ahrom_sanat_journal_filter_url() ); ?>"<?php echo $all_categories ? ' aria-current="page"' : ''; ?>>همه مطالب <span class="count"><?php echo esc_html( ahrom_sanat_journal_number( $total ) ); ?></span></a>
 				<?php foreach ( $categories as $category ) : $term = $category['term']; ?>
-					<a class="cat-btn<?php echo $current_category === $term->term_id ? ' is-active' : ''; ?>" href="<?php echo esc_url( ahrom_sanat_journal_filter_url( $term->term_id ) ); ?>"<?php echo $current_category === $term->term_id ? ' aria-current="page"' : ''; ?>><?php echo esc_html( $term->name ); ?> <span class="count"><?php echo esc_html( number_format_i18n( $category['count'] ) ); ?></span></a>
+					<a class="cat-btn<?php echo $current_category === $term->term_id ? ' is-active' : ''; ?>" href="<?php echo esc_url( ahrom_sanat_journal_filter_url( $term->term_id ) ); ?>"<?php echo $current_category === $term->term_id ? ' aria-current="page"' : ''; ?>><?php echo esc_html( $term->name ); ?> <span class="count"><?php echo esc_html( ahrom_sanat_journal_number( $category['count'] ) ); ?></span></a>
 				<?php endforeach; ?>
 			</nav>
 			<form class="journal-search" role="search" method="get" action="<?php echo esc_url( home_url( '/' ) ); ?>">
