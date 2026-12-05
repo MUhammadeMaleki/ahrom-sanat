@@ -41,6 +41,8 @@ jobs:
         run: npm run build
       - name: Check PHP syntax
         run: find ahrom-sanat -name '*.php' -print0 | xargs -0 -n1 php -l
+      - name: Install browser for navigation checks
+        run: npx playwright install --with-deps chromium
       - name: Install and activate on temporary WordPress
         shell: bash
         run: |
@@ -68,6 +70,7 @@ jobs:
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-project-fields.php"
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-contact-fields.php"
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-service-fields.php"
+          wp eval-file "$GITHUB_WORKSPACE/tests/wp-header.php"
           php -S 127.0.0.1:8080 -t "$RUNNER_TEMP/wp-test" > "$RUNNER_TEMP/wp-server.log" 2>&1 &
           for attempt in {1..10}; do
             if curl --fail --silent http://127.0.0.1:8080/ -o "$RUNNER_TEMP/theme-page.html"; then break; fi
@@ -82,6 +85,14 @@ jobs:
           cmp ahrom-sanat/assets/fonts/anjoman/AnjomanMaxVF.woff2 "$RUNNER_TEMP/served-font.woff2"
           if grep -Ei 'Fatal error|Parse error|Uncaught' "$RUNNER_TEMP/theme-page.html" "$RUNNER_TEMP/wp-server.log"; then exit 1; fi
           echo 'WordPress installation, theme activation and front-page rendering passed.'
+          node tests/header-browser.cjs
+      - name: Save header browser screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: header-browser-checks
+          path: test-results/header-*.png
+          if-no-files-found: ignore
       - name: Upload only theme files over FTP
         env:
           FTP_SERVER: ${{ secrets.FTP_SERVER }}

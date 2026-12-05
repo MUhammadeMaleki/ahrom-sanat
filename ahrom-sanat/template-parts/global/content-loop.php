@@ -2,7 +2,7 @@
 /** Functional content fallback until page-specific sections are implemented. @package AhromSanat */
 defined( 'ABSPATH' ) || exit;
 ?>
-<main id="main-content">
+<main id="main-content" tabindex="-1">
 	<?php if ( have_posts() ) : ?>
 		<?php while ( have_posts() ) : the_post(); ?>
 			<article id="post-<?php the_ID(); ?>" <?php post_class(); ?>>
