@@ -49,6 +49,16 @@ const fs = require('node:fs');
   await page.screenshot({ path: 'test-results/components-desktop.png', fullPage: true });
   for (const width of [320, 390, 700, 1024]) {
     await page.setViewportSize({ width, height: 1000 });
+    // Resizing may select a new srcset candidate. Paint clipped layers in the viewport
+    // before a tall full-page capture (Chromium can otherwise omit offscreen layers).
+    await page.locator('img').evaluateAll(async images => {
+      await Promise.all(images.map(image => image.decode()));
+    });
+    for (const frame of await page.locator('.as-media-frame').all()) {
+      await frame.scrollIntoViewIfNeeded();
+      await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+    }
+    await page.evaluate(() => scrollTo(0, 0));
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `Component overflow at ${width}.`);
     if (width === 390) await page.screenshot({ path: 'test-results/components-mobile.png', fullPage: true });
   }
