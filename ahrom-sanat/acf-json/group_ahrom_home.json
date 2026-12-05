@@ -1,0 +1,1091 @@
+{
+    "key": "group_ahrom_home",
+    "title": "اهرم صنعت — صفحه اصلی",
+    "fields": [
+        {
+            "key": "field_ahrom_home_hero",
+            "label": "هیرو",
+            "name": "home_hero",
+            "type": "group",
+            "required": 0,
+            "layout": "block",
+            "sub_fields": [
+                {
+                    "key": "field_ahrom_home_hero_kicker",
+                    "label": "برچسب معرفی",
+                    "name": "kicker",
+                    "type": "text",
+                    "required": 0
+                },
+                {
+                    "key": "field_ahrom_home_hero_title_before",
+                    "label": "عنوان — پیش از تأکید",
+                    "name": "title_before",
+                    "type": "text",
+                    "required": 0
+                },
+                {
+                    "key": "field_ahrom_home_hero_title_highlight",
+                    "label": "بخش رنگی عنوان",
+                    "name": "title_highlight",
+                    "type": "text",
+                    "required": 0
+                },
+                {
+                    "key": "field_ahrom_home_hero_title_after",
+                    "label": "عنوان — پس از تأکید",
+                    "name": "title_after",
+                    "type": "text",
+                    "required": 0
+                },
+                {
+                    "key": "field_ahrom_home_hero_description",
+                    "label": "توضیح کوتاه",
+                    "name": "description",
+                    "type": "textarea",
+                    "required": 0,
+                    "rows": 3,
+                    "new_lines": ""
+                },
+                {
+                    "key": "field_ahrom_home_hero_image",
+                    "label": "تصویر قاب CNMG",
+                    "name": "image",
+                    "type": "image",
+                    "required": 0,
+                    "return_format": "id",
+                    "preview_size": "medium",
+                    "library": "all"
+                },
+                {
+                    "key": "field_ahrom_home_hero_dimension",
+                    "label": "نوار ابعاد تصویر",
+                    "name": "dimension",
+                    "type": "text",
+                    "required": 0
+                },
+                {
+                    "key": "field_ahrom_home_hero_badge_title",
+                    "label": "عنوان پلاک فنی",
+                    "name": "badge_title",
+                    "type": "text",
+                    "required": 0
+                },
+                {
+                    "key": "field_ahrom_home_hero_badge_description",
+                    "label": "مشخصات پلاک فنی",
+                    "name": "badge_description",
+                    "type": "textarea",
+                    "required": 0,
+                    "rows": 3,
+                    "new_lines": ""
+                },
+                {
+                    "key": "field_ahrom_home_hero_primary_link",
+                    "label": "دکمه ارسال نقشه و استعلام فنی",
+                    "name": "primary_link",
+                    "type": "link",
+                    "required": 0,
+                    "return_format": "array"
+                },
+                {
+                    "key": "field_ahrom_home_hero_secondary_link",
+                    "label": "دکمه مشاهده خدمات",
+                    "name": "secondary_link",
+                    "type": "link",
+                    "required": 0,
+                    "return_format": "array"
+                },
+                {
+                    "key": "field_ahrom_home_hero_benefit_1",
+                    "label": "مزیت فنی 1",
+                    "name": "benefit_1",
+                    "type": "group",
+                    "required": 0,
+                    "layout": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_ahrom_home_hero_benefit_1_value",
+                            "label": "مقدار",
+                            "name": "value",
+                            "type": "text",
+                            "required": 0
+                        },
+                        {
+                            "key": "field_ahrom_home_hero_benefit_1_label",
+                            "label": "عنوان",
+                            "name": "label",
+                            "type": "text",
+                            "required": 0
+                        }
+                    ]
+                },
+                {
+                    "key": "field_ahrom_home_hero_benefit_2",
+                    "label": "مزیت فنی 2",
+                    "name": "benefit_2",
+                    "type": "group",
+                    "required": 0,
+                    "layout": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_ahrom_home_hero_benefit_2_value",
+                            "label": "مقدار",
+                            "name": "value",
+                            "type": "text",
+                            "required": 0
+                        },
+                        {
+                            "key": "field_ahrom_home_hero_benefit_2_label",
+                            "label": "عنوان",
+                            "name": "label",
+                            "type": "text",
+                            "required": 0
+                        }
+                    ]
+                },
+                {
+                    "key": "field_ahrom_home_hero_benefit_3",
+                    "label": "مزیت فنی 3",
+                    "name": "benefit_3",
+                    "type": "group",
+                    "required": 0,
+                    "layout": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_ahrom_home_hero_benefit_3_value",
+                            "label": "مقدار",
+                            "name": "value",
+                            "type": "text",
+                            "required": 0
+                        },
+                        {
+                            "key": "field_ahrom_home_hero_benefit_3_label",
+                            "label": "عنوان",
+                            "name": "label",
+                            "type": "text",
+                            "required": 0
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "field_ahrom_home_metrics",
+            "label": "چهار شاخص کلان",
+            "name": "home_metrics",
+            "type": "group",
+            "required": 0,
+            "layout": "block",
+            "sub_fields": [
+                {
+                    "key": "field_ahrom_home_metric_1",
+                    "label": "شاخص 1",
+                    "name": "metric_1",
+                    "type": "group",
+                    "required": 0,
+                    "layout": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_ahrom_home_metric_1_value",
+                            "label": "مقدار عددی",
+                            "name": "value",
+                            "type": "text",
+                            "required": 0
+                        },
+                        {
+                            "key": "field_ahrom_home_metric_1_label",
+                            "label": "عنوان",
+                            "name": "label",
+                            "type": "text",
+                            "required": 0
+                        },
+                        {
+                            "key": "field_ahrom_home_metric_1_description",
+                            "label": "توضیح",
+                            "name": "description",
+                            "type": "textarea",
+                            "required": 0,
+                            "rows": 3,
+                            "new_lines": ""
+                        }
+                    ]
+                },
+                {
+                    "key": "field_ahrom_home_metric_2",
+                    "label": "شاخص 2",
+                    "name": "metric_2",
+                    "type": "group",
+                    "required": 0,
+                    "layout": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_ahrom_home_metric_2_value",
+                            "label": "مقدار عددی",
+                            "name": "value",
+                            "type": "text",
+                            "required": 0
+                        },
+                        {
+                            "key": "field_ahrom_home_metric_2_label",
+                            "label": "عنوان",
+                            "name": "label",
+                            "type": "text",
+                            "required": 0
+                        },
+                        {
+                            "key": "field_ahrom_home_metric_2_description",
+                            "label": "توضیح",
+                            "name": "description",
+                            "type": "textarea",
+                            "required": 0,
+                            "rows": 3,
+                            "new_lines": ""
+                        }
+                    ]
+                },
+                {
+                    "key": "field_ahrom_home_metric_3",
+                    "label": "شاخص 3",
+                    "name": "metric_3",
+                    "type": "group",
+                    "required": 0,
+                    "layout": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_ahrom_home_metric_3_value",
+                            "label": "مقدار عددی",
+                            "name": "value",
+                            "type": "text",
+                            "required": 0
+                        },
+                        {
+                            "key": "field_ahrom_home_metric_3_label",
+                            "label": "عنوان",
+                            "name": "label",
+                            "type": "text",
+                            "required": 0
+                        },
+                        {
+                            "key": "field_ahrom_home_metric_3_description",
+                            "label": "توضیح",
+                            "name": "description",
+                            "type": "textarea",
+                            "required": 0,
+                            "rows": 3,
+                            "new_lines": ""
+                        }
+                    ]
+                },
+                {
+                    "key": "field_ahrom_home_metric_4",
+                    "label": "شاخص 4",
+                    "name": "metric_4",
+                    "type": "group",
+                    "required": 0,
+                    "layout": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_ahrom_home_metric_4_value",
+                            "label": "مقدار عددی",
+                            "name": "value",
+                            "type": "text",
+                            "required": 0
+                        },
+                        {
+                            "key": "field_ahrom_home_metric_4_label",
+                            "label": "عنوان",
+                            "name": "label",
+                            "type": "text",
+                            "required": 0
+                        },
+                        {
+                            "key": "field_ahrom_home_metric_4_description",
+                            "label": "توضیح",
+                            "name": "description",
+                            "type": "textarea",
+                            "required": 0,
+                            "rows": 3,
+                            "new_lines": ""
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "field_ahrom_home_about",
+            "label": "معرفی مجموعه",
+            "name": "home_about",
+            "type": "group",
+            "required": 0,
+            "layout": "block",
+            "sub_fields": [
+                {
+                    "key": "field_ahrom_home_about_kicker",
+                    "label": "برچسب بخش",
+                    "name": "kicker",
+                    "type": "text",
+                    "required": 0
+                },
+                {
+                    "key": "field_ahrom_home_about_title_before",
+                    "label": "عنوان — پیش از تأکید",
+                    "name": "title_before",
+                    "type": "text",
+                    "required": 0
+                },
+                {
+                    "key": "field_ahrom_home_about_title_highlight",
+                    "label": "بخش رنگی عنوان",
+                    "name": "title_highlight",
+                    "type": "text",
+                    "required": 0
+                },
+                {
+                    "key": "field_ahrom_home_about_title_after",
+                    "label": "عنوان — پس از تأکید",
+                    "name": "title_after",
+                    "type": "text",
+                    "required": 0
+                },
+                {
+                    "key": "field_ahrom_home_about_image",
+                    "label": "تصویر سالن تولید",
+                    "name": "image",
+                    "type": "image",
+                    "required": 0,
+                    "return_format": "id",
+                    "preview_size": "medium",
+                    "library": "all"
+                },
+                {
+                    "key": "field_ahrom_home_about_paragraph_1",
+                    "label": "پاراگراف اول",
+                    "name": "paragraph_1",
+                    "type": "textarea",
+                    "required": 0,
+                    "rows": 3,
+                    "new_lines": ""
+                },
+                {
+                    "key": "field_ahrom_home_about_paragraph_2",
+                    "label": "پاراگراف دوم",
+                    "name": "paragraph_2",
+                    "type": "textarea",
+                    "required": 0,
+                    "rows": 3,
+                    "new_lines": ""
+                },
+                {
+                    "key": "field_ahrom_home_about_stat_1",
+                    "label": "آمار زیرساختی 1",
+                    "name": "stat_1",
+                    "type": "group",
+                    "required": 0,
+                    "layout": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_ahrom_home_about_stat_1_value",
+                            "label": "مقدار",
+                            "name": "value",
+                            "type": "text",
+                            "required": 0
+                        },
+                        {
+                            "key": "field_ahrom_home_about_stat_1_label",
+                            "label": "عنوان",
+                            "name": "label",
+                            "type": "text",
+                            "required": 0
+                        }
+                    ]
+                },
+                {
+                    "key": "field_ahrom_home_about_stat_2",
+                    "label": "آمار زیرساختی 2",
+                    "name": "stat_2",
+                    "type": "group",
+                    "required": 0,
+                    "layout": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_ahrom_home_about_stat_2_value",
+                            "label": "مقدار",
+                            "name": "value",
+                            "type": "text",
+                            "required": 0
+                        },
+                        {
+                            "key": "field_ahrom_home_about_stat_2_label",
+                            "label": "عنوان",
+                            "name": "label",
+                            "type": "text",
+                            "required": 0
+                        }
+                    ]
+                },
+                {
+                    "key": "field_ahrom_home_about_stat_3",
+                    "label": "آمار زیرساختی 3",
+                    "name": "stat_3",
+                    "type": "group",
+                    "required": 0,
+                    "layout": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_ahrom_home_about_stat_3_value",
+                            "label": "مقدار",
+                            "name": "value",
+                            "type": "text",
+                            "required": 0
+                        },
+                        {
+                            "key": "field_ahrom_home_about_stat_3_label",
+                            "label": "عنوان",
+                            "name": "label",
+                            "type": "text",
+                            "required": 0
+                        }
+                    ]
+                },
+                {
+                    "key": "field_ahrom_home_about_pillar_1",
+                    "label": "محور کلیدی 1",
+                    "name": "pillar_1",
+                    "type": "group",
+                    "required": 0,
+                    "layout": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_ahrom_home_about_pillar_1_code",
+                            "label": "کد فنی",
+                            "name": "code",
+                            "type": "text",
+                            "required": 0
+                        },
+                        {
+                            "key": "field_ahrom_home_about_pillar_1_title",
+                            "label": "عنوان",
+                            "name": "title",
+                            "type": "text",
+                            "required": 0
+                        },
+                        {
+                            "key": "field_ahrom_home_about_pillar_1_description",
+                            "label": "توضیح",
+                            "name": "description",
+                            "type": "textarea",
+                            "required": 0,
+                            "rows": 3,
+                            "new_lines": ""
+                        }
+                    ]
+                },
+                {
+                    "key": "field_ahrom_home_about_pillar_2",
+                    "label": "محور کلیدی 2",
+                    "name": "pillar_2",
+                    "type": "group",
+                    "required": 0,
+                    "layout": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_ahrom_home_about_pillar_2_code",
+                            "label": "کد فنی",
+                            "name": "code",
+                            "type": "text",
+                            "required": 0
+                        },
+                        {
+                            "key": "field_ahrom_home_about_pillar_2_title",
+                            "label": "عنوان",
+                            "name": "title",
+                            "type": "text",
+                            "required": 0
+                        },
+                        {
+                            "key": "field_ahrom_home_about_pillar_2_description",
+                            "label": "توضیح",
+                            "name": "description",
+                            "type": "textarea",
+                            "required": 0,
+                            "rows": 3,
+                            "new_lines": ""
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "field_ahrom_home_departments",
+            "label": "دپارتمان‌های تولید",
+            "name": "home_departments",
+            "type": "group",
+            "required": 0,
+            "layout": "block",
+            "sub_fields": [
+                {
+                    "key": "field_ahrom_home_departments_title",
+                    "label": "عنوان بخش",
+                    "name": "title",
+                    "type": "text",
+                    "required": 0
+                },
+                {
+                    "key": "field_ahrom_home_departments_consultation_link",
+                    "label": "دکمه مشاوره فرآیند ساخت",
+                    "name": "consultation_link",
+                    "type": "link",
+                    "required": 0,
+                    "return_format": "array"
+                },
+                {
+                    "key": "field_ahrom_home_department_1",
+                    "label": "دپارتمان 1",
+                    "name": "department_1",
+                    "type": "group",
+                    "required": 0,
+                    "layout": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_ahrom_home_department_1_code",
+                            "label": "کد دپارتمان",
+                            "name": "code",
+                            "type": "text",
+                            "required": 0
+                        },
+                        {
+                            "key": "field_ahrom_home_department_1_title",
+                            "label": "عنوان",
+                            "name": "title",
+                            "type": "text",
+                            "required": 0
+                        },
+                        {
+                            "key": "field_ahrom_home_department_1_description",
+                            "label": "توضیح",
+                            "name": "description",
+                            "type": "textarea",
+                            "required": 0,
+                            "rows": 3,
+                            "new_lines": ""
+                        },
+                        {
+                            "key": "field_ahrom_home_department_1_image",
+                            "label": "تصویر دپارتمان",
+                            "name": "image",
+                            "type": "image",
+                            "required": 0,
+                            "return_format": "id",
+                            "preview_size": "medium",
+                            "library": "all"
+                        },
+                        {
+                            "key": "field_ahrom_home_department_1_spec_1",
+                            "label": "مشخصه فنی 1",
+                            "name": "spec_1",
+                            "type": "group",
+                            "required": 0,
+                            "layout": "block",
+                            "sub_fields": [
+                                {
+                                    "key": "field_ahrom_home_department_1_spec_1_value",
+                                    "label": "مقدار",
+                                    "name": "value",
+                                    "type": "text",
+                                    "required": 0
+                                },
+                                {
+                                    "key": "field_ahrom_home_department_1_spec_1_label",
+                                    "label": "عنوان",
+                                    "name": "label",
+                                    "type": "text",
+                                    "required": 0
+                                }
+                            ]
+                        },
+                        {
+                            "key": "field_ahrom_home_department_1_spec_2",
+                            "label": "مشخصه فنی 2",
+                            "name": "spec_2",
+                            "type": "group",
+                            "required": 0,
+                            "layout": "block",
+                            "sub_fields": [
+                                {
+                                    "key": "field_ahrom_home_department_1_spec_2_value",
+                                    "label": "مقدار",
+                                    "name": "value",
+                                    "type": "text",
+                                    "required": 0
+                                },
+                                {
+                                    "key": "field_ahrom_home_department_1_spec_2_label",
+                                    "label": "عنوان",
+                                    "name": "label",
+                                    "type": "text",
+                                    "required": 0
+                                }
+                            ]
+                        },
+                        {
+                            "key": "field_ahrom_home_department_1_spec_3",
+                            "label": "مشخصه فنی 3",
+                            "name": "spec_3",
+                            "type": "group",
+                            "required": 0,
+                            "layout": "block",
+                            "sub_fields": [
+                                {
+                                    "key": "field_ahrom_home_department_1_spec_3_value",
+                                    "label": "مقدار",
+                                    "name": "value",
+                                    "type": "text",
+                                    "required": 0
+                                },
+                                {
+                                    "key": "field_ahrom_home_department_1_spec_3_label",
+                                    "label": "عنوان",
+                                    "name": "label",
+                                    "type": "text",
+                                    "required": 0
+                                }
+                            ]
+                        },
+                        {
+                            "key": "field_ahrom_home_department_1_service",
+                            "label": "خدمت مرتبط",
+                            "name": "service",
+                            "type": "post_object",
+                            "required": 0,
+                            "post_type": [
+                                "service"
+                            ],
+                            "post_status": [
+                                "publish"
+                            ],
+                            "return_format": "id",
+                            "allow_null": 1,
+                            "multiple": 0,
+                            "ui": 1
+                        },
+                        {
+                            "key": "field_ahrom_home_department_1_service_ready",
+                            "label": "محتوای تخصصی تأیید و آماده انتشار است",
+                            "name": "service_ready",
+                            "type": "true_false",
+                            "required": 0,
+                            "default_value": 0,
+                            "ui": 1,
+                            "instructions": "خاموش بماند تا اطلاعات نهایی خدمت از کارفرما دریافت و تأیید شود."
+                        },
+                        {
+                            "key": "field_ahrom_home_department_1_link_label",
+                            "label": "عنوان دکمه ورود به خدمت",
+                            "name": "link_label",
+                            "type": "text",
+                            "required": 0,
+                            "conditional_logic": [
+                                [
+                                    {
+                                        "field": "field_ahrom_home_department_1_service_ready",
+                                        "operator": "==",
+                                        "value": "1"
+                                    }
+                                ]
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "key": "field_ahrom_home_department_2",
+                    "label": "دپارتمان 2",
+                    "name": "department_2",
+                    "type": "group",
+                    "required": 0,
+                    "layout": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_ahrom_home_department_2_code",
+                            "label": "کد دپارتمان",
+                            "name": "code",
+                            "type": "text",
+                            "required": 0
+                        },
+                        {
+                            "key": "field_ahrom_home_department_2_title",
+                            "label": "عنوان",
+                            "name": "title",
+                            "type": "text",
+                            "required": 0
+                        },
+                        {
+                            "key": "field_ahrom_home_department_2_description",
+                            "label": "توضیح",
+                            "name": "description",
+                            "type": "textarea",
+                            "required": 0,
+                            "rows": 3,
+                            "new_lines": ""
+                        },
+                        {
+                            "key": "field_ahrom_home_department_2_image",
+                            "label": "تصویر دپارتمان",
+                            "name": "image",
+                            "type": "image",
+                            "required": 0,
+                            "return_format": "id",
+                            "preview_size": "medium",
+                            "library": "all"
+                        },
+                        {
+                            "key": "field_ahrom_home_department_2_spec_1",
+                            "label": "مشخصه فنی 1",
+                            "name": "spec_1",
+                            "type": "group",
+                            "required": 0,
+                            "layout": "block",
+                            "sub_fields": [
+                                {
+                                    "key": "field_ahrom_home_department_2_spec_1_value",
+                                    "label": "مقدار",
+                                    "name": "value",
+                                    "type": "text",
+                                    "required": 0
+                                },
+                                {
+                                    "key": "field_ahrom_home_department_2_spec_1_label",
+                                    "label": "عنوان",
+                                    "name": "label",
+                                    "type": "text",
+                                    "required": 0
+                                }
+                            ]
+                        },
+                        {
+                            "key": "field_ahrom_home_department_2_spec_2",
+                            "label": "مشخصه فنی 2",
+                            "name": "spec_2",
+                            "type": "group",
+                            "required": 0,
+                            "layout": "block",
+                            "sub_fields": [
+                                {
+                                    "key": "field_ahrom_home_department_2_spec_2_value",
+                                    "label": "مقدار",
+                                    "name": "value",
+                                    "type": "text",
+                                    "required": 0
+                                },
+                                {
+                                    "key": "field_ahrom_home_department_2_spec_2_label",
+                                    "label": "عنوان",
+                                    "name": "label",
+                                    "type": "text",
+                                    "required": 0
+                                }
+                            ]
+                        },
+                        {
+                            "key": "field_ahrom_home_department_2_spec_3",
+                            "label": "مشخصه فنی 3",
+                            "name": "spec_3",
+                            "type": "group",
+                            "required": 0,
+                            "layout": "block",
+                            "sub_fields": [
+                                {
+                                    "key": "field_ahrom_home_department_2_spec_3_value",
+                                    "label": "مقدار",
+                                    "name": "value",
+                                    "type": "text",
+                                    "required": 0
+                                },
+                                {
+                                    "key": "field_ahrom_home_department_2_spec_3_label",
+                                    "label": "عنوان",
+                                    "name": "label",
+                                    "type": "text",
+                                    "required": 0
+                                }
+                            ]
+                        },
+                        {
+                            "key": "field_ahrom_home_department_2_service",
+                            "label": "خدمت مرتبط",
+                            "name": "service",
+                            "type": "post_object",
+                            "required": 0,
+                            "post_type": [
+                                "service"
+                            ],
+                            "post_status": [
+                                "publish"
+                            ],
+                            "return_format": "id",
+                            "allow_null": 1,
+                            "multiple": 0,
+                            "ui": 1
+                        },
+                        {
+                            "key": "field_ahrom_home_department_2_service_ready",
+                            "label": "محتوای تخصصی تأیید و آماده انتشار است",
+                            "name": "service_ready",
+                            "type": "true_false",
+                            "required": 0,
+                            "default_value": 0,
+                            "ui": 1,
+                            "instructions": "خاموش بماند تا اطلاعات نهایی خدمت از کارفرما دریافت و تأیید شود."
+                        },
+                        {
+                            "key": "field_ahrom_home_department_2_link_label",
+                            "label": "عنوان دکمه ورود به خدمت",
+                            "name": "link_label",
+                            "type": "text",
+                            "required": 0,
+                            "conditional_logic": [
+                                [
+                                    {
+                                        "field": "field_ahrom_home_department_2_service_ready",
+                                        "operator": "==",
+                                        "value": "1"
+                                    }
+                                ]
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "field_ahrom_home_projects",
+            "label": "پرونده‌های منتخب",
+            "name": "home_projects",
+            "type": "group",
+            "required": 0,
+            "layout": "block",
+            "sub_fields": [
+                {
+                    "key": "field_ahrom_home_projects_title",
+                    "label": "عنوان بخش",
+                    "name": "title",
+                    "type": "text",
+                    "required": 0
+                },
+                {
+                    "key": "field_ahrom_home_projects_selected",
+                    "label": "انتخاب پروژه‌ها به ترتیب نمایش",
+                    "name": "selected",
+                    "type": "relationship",
+                    "required": 0,
+                    "post_type": [
+                        "project"
+                    ],
+                    "post_status": [
+                        "publish"
+                    ],
+                    "filters": [
+                        "search"
+                    ],
+                    "return_format": "id",
+                    "min": 0,
+                    "max": 3,
+                    "elements": [
+                        "featured_image"
+                    ],
+                    "instructions": "حداکثر سه پروژه؛ پس از انجام تسک ۱۰ و ایجاد پروژه‌ها قابل انتخاب است."
+                }
+            ]
+        },
+        {
+            "key": "field_ahrom_home_workflow",
+            "label": "روند همکاری",
+            "name": "home_workflow",
+            "type": "group",
+            "required": 0,
+            "layout": "block",
+            "sub_fields": [
+                {
+                    "key": "field_ahrom_home_workflow_title",
+                    "label": "عنوان بخش",
+                    "name": "title",
+                    "type": "text",
+                    "required": 0
+                },
+                {
+                    "key": "field_ahrom_home_workflow_step_1",
+                    "label": "مرحله 1",
+                    "name": "step_1",
+                    "type": "group",
+                    "required": 0,
+                    "layout": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_ahrom_home_workflow_step_1_title",
+                            "label": "عنوان مرحله",
+                            "name": "title",
+                            "type": "text",
+                            "required": 0
+                        },
+                        {
+                            "key": "field_ahrom_home_workflow_step_1_description",
+                            "label": "شرح مرحله",
+                            "name": "description",
+                            "type": "textarea",
+                            "required": 0,
+                            "rows": 3,
+                            "new_lines": ""
+                        }
+                    ]
+                },
+                {
+                    "key": "field_ahrom_home_workflow_step_2",
+                    "label": "مرحله 2",
+                    "name": "step_2",
+                    "type": "group",
+                    "required": 0,
+                    "layout": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_ahrom_home_workflow_step_2_title",
+                            "label": "عنوان مرحله",
+                            "name": "title",
+                            "type": "text",
+                            "required": 0
+                        },
+                        {
+                            "key": "field_ahrom_home_workflow_step_2_description",
+                            "label": "شرح مرحله",
+                            "name": "description",
+                            "type": "textarea",
+                            "required": 0,
+                            "rows": 3,
+                            "new_lines": ""
+                        }
+                    ]
+                },
+                {
+                    "key": "field_ahrom_home_workflow_step_3",
+                    "label": "مرحله 3",
+                    "name": "step_3",
+                    "type": "group",
+                    "required": 0,
+                    "layout": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_ahrom_home_workflow_step_3_title",
+                            "label": "عنوان مرحله",
+                            "name": "title",
+                            "type": "text",
+                            "required": 0
+                        },
+                        {
+                            "key": "field_ahrom_home_workflow_step_3_description",
+                            "label": "شرح مرحله",
+                            "name": "description",
+                            "type": "textarea",
+                            "required": 0,
+                            "rows": 3,
+                            "new_lines": ""
+                        }
+                    ]
+                },
+                {
+                    "key": "field_ahrom_home_workflow_step_4",
+                    "label": "مرحله 4",
+                    "name": "step_4",
+                    "type": "group",
+                    "required": 0,
+                    "layout": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_ahrom_home_workflow_step_4_title",
+                            "label": "عنوان مرحله",
+                            "name": "title",
+                            "type": "text",
+                            "required": 0
+                        },
+                        {
+                            "key": "field_ahrom_home_workflow_step_4_description",
+                            "label": "شرح مرحله",
+                            "name": "description",
+                            "type": "textarea",
+                            "required": 0,
+                            "rows": 3,
+                            "new_lines": ""
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "field_ahrom_home_cta",
+            "label": "بنر تصویری پایانی",
+            "name": "home_cta",
+            "type": "group",
+            "required": 0,
+            "layout": "block",
+            "sub_fields": [
+                {
+                    "key": "field_ahrom_home_cta_kicker",
+                    "label": "برچسب زیرساخت",
+                    "name": "kicker",
+                    "type": "text",
+                    "required": 0
+                },
+                {
+                    "key": "field_ahrom_home_cta_title",
+                    "label": "عنوان",
+                    "name": "title",
+                    "type": "text",
+                    "required": 0
+                },
+                {
+                    "key": "field_ahrom_home_cta_description",
+                    "label": "توضیح",
+                    "name": "description",
+                    "type": "textarea",
+                    "required": 0,
+                    "rows": 3,
+                    "new_lines": ""
+                },
+                {
+                    "key": "field_ahrom_home_cta_image",
+                    "label": "تصویر پس‌زمینه",
+                    "name": "image",
+                    "type": "image",
+                    "required": 0,
+                    "return_format": "id",
+                    "preview_size": "medium",
+                    "library": "all"
+                },
+                {
+                    "key": "field_ahrom_home_cta_link",
+                    "label": "دکمه تماس با ما",
+                    "name": "link",
+                    "type": "link",
+                    "required": 0,
+                    "return_format": "array"
+                }
+            ]
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "page_type",
+                "operator": "==",
+                "value": "front_page"
+            }
+        ]
+    ],
+    "menu_order": 10,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "description": "محتوای صفحه اصلی مطابق نمونه بصری؛ تعداد جایگاه‌ها ثابت و مدیا اختیاری است.",
+    "show_in_rest": 1,
+    "modified": 1796486401
+}
