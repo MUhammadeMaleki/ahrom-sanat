@@ -19,3 +19,4 @@ require_once __DIR__ . '/inc/navigation.php';
 require_once __DIR__ . '/inc/footer.php';
 require_once __DIR__ . '/inc/home.php';
 require_once __DIR__ . '/inc/project.php';
+require_once __DIR__ . '/inc/journal.php';

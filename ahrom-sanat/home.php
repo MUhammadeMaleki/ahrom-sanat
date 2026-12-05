@@ -1,6 +1,6 @@
 <?php
-/** home.php skeleton; dedicated layout follows in later tasks. @package AhromSanat */
+/** Journal index. @package AhromSanat */
 defined( 'ABSPATH' ) || exit;
 get_header();
-get_template_part( 'template-parts/global/content-loop' );
+get_template_part( 'template-parts/journal/archive' );
 get_footer();

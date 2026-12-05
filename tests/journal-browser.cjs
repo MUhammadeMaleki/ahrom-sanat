@@ -1,0 +1,40 @@
+const { chromium, expect } = require('@playwright/test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+(async () => {
+  fs.mkdirSync('test-results', { recursive: true });
+  const browser = await chromium.launch({ executablePath: process.env.HEADER_BROWSER_EXECUTABLE || undefined });
+  const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
+  const errors = []; page.on('pageerror', e => errors.push(e.message));
+  await page.goto('http://127.0.0.1:8080/journal-ci.html'); await page.evaluate(() => document.fonts.ready);
+  await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+  await expect(page.locator('main')).toHaveCount(1); await expect(page.locator('h1')).toHaveCount(1);
+  await expect(page.locator('.hero-title-pane')).toHaveCSS('border-right-width', '5px');
+  await expect(page.locator('.hero-title-pane')).toHaveCSS('clip-path', /polygon/);
+  await expect(page.locator('.hero-telemetry-pane')).toHaveCSS('background-color', 'rgb(14, 23, 29)');
+  await expect(page.locator('.cat-btn.is-active')).toHaveAttribute('aria-current', 'page');
+  const desktop = await page.locator('.hero-split-box > *').evaluateAll(els => els.map(el => el.getBoundingClientRect().width));
+  assert.ok(Math.abs(desktop[0] / desktop[1] - 1.25 / .75) < .02, 'Reference split ratio differs');
+  for (const width of [1440, 1025, 1024, 768, 701, 700, 390, 320]) {
+    await page.setViewportSize({ width, height: 1000 });
+    const xs = await page.locator('.hero-split-box > *').evaluateAll(els => new Set(els.map(el => Math.round(el.getBoundingClientRect().x))).size);
+    assert.equal(xs, width <= 1024 ? 1 : 2, `Hero breakpoint ${width}`);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `Journal overflow ${width}`);
+    if ([1440, 768, 390].includes(width)) await page.screenshot({ path: `test-results/journal-${width}.png`, fullPage: true });
+  }
+  const category = page.locator('.cat-btn').first(); await category.focus(); assert.notEqual(await category.evaluate(el => getComputedStyle(el).boxShadow), 'none');
+  const field = page.getByRole('searchbox', { name: 'جستجو در عنوان یادداشت‌ها' }); await field.focus(); await page.keyboard.press('Tab'); await expect(page.getByRole('button', { name: 'جستجو در عنوان یادداشت‌ها' })).toBeFocused();
+  await page.emulateMedia({ reducedMotion: 'reduce' }); await expect(category).toHaveCSS('transition-duration', '0s');
+  for (const selector of ['#journal-title', '.hero-title-pane > p', '.archive-badge', '.tele-note', '.tele-stats dd', '.cat-btn']) await page.locator(selector).first().evaluate(el => { el.append('LONGUNBROKENCONTENT'.repeat(14)); });
+  await page.setViewportSize({ width: 320, height: 1000 }); assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Long journal text overflow');
+  await page.goto('http://127.0.0.1:8080/journal-search-ci.html');
+  await expect(page.locator('#journal-search')).toHaveValue('AHROMTITLE26'); await expect(page.locator('.cat-btn.is-active')).toHaveCount(1); await expect(page.locator('.journal-preview')).toHaveCount(1);
+  await page.goto('http://127.0.0.1:8080/journal-empty-ci.html'); await expect(page.locator('.journal-preview')).toHaveCount(0);
+  const plain = await browser.newPage({ javaScriptEnabled: false, viewport: { width: 390, height: 900 } });
+  await plain.goto('http://127.0.0.1:8080/journal-search-ci.html');
+  const cat = await plain.locator('input[name=cat]').inputValue();
+  await plain.locator('#journal-search').fill('کنترل'); await plain.getByRole('button', { name: 'جستجو در عنوان یادداشت‌ها' }).click();
+  const url = new URL(plain.url()); assert.equal(url.searchParams.get('s'), 'کنترل'); assert.equal(url.searchParams.get('cat'), cat); assert.equal(url.searchParams.get('journal_search'), '1');
+  await expect(plain.locator('#journal-title')).toHaveCount(1);
+  assert.deepEqual(errors, []); await browser.close(); console.log('Journal: reference geometry, RTL, 320–1440, long text, category focus, keyboard search, selected/empty states and native no-JS submission passed.');
+})().catch(error => { console.error(error); process.exit(1); });

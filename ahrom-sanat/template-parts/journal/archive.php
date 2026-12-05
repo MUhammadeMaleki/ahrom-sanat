@@ -1,0 +1,57 @@
+<?php
+/** Archive shell; final article cards follow in sprint 27. @package AhromSanat */
+defined( 'ABSPATH' ) || exit;
+$categories = ahrom_sanat_journal_categories();
+$total = ahrom_sanat_journal_count();
+$current_category = is_category() ? get_queried_object_id() : absint( get_query_var( 'cat' ) );
+?>
+<main id="main-content" class="journal-archive" tabindex="-1">
+	<section class="blueprint-hero" aria-labelledby="journal-title">
+		<svg class="journal-watermark" viewBox="0 0 400 400" fill="none" aria-hidden="true" focusable="false"><polygon points="200,20 356,110 356,290 200,380 44,290 44,110" stroke="currentColor" stroke-opacity=".2" stroke-width="1.5"/><circle cx="200" cy="200" r="95" stroke="currentColor" stroke-opacity=".18"/></svg>
+		<div class="journal-container">
+			<nav class="journal-breadcrumb" aria-label="مسیر صفحه"><a href="<?php echo esc_url( home_url( '/' ) ); ?>">صفحه اصلی</a><span aria-hidden="true">/</span><span>بلاگ و یادداشت‌های فنی</span></nav>
+			<div class="hero-split-box">
+				<div class="hero-title-pane">
+					<span class="archive-badge" lang="en" dir="ltr">ENGINEERING JOURNAL // ARCHIVE</span>
+					<h1 id="journal-title">بلاگ تخصصی و <span>یادداشت‌های مهندسی</span></h1>
+					<p>یادداشت‌ها و مقالات فنی درباره ماشین‌کاری، فرآیندهای ساخت و کنترل کیفیت؛ برای مرور مطالب، دسته‌بندی موردنظر را انتخاب کنید یا در عنوان‌ها جستجو کنید.</p>
+				</div>
+				<aside class="hero-telemetry-pane" aria-label="آمار انتشار">
+					<p class="tele-kicker" lang="en" dir="ltr">PUBLICATION INDEX</p>
+					<dl class="tele-stats">
+						<div><dt>مطلب منتشرشده</dt><dd><?php echo esc_html( number_format_i18n( $total ) ); ?></dd></div>
+						<div><dt>دسته‌بندی قابل مرور</dt><dd><?php echo esc_html( number_format_i18n( count( $categories ) ) ); ?></dd></div>
+					</dl>
+					<p class="tele-note">آمار این بخش از نوشته‌های عمومی سایت محاسبه می‌شود. با انتشار یادداشت‌های جدید، فهرست مطالب به‌روز خواهد شد.</p>
+				</aside>
+			</div>
+		</div>
+	</section>
+	<section class="archive-catalog-section journal-container" aria-label="فهرست یادداشت‌ها">
+		<div class="attached-filter-dock">
+			<nav class="cat-pills" aria-label="دسته‌بندی یادداشت‌ها">
+				<a class="cat-btn<?php echo ! $current_category ? ' is-active' : ''; ?>" href="<?php echo esc_url( ahrom_sanat_journal_filter_url() ); ?>"<?php echo ! $current_category ? ' aria-current="page"' : ''; ?>>همه مطالب <span class="count"><?php echo esc_html( number_format_i18n( $total ) ); ?></span></a>
+				<?php foreach ( $categories as $category ) : $term = $category['term']; ?>
+					<a class="cat-btn<?php echo $current_category === $term->term_id ? ' is-active' : ''; ?>" href="<?php echo esc_url( ahrom_sanat_journal_filter_url( $term->term_id ) ); ?>"<?php echo $current_category === $term->term_id ? ' aria-current="page"' : ''; ?>><?php echo esc_html( $term->name ); ?> <span class="count"><?php echo esc_html( number_format_i18n( $category['count'] ) ); ?></span></a>
+				<?php endforeach; ?>
+			</nav>
+			<form class="journal-search" role="search" method="get" action="<?php echo esc_url( home_url( '/' ) ); ?>">
+				<input type="hidden" name="post_type" value="post"><input type="hidden" name="journal_search" value="1">
+				<?php if ( $current_category ) : ?><input type="hidden" name="cat" value="<?php echo esc_attr( $current_category ); ?>"><?php endif; ?>
+				<label for="journal-search" class="sr-only">جستجو در عنوان یادداشت‌ها</label>
+				<input id="journal-search" type="search" name="s" value="<?php echo esc_attr( get_search_query( false ) ); ?>" placeholder="جستجو در عنوان مقالات…" maxlength="200">
+				<button type="submit" aria-label="جستجو در عنوان یادداشت‌ها"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></button>
+			</form>
+		</div>
+		<?php if ( is_search() || is_category() || is_tag() || is_date() || is_author() ) : ?>
+			<p class="journal-query-context"><?php echo esc_html( is_search() ? sprintf( 'نتایج جستجو برای «%s»', get_search_query( false ) ) : wp_strip_all_tags( get_the_archive_title() ) ); ?></p>
+		<?php endif; ?>
+		<div class="journal-results">
+			<?php if ( have_posts() ) : while ( have_posts() ) : the_post(); ?>
+				<article class="journal-preview"><h2><a href="<?php the_permalink(); ?>"><?php echo esc_html( get_the_title() ?: 'یادداشت بدون عنوان' ); ?></a></h2><div><?php the_excerpt(); ?></div></article>
+			<?php endwhile; the_posts_pagination( array( 'prev_text' => 'قبلی', 'next_text' => 'بعدی' ) ); else : ?>
+				<p>یادداشتی برای نمایش وجود ندارد.</p>
+			<?php endif; ?>
+		</div>
+	</section>
+</main>

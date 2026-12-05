@@ -1,0 +1,73 @@
+<?php
+/** Public journal controls. No ACF dependency. @package AhromSanat */
+defined( 'ABSPATH' ) || exit;
+
+function ahrom_sanat_is_journal_query( $query ) {
+	return $query->is_home() || $query->is_category() || $query->is_tag() || $query->is_date() || $query->is_author() || ( $query->is_search() && 'post' === $query->get( 'post_type' ) );
+}
+
+/** Use the same public visibility for counters and the main journal query. */
+function ahrom_sanat_journal_public_query( $query ) {
+	if ( ! is_admin() && $query->is_main_query() && ahrom_sanat_is_journal_query( $query ) ) {
+		$query->set( 'post_type', 'post' );
+		$query->set( 'post_status', 'publish' );
+		$query->set( 'has_password', false );
+	}
+}
+add_action( 'pre_get_posts', 'ahrom_sanat_journal_public_query' );
+add_filter( 'query_vars', static function ( $vars ) { $vars[] = 'journal_search'; return $vars; } );
+
+/** Explicitly opt in: ordinary site-wide searches retain WordPress's own search. */
+function ahrom_sanat_journal_title_search( $search, $query ) {
+	if ( is_admin() || ! $query->is_main_query() || ! $query->is_search() || 'post' !== $query->get( 'post_type' ) || '1' !== (string) $query->get( 'journal_search' ) ) {
+		return $search;
+	}
+
+	global $wpdb;
+	$terms = $query->get( 'search_terms' );
+	if ( ! is_array( $terms ) || ! $terms ) {
+		return $search;
+	}
+	$clauses = array();
+	foreach ( $terms as $term ) {
+		$clauses[] = $wpdb->prepare( "{$wpdb->posts}.post_title LIKE %s", '%' . $wpdb->esc_like( $term ) . '%' );
+	}
+	return ' AND (' . implode( ' AND ', $clauses ) . ") AND {$wpdb->posts}.post_password = '' ";
+}
+add_filter( 'posts_search', 'ahrom_sanat_journal_title_search', 10, 2 );
+
+function ahrom_sanat_journal_count( $category_id = 0 ) {
+	$args = array( 'post_type' => 'post', 'post_status' => 'publish', 'has_password' => false, 'posts_per_page' => 1, 'fields' => 'ids', 'ignore_sticky_posts' => true, 'update_post_meta_cache' => false, 'update_post_term_cache' => false );
+	if ( $category_id ) {
+		$args['cat'] = absint( $category_id ); // Native category query includes descendants.
+	}
+	$query = new WP_Query( $args );
+	return (int) $query->found_posts;
+}
+
+function ahrom_sanat_journal_categories() {
+	$terms = get_terms( array( 'taxonomy' => 'category', 'hide_empty' => false ) );
+	if ( is_wp_error( $terms ) ) {
+		return array();
+	}
+	$categories = array();
+	$seed_slugs = array( 'machining-cnc', 'laser-cutting-forming', 'metallurgy-qc' );
+	foreach ( $terms as $term ) {
+		$count = ahrom_sanat_journal_count( $term->term_id );
+		if ( $count || in_array( $term->slug, $seed_slugs, true ) || is_category( $term->term_id ) ) {
+			$categories[] = array( 'term' => $term, 'count' => $count );
+		}
+	}
+	return $categories;
+}
+
+/** Search and category controls preserve one another and reset pagination. */
+function ahrom_sanat_journal_filter_url( $category_id = 0 ) {
+	$search = get_search_query( false );
+	if ( is_search() && '' !== $search ) {
+		$args = array( 's' => $search, 'post_type' => 'post', 'journal_search' => '1' );
+		if ( $category_id ) { $args['cat'] = absint( $category_id ); }
+		return add_query_arg( $args, home_url( '/' ) );
+	}
+	return $category_id ? get_category_link( $category_id ) : ahrom_sanat_notes_url();
+}
