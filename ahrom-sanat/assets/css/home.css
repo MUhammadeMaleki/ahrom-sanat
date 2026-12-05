@@ -107,6 +107,29 @@ body.home { background-image: url('../images/tool-pattern.svg'); background-size
 .prj-link-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 24px; min-height: 44px; border-top: 1px solid var(--line); font-size: 13px; font-weight: 800; color: var(--ink); text-decoration: none; overflow-wrap: anywhere; transition: background-color 200ms, color 200ms; }
 .project-card:hover .prj-link-bar, .project-card:focus-within .prj-link-bar { background: var(--accent-glow); color: var(--accent-dark); }
 .prj-link-bar:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--accent); text-decoration: underline; text-underline-offset: 4px; }
+.workflow-section { padding: 36px 0 80px; scroll-margin-block-start: calc(var(--header-height) + 46px); }
+.workflow-band { background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--accent); padding: 36px 38px; clip-path: var(--clip-department); }
+.wf-steps-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin: 28px 0 0; padding: 0; list-style: none; }
+.wf-steps-grid--1 { grid-template-columns: 1fr; }
+.wf-steps-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.wf-steps-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.wf-step-card { min-width: 0; background: var(--bg); border: 1px solid var(--line); padding: 22px 20px; position: relative; }
+.wf-step-num { display: inline-grid; place-items: center; width: 32px; height: 32px; background: var(--accent); color: var(--accent-ink); font-family: var(--mono); font-size: 12.5px; font-weight: 900; margin-bottom: 14px; clip-path: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px); }
+.wf-step-card h3 { font-size: 16px; font-weight: 900; margin: 0 0 8px; overflow-wrap: anywhere; }
+.wf-step-card p { font-size: 13.5px; color: var(--ink-soft); line-height: 1.8; margin: 0; white-space: pre-line; overflow-wrap: anywhere; }
+.photo-cta-section { padding-bottom: 84px; scroll-margin-block-start: calc(var(--header-height) + 46px); }
+.photo-cta-box { position: relative; min-height: 390px; display: flex; align-items: center; overflow: hidden; background: var(--color-night); clip-path: var(--clip-photo-cta); }
+.photo-cta-box--text-only { min-height: 0; }
+.photo-cta-box .photo-cta-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .45; filter: contrast(1.08); }
+.photo-cta-box::after { content: ''; position: absolute; inset: 0; background: linear-gradient(270deg, rgba(10,20,25,.92) 0%, rgba(10,20,25,.72) 55%, rgba(10,20,25,.35) 100%); z-index: 1; pointer-events: none; }
+.photo-cta-content { position: relative; z-index: 2; min-width: 0; max-width: 680px; padding: 52px 60px; color: var(--accent-ink); }
+.photo-cta-pill { display: inline-block; max-width: 100%; background: rgba(0,122,135,.28); border-right: 3px solid #2dd4bf; color: #5eead4; font-size: 12.5px; font-weight: 800; padding: 5px 14px; margin-bottom: 18px; overflow-wrap: anywhere; }
+.photo-cta-content h2 { font-size: var(--text-section); font-weight: 900; line-height: 1.32; margin: 0 0 14px; color: var(--accent-ink); overflow-wrap: anywhere; }
+.photo-cta-content p { font-size: 15px; color: #cbd5e1; line-height: 1.9; margin: 0 0 28px; white-space: pre-line; overflow-wrap: anywhere; }
+.photo-cta-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+.photo-cta-actions .as-button:focus-visible { box-shadow: inset 0 0 0 3px var(--accent-ink); }
+@media (max-width: 1024px) { .wf-steps-grid { grid-template-columns: 1fr; gap: 28px; } }
+@media (max-width: 700px) { .photo-cta-content { padding: 36px 24px; } .workflow-band { padding-inline: 24px; } }
 @media (max-width: 1024px) { .projects-grid { grid-template-columns: 1fr; gap: 28px; } }
 @media (prefers-reduced-motion: reduce) { .project-card, .project-card img, .prj-link-bar { transition: none; } .project-card:hover, .project-card:focus-within, .project-card:hover .as-media-frame img { transform: none; } }
 @media (max-width: 1024px) { .dept-horizontal-card, .dept-horizontal-card.is-reversed { grid-template-columns: 1fr; gap: 28px; } .dept-horizontal-card.is-reversed .dept-media { order: 0; } .dept-horizontal-card.is-reversed .dept-content { order: 1; } }
