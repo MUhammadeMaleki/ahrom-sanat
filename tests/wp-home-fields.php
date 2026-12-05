@@ -40,9 +40,7 @@ $previous_front = get_option( 'page_on_front' );
 $previous_mode = get_option( 'show_on_front' );
 $previous_user = get_current_user_id();
 try {
-	// These post types are fixtures until task 10 registers the production definitions.
-	register_post_type( 'project', array( 'public' => true ) );
-	register_post_type( 'service', array( 'public' => true ) );
+	ahrom_home_assert( post_type_exists( 'project' ) && post_type_exists( 'service' ), 'Production content types missing.' );
 	foreach ( array( 'page', 'project', 'project', 'project', 'service' ) as $type ) {
 		$id = wp_insert_post( array( 'post_type' => $type, 'post_status' => 'publish', 'post_title' => 'Home schema fixture' ), true );
 		ahrom_home_assert( ! is_wp_error( $id ), 'Fixture post creation failed.' );

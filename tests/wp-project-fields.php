@@ -26,8 +26,7 @@ if ( ! function_exists( 'get_field' ) ) {
 	return;
 }
 ahrom_project_assert( (bool) acf_get_local_field_group( 'group_ahrom_project' ), 'Project JSON not loaded.' );
-// Test-only CPT: production registration remains the separate sprint task 10.
-register_post_type( 'project', array( 'public' => true, 'show_in_rest' => true, 'supports' => array( 'title', 'editor', 'excerpt', 'thumbnail' ) ) );
+ahrom_project_assert( post_type_exists( 'project' ), 'Production project type missing.' );
 $created = array();
 $original_user = get_current_user_id();
 try {
@@ -84,5 +83,4 @@ try {
 		wp_delete_post( $id, true );
 	}
 	wp_set_current_user( $original_user );
-	unregister_post_type( 'project' );
 }

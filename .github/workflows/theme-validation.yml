@@ -54,6 +54,7 @@ jobs:
           wp theme activate ahrom-sanat
           wp eval 'if (wp_get_theme()->errors() || get_stylesheet() !== "ahrom-sanat") { exit(1); } echo "Theme valid and active.\n";'
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-theme-bootstrap.php"
+          wp eval-file "$GITHUB_WORKSPACE/tests/wp-content-types.php"
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-acf-json.php"
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-general-settings.php"
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-article-fields.php"

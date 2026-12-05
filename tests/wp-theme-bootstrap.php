@@ -42,9 +42,7 @@ try {
 			$created_files[] = $path;
 		}
 	}
-	// Task 10 will register these in production. Here they exercise asset routing only.
-	register_post_type( 'project', array( 'public' => true, 'has_archive' => true ) );
-	register_post_type( 'service', array( 'public' => true ) );
+	ahrom_test_assert( post_type_exists( 'project' ) && post_type_exists( 'service' ), 'Production content types not registered.' );
 	$ids = array();
 	foreach ( array( 'front' => 'page', 'notes' => 'page', 'contact' => 'page', 'custom-contact' => 'page', 'plain' => 'page', 'post' => 'post', 'project' => 'project', 'service' => 'service' ) as $name => $type ) {
 		$id = wp_insert_post( array( 'post_title' => $name, 'post_name' => $name, 'post_type' => $type, 'post_status' => 'publish' ), true );
