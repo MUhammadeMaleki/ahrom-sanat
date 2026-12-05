@@ -66,6 +66,7 @@ jobs:
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-article-fields.php"
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-contact-fields.php"
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-service-fields.php"
+          wp eval-file "$GITHUB_WORKSPACE/tests/wp-footer.php"
           wp plugin install https://www.advancedcustomfields.com/latest/ --activate
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-acf-json.php"
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-general-settings.php"
@@ -75,6 +76,7 @@ jobs:
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-contact-fields.php"
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-service-fields.php"
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-header.php"
+          wp eval-file "$GITHUB_WORKSPACE/tests/wp-footer.php"
           php -S 127.0.0.1:8080 -t "$RUNNER_TEMP/wp-test" > "$RUNNER_TEMP/wp-server.log" 2>&1 &
           for attempt in {1..10}; do
             if curl --fail --silent http://127.0.0.1:8080/ -o "$RUNNER_TEMP/theme-page.html"; then break; fi
@@ -91,13 +93,17 @@ jobs:
           echo 'WordPress installation, theme activation and front-page rendering passed.'
           mkdir -p test-results
           cp "$RUNNER_TEMP/wp-test/"header-*-ci.html test-results/
+          cp "$RUNNER_TEMP/wp-test/"footer-*-ci.html test-results/
           node tests/header-browser.cjs
+          node tests/footer-browser.cjs
       - name: Save header browser screenshots
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: header-browser-checks
-          path: test-results/header-*
+          path: |
+            test-results/header-*
+            test-results/footer-*
           if-no-files-found: ignore
       - name: Upload only theme files over FTP
         env:

@@ -8,7 +8,8 @@
         { "key": "field_ahrom_site_email", "label": "ایمیل", "name": "site_email", "type": "email", "default_value": "info@ahromsanat.ir" },
         { "key": "field_ahrom_site_address", "label": "نشانی دفتر مرکزی", "name": "site_address", "type": "textarea", "default_value": "تهران، بازار آهن شاد آباد، بلوار مدائن، میدان شهیدان انصاری و رامندی", "rows": 3, "new_lines": "" },
         { "key": "field_ahrom_site_hours", "label": "ساعات پاسخگویی", "name": "site_hours", "type": "text", "default_value": "", "instructions": "ساعات واقعی پاسخگویی مجموعه را وارد کنید." },
-        { "key": "field_ahrom_site_copyright", "label": "کپی‌رایت", "name": "site_copyright", "type": "text", "default_value": "تمامی حقوق برای اهرم صنعت محفوظ است." }
+        { "key": "field_ahrom_site_copyright", "label": "کپی‌رایت", "name": "site_copyright", "type": "text", "default_value": "تمامی حقوق برای اهرم صنعت محفوظ است." },
+        { "key": "field_ahrom_site_footer_intro", "label": "معرفی کوتاه فوتر", "name": "site_footer_intro", "type": "textarea", "default_value": "معرفی خدمات ساخت قطعات صنعتی و ارتباط مستقیم با واحد فنی و فروش.", "rows": 3, "new_lines": "", "required": 0 }
     ],
     "location": [[{ "param": "options_page", "operator": "==", "value": "ahrom-sanat-settings" }]],
     "menu_order": 0,
@@ -19,5 +20,5 @@
     "active": true,
     "description": "اطلاعات مشترک هدر، فوتر و صفحه تماس",
     "show_in_rest": 0,
-    "modified": 1796486400
+    "modified": 1796486407
 }

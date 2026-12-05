@@ -15,3 +15,4 @@ require_once __DIR__ . '/inc/settings.php';
 require_once __DIR__ . '/inc/article.php';
 require_once __DIR__ . '/inc/service.php';
 require_once __DIR__ . '/inc/navigation.php';
+require_once __DIR__ . '/inc/footer.php';

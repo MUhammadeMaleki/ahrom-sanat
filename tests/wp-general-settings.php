@@ -11,7 +11,7 @@ function ahrom_settings_assert( $condition, $message ) {
 }
 $schema = json_decode( file_get_contents( get_template_directory() . '/acf-json/group_ahrom_general_settings.json' ), true );
 $fields = ahrom_sanat_setting_fields();
-ahrom_settings_assert( 7 === count( $schema['fields'] ) && 7 === count( $fields ), 'Settings schema count mismatch.' );
+ahrom_settings_assert( 8 === count( $schema['fields'] ) && 8 === count( $fields ), 'Settings schema count mismatch.' );
 $backups = array();
 foreach ( $fields as $name => $field ) {
 	$backups[ $name ] = get_option( 'options_' . $name, null );
