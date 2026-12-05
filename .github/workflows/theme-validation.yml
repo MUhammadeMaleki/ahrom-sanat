@@ -53,6 +53,7 @@ jobs:
           cp -R ahrom-sanat "$RUNNER_TEMP/wp-test/wp-content/themes/ahrom-sanat"
           wp theme activate ahrom-sanat
           wp eval 'if (wp_get_theme()->errors() || get_stylesheet() !== "ahrom-sanat") { exit(1); } echo "Theme valid and active.\n";'
+          wp eval-file "$GITHUB_WORKSPACE/tests/wp-theme-bootstrap.php"
           php -S 127.0.0.1:8080 -t "$RUNNER_TEMP/wp-test" > "$RUNNER_TEMP/wp-server.log" 2>&1 &
           for attempt in {1..10}; do
             if curl --fail --silent http://127.0.0.1:8080/ -o "$RUNNER_TEMP/theme-page.html"; then break; fi
@@ -60,6 +61,9 @@ jobs:
           done
           grep -q 'id="main-content"' "$RUNNER_TEMP/theme-page.html"
           grep -q '/assets/css/fonts.css' "$RUNNER_TEMP/theme-page.html"
+          grep -q '/assets/css/tailwind.css' "$RUNNER_TEMP/theme-page.html"
+          grep -q '/assets/css/base.css' "$RUNNER_TEMP/theme-page.html"
+          grep -q '<title>' "$RUNNER_TEMP/theme-page.html"
           curl --fail --silent http://127.0.0.1:8080/wp-content/themes/ahrom-sanat/assets/fonts/anjoman/AnjomanMaxVF.woff2 -o "$RUNNER_TEMP/served-font.woff2"
           cmp ahrom-sanat/assets/fonts/anjoman/AnjomanMaxVF.woff2 "$RUNNER_TEMP/served-font.woff2"
           if grep -Ei 'Fatal error|Parse error|Uncaught' "$RUNNER_TEMP/theme-page.html" "$RUNNER_TEMP/wp-server.log"; then exit 1; fi
