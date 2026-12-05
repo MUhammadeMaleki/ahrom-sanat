@@ -72,7 +72,7 @@ try {
 		$GLOBALS['wp_scripts'] = new WP_Scripts();
 		ahrom_test_assert( $case[1] === ahrom_sanat_asset_context(), 'Wrong context: ' . wp_json_encode( $case[0] ) );
 		ahrom_sanat_enqueue_assets();
-		foreach ( array( 'tailwind', 'fonts', 'base', 'header-footer' ) as $name ) {
+		foreach ( array( 'tailwind', 'fonts', 'base', 'components', 'header-footer' ) as $name ) {
 			ahrom_test_assert( wp_style_is( 'ahrom-sanat-' . $name, 'enqueued' ), 'Missing global CSS: ' . $name );
 		}
 		foreach ( array( 'home', 'archive-blog', 'single-blog', 'single-project', 'single-service', 'contact' ) as $name ) {

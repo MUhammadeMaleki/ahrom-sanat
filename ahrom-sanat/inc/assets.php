@@ -45,12 +45,13 @@ function ahrom_sanat_enqueue_assets() {
 	ahrom_sanat_enqueue_asset( 'ahrom-sanat-tailwind', '/assets/css/tailwind.css' );
 	ahrom_sanat_enqueue_asset( 'ahrom-sanat-fonts', '/assets/css/fonts.css', array( 'ahrom-sanat-tailwind' ) );
 	ahrom_sanat_enqueue_asset( 'ahrom-sanat-base', '/assets/css/base.css', array( 'ahrom-sanat-fonts' ) );
-	ahrom_sanat_enqueue_asset( 'ahrom-sanat-header-footer', '/assets/css/header-footer.css', array( 'ahrom-sanat-base' ) );
+	ahrom_sanat_enqueue_asset( 'ahrom-sanat-components', '/assets/css/components.css', array( 'ahrom-sanat-base' ) );
+	ahrom_sanat_enqueue_asset( 'ahrom-sanat-header-footer', '/assets/css/header-footer.css', array( 'ahrom-sanat-components' ) );
 	ahrom_sanat_enqueue_asset( 'ahrom-sanat-navigation', '/assets/js/navigation.js' );
 
 	$context = ahrom_sanat_asset_context();
 	if ( $context ) {
-		ahrom_sanat_enqueue_asset( 'ahrom-sanat-' . $context, '/assets/css/' . $context . '.css', array( 'ahrom-sanat-base' ) );
+		ahrom_sanat_enqueue_asset( 'ahrom-sanat-' . $context, '/assets/css/' . $context . '.css', array( 'ahrom-sanat-components' ) );
 	}
 	$scripts = array(
 		'archive-blog'   => 'blog-filter',

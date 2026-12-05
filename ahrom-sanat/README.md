@@ -26,6 +26,8 @@
 
 ## ساخت CSS
 
+اجزای بصری مشترک (دکمه، تیتر، جداکننده CAD، قاب تصویر و کارت پایه) در `template-parts/global` و `template-parts/cards/base-card.php` قرار دارند. قرارداد ورودی، حالت‌های خالی و تست‌ها در `docs/components.md` ریشه مخزن مستند است؛ CSS آن‌ها `assets/css/components.css` است.
+
 دستورها را از ریشه مخزن با Node.js 24 اجرا کنید:
 
 ```sh

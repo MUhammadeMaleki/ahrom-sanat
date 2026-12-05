@@ -19,6 +19,6 @@ defined( 'ABSPATH' ) || exit;
 		<nav class="header-navigation" id="header-navigation" aria-label="<?php esc_attr_e( 'منوی اصلی', 'ahrom-sanat' ); ?>">
 			<?php wp_nav_menu( array( 'theme_location' => 'primary', 'container' => false, 'menu_id' => 'header-menu', 'menu_class' => 'header-links', 'depth' => 2, 'fallback_cb' => 'ahrom_sanat_header_fallback', 'walker' => new Ahrom_Sanat_Header_Walker() ) ); ?>
 		</nav>
-		<a class="header-cta" href="<?php echo esc_url( ahrom_sanat_contact_url() ); ?>"><span><?php esc_html_e( 'تماس با ما', 'ahrom-sanat' ); ?></span><span aria-hidden="true">←</span></a>
+		<?php get_template_part( 'template-parts/global/button', null, array( 'label' => __( 'تماس با ما', 'ahrom-sanat' ), 'url' => ahrom_sanat_contact_url(), 'size' => 'compact', 'class' => 'header-cta', 'arrow' => true ) ); ?>
 	</div>
 </header>
