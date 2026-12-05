@@ -1,0 +1,6 @@
+/* Only scan theme sources; never import the HTML reference prototypes. */
+@import "tailwindcss" source(none);
+@source "../../**/*.php";
+@source "../js/**/*.js";
+
+/* Design tokens and project-specific breakpoints follow in task 07. */

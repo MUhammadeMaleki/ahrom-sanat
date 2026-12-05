@@ -6,7 +6,22 @@
 
 `header.php` و `footer.php` چرخه استاندارد سند و hookهای وردپرس را نگه می‌دارند؛ اجزای بصری مشترک در `template-parts/global/` قرار می‌گیرند.
 
-پوشه‌های `assets/css/`، `assets/js/`، `assets/tailwind/`، `assets/fonts/`، `acf-json/` و بخش‌های cards/sections برای تسک‌های بعدی آماده‌اند. این نسخه هنوز assets یا ACF را بارگذاری نمی‌کند.
+پوشه‌های `assets/css/`، `assets/js/`، `assets/tailwind/`، `assets/fonts/`، `acf-json/` و بخش‌های cards/sections برای تسک‌های بعدی آماده‌اند. بارگذاری assets در وردپرس در تسک ۰۹ و اتصال ACF در تسک مربوط انجام می‌شود.
+
+## ساخت CSS
+
+دستورها را از ریشه مخزن با Node.js 24 اجرا کنید:
+
+```sh
+npm ci
+npm run build
+```
+
+برای بازسازی خودکار هنگام تغییر PHP یا JavaScript، `npm run dev` را اجرا کنید. ورودی `assets/tailwind/input.css` و خروجی فشرده `assets/css/tailwind.css` است. Tailwind 4 با تنظیم CSS-first استفاده می‌شود؛ توکن‌ها در تسک ۰۷ به همین ورودی اضافه خواهند شد و فایل config جاوااسکریپتی جدا لازم نیست.
+
+اسکن فقط فایل‌های PHP قالب و JavaScript داخل `assets/js` را پوشش می‌دهد؛ HTMLهای مرجع ریشه وارد خروجی نمی‌شوند. نام کلاس‌ها را کامل بنویسید (مثلاً `grid-cols-3`) و در PHP با الحاق رشته نسازید، تا Tailwind بتواند آن‌ها را تشخیص دهد.
+
+خروجی CSS در Git ثبت می‌شود و Actions نیز آن را با `npm ci` و `npm run build` بازسازی می‌کند. هاست فقط فایل CSS نهایی را لازم دارد؛ Node، node_modules و سورس ورودی Tailwind به هاست فرستاده نمی‌شوند. CSS اختصاصی هر بخش در فایل مجزای خودش باقی می‌ماند.
 
 اسکلت در GitHub Actions با PHP lint و نصب، فعال‌سازی و رندر روی وردپرس موقت بررسی شده است. اجرای موفق: https://github.com/MUhammadeMaleki/ahrom-sanat/actions/runs/47535982933
 

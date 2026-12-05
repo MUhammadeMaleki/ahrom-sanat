@@ -31,6 +31,14 @@ jobs:
           --health-retries=10
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Install frontend dependencies
+        run: npm ci
+      - name: Build production CSS
+        run: npm run build
       - name: Check PHP syntax
         run: find ahrom-sanat -name '*.php' -print0 | xargs -0 -n1 php -l
       - name: Install and activate on temporary WordPress
@@ -78,6 +86,8 @@ jobs:
               if not path.is_file() or path.name in ('.gitkeep', 'README.md'):
                   continue
               relative = path.relative_to('ahrom-sanat')
+              if relative.parts[:2] == ('assets', 'tailwind'):
+                  continue
               ftp.cwd(remote_root)
               for directory in relative.parts[:-1]:
                   try:
