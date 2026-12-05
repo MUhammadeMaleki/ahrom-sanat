@@ -525,6 +525,13 @@
             "layout": "block",
             "sub_fields": [
                 {
+                    "key": "field_ahrom_home_departments_kicker",
+                    "label": "برچسب بخش دپارتمان‌ها",
+                    "name": "kicker",
+                    "type": "text",
+                    "required": 0
+                },
+                {
                     "key": "field_ahrom_home_departments_title",
                     "label": "عنوان بخش",
                     "name": "title",
@@ -547,6 +554,20 @@
                     "required": 0,
                     "layout": "block",
                     "sub_fields": [
+                        {
+                            "key": "field_ahrom_home_department_1_eyebrow",
+                            "label": "زیرعنوان فنی",
+                            "name": "eyebrow",
+                            "type": "text",
+                            "required": 0
+                        },
+                        {
+                            "key": "field_ahrom_home_department_1_processes",
+                            "label": "یادداشت فرآیندها",
+                            "name": "processes",
+                            "type": "text",
+                            "required": 0
+                        },
                         {
                             "key": "field_ahrom_home_department_1_code",
                             "label": "کد دپارتمان",
@@ -705,6 +726,20 @@
                     "required": 0,
                     "layout": "block",
                     "sub_fields": [
+                        {
+                            "key": "field_ahrom_home_department_2_eyebrow",
+                            "label": "زیرعنوان فنی",
+                            "name": "eyebrow",
+                            "type": "text",
+                            "required": 0
+                        },
+                        {
+                            "key": "field_ahrom_home_department_2_processes",
+                            "label": "یادداشت فرآیندها",
+                            "name": "processes",
+                            "type": "text",
+                            "required": 0
+                        },
                         {
                             "key": "field_ahrom_home_department_2_code",
                             "label": "کد دپارتمان",
@@ -1087,5 +1122,5 @@
     "active": true,
     "description": "محتوای صفحه اصلی مطابق نمونه بصری؛ تعداد جایگاه‌ها ثابت و مدیا اختیاری است.",
     "show_in_rest": 1,
-    "modified": 1796486405
+    "modified": 1796486407
 }

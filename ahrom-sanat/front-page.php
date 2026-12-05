@@ -13,6 +13,7 @@ if ( 'page' !== get_option( 'show_on_front' ) || post_password_required() ) {
 			get_template_part( 'template-parts/sections/home-hero', null, array( 'data' => $hero, 'fallback_title' => get_the_title() ) );
 			get_template_part( 'template-parts/sections/home-metrics', null, array( 'data' => ahrom_sanat_home_group( 'home_metrics', get_the_ID() ) ) );
 			get_template_part( 'template-parts/sections/home-about', null, array( 'data' => ahrom_sanat_home_group( 'home_about', get_the_ID() ) ) );
+			get_template_part( 'template-parts/sections/home-departments', null, array( 'data' => ahrom_sanat_home_group( 'home_departments', get_the_ID() ) ) );
 			if ( '' !== trim( get_the_content() ) ) : ?>
 				<div class="home-container home-editor-content"><?php the_content(); wp_link_pages(); ?></div>
 			<?php endif; ?>
