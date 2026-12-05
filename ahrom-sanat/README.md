@@ -6,7 +6,7 @@
 
 `header.php` و `footer.php` چرخه استاندارد سند و hookهای وردپرس را نگه می‌دارند؛ اجزای بصری مشترک در `template-parts/global/` قرار می‌گیرند.
 
-پوشه‌های `assets/css/`، `assets/js/`، `assets/tailwind/`، `assets/fonts/`، `acf-json/` و بخش‌های cards/sections برای تسک‌های بعدی آماده‌اند. بارگذاری assets در وردپرس در تسک ۰۹ و اتصال ACF در تسک مربوط انجام می‌شود.
+فونت محلی انجمن مکس از `assets/css/fonts.css` بارگذاری می‌شود؛ راهنمای انتخاب و مجوز در `docs/fonts.md` ریشه مخزن است. بارگذاری سایر assets در وردپرس در تسک ۰۹ و اتصال ACF در تسک مربوط انجام می‌شود.
 
 ## ساخت CSS
 

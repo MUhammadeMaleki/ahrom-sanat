@@ -27,3 +27,5 @@ tmp/
 Thumbs.db
 desktop.ini
 
+# Original font distribution; keep locally, deploy only selected webfonts.
+/ahrom-sanat/assets/fonts/Anjoman Max Super/

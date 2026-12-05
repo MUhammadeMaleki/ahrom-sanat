@@ -1,0 +1,17 @@
+/* Supplied Anjoman Max variable webfont; see ../fonts/anjoman/FontLicense.txt. */
+@font-face {
+  font-family: 'Anjoman';
+  src: url('../fonts/anjoman/AnjomanMaxVF.woff2') format('woff2'),
+       url('../fonts/anjoman/AnjomanMaxVF.woff') format('woff');
+  font-style: normal;
+  font-weight: 100 1000;
+  font-display: swap;
+}
+
+body,
+button,
+input,
+textarea,
+select {
+  font-family: var(--font-sans, 'Anjoman', 'Segoe UI', Tahoma, sans-serif);
+}

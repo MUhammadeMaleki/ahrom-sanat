@@ -59,6 +59,9 @@ jobs:
             sleep 1
           done
           grep -q 'id="main-content"' "$RUNNER_TEMP/theme-page.html"
+          grep -q '/assets/css/fonts.css' "$RUNNER_TEMP/theme-page.html"
+          curl --fail --silent http://127.0.0.1:8080/wp-content/themes/ahrom-sanat/assets/fonts/anjoman/AnjomanMaxVF.woff2 -o "$RUNNER_TEMP/served-font.woff2"
+          cmp ahrom-sanat/assets/fonts/anjoman/AnjomanMaxVF.woff2 "$RUNNER_TEMP/served-font.woff2"
           if grep -Ei 'Fatal error|Parse error|Uncaught' "$RUNNER_TEMP/theme-page.html" "$RUNNER_TEMP/wp-server.log"; then exit 1; fi
           echo 'WordPress installation, theme activation and front-page rendering passed.'
       - name: Upload only theme files over FTP
