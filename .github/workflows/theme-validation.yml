@@ -51,6 +51,10 @@ jobs:
           wp() { php "$RUNNER_TEMP/wp-cli.phar" --path="$RUNNER_TEMP/wp-test" --url=http://127.0.0.1:8080 "$@"; }
           wp core download --locale=en_US
           wp config create --dbname=wordpress_test --dbuser=root --dbpass=runner-only-password --dbhost=127.0.0.1:3306
+          # Keep CLI-exported HTML and HTTP rendering on the same origin/root.
+          wp config set WP_HOME http://127.0.0.1:8080
+          wp config set WP_SITEURL http://127.0.0.1:8080
+          wp config set WP_CONTENT_URL http://127.0.0.1:8080/wp-content
           wp core install --url=http://127.0.0.1:8080 --title='Theme validation' --admin_user=runner_admin --admin_password="$(openssl rand -hex 24)" --admin_email=test@example.invalid --skip-email
           cp -R ahrom-sanat "$RUNNER_TEMP/wp-test/wp-content/themes/ahrom-sanat"
           wp theme activate ahrom-sanat
