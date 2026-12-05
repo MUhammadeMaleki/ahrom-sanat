@@ -32,7 +32,9 @@ try {
 	ahrom_article_assert( ! is_wp_error( $post_id ), 'Post creation failed.' );
 	$created[] = $post_id;
 	ahrom_article_assert( array() === ahrom_sanat_get_article_media( $post_id ), 'New article should have no media.' );
-	$poster_id = wp_insert_attachment( array( 'post_title' => 'CI poster', 'post_status' => 'inherit', 'post_mime_type' => 'image/png', 'guid' => 'https://example.com/ci-poster.png' ) );
+	$poster_upload = wp_upload_bits( 'article-ci-poster.png', null, base64_decode( 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII=' ) );
+	ahrom_article_assert( empty( $poster_upload['error'] ), 'Poster upload fixture failed.' );
+	$poster_id = wp_insert_attachment( array( 'post_title' => 'CI poster', 'post_status' => 'inherit', 'post_mime_type' => 'image/png', 'guid' => $poster_upload['url'] ), $poster_upload['file'] );
 	$file_id = wp_insert_attachment( array( 'post_title' => 'CI technical file', 'post_status' => 'inherit', 'post_mime_type' => 'application/pdf', 'guid' => 'https://example.com/ci-technical.pdf' ) );
 	$created[] = $poster_id;
 	$created[] = $file_id;
@@ -53,6 +55,9 @@ try {
 			ahrom_article_assert( 'دریافت نقشه' === $media['attachment']['label'], 'Attachment label changed.' );
 		}
 	}
+	update_field( 'field_ahrom_article_video_poster', '', $post_id );
+	$media = ahrom_sanat_get_article_media( $post_id );
+	ahrom_article_assert( isset( $media['video'] ) && 0 === $media['video']['poster_id'], 'Video without poster should remain usable.' );
 	update_field( 'field_ahrom_article_attachment_label', '', $post_id );
 	$media = ahrom_sanat_get_article_media( $post_id );
 	ahrom_article_assert( '' !== $media['attachment']['label'], 'Download label fallback missing.' );
