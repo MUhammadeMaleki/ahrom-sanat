@@ -24,3 +24,17 @@ function ahrom_sanat_acf_contact_location( $match, $rule, $screen, $field_group 
 	return $post && 'page' === $post->post_type && 'contact' === $post->post_name;
 }
 add_filter( 'acf/location/rule_match/page_template', 'ahrom_sanat_acf_contact_location', 10, 4 );
+
+/** ACF Free cannot REST-format an unknown Repeater nested inside a Group. */
+function ahrom_sanat_acf_contact_available_fields( $field ) {
+	if ( ! in_array( $field['key'] ?? '', array( 'field_ahrom_contact_partners', 'field_ahrom_contact_faq' ), true ) || ! function_exists( 'acf_get_field_type' ) || acf_get_field_type( 'repeater' ) ) {
+		return $field;
+	}
+	$field['sub_fields'] = array_values( array_filter(
+		$field['sub_fields'] ?? array(),
+		static function ( $child ) { return 'repeater' !== $child['type']; }
+	) );
+	// This only changes the runtime definition, never stored rows or the canonical JSON.
+	return $field;
+}
+add_filter( 'acf/load_field', 'ahrom_sanat_acf_contact_available_fields', 20 );
