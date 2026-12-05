@@ -47,6 +47,10 @@ try {
 		$created[] = $id;
 	}
 	$page = $created[0];
+	$project_groups = array_column( acf_get_field_groups( array( 'post_id' => $created[1] ) ), 'key' );
+	ahrom_home_assert( in_array( 'group_ahrom_project', $project_groups, true ) && ! in_array( 'group_ahrom_article', $project_groups, true ), 'Project field-group location does not match the production CPT.' );
+	$service_groups = array_column( acf_get_field_groups( array( 'post_id' => $created[4] ) ), 'key' );
+	ahrom_home_assert( ! in_array( 'group_ahrom_project', $service_groups, true ), 'Project fields leaked into services.' );
 	update_option( 'show_on_front', 'page' );
 	update_option( 'page_on_front', $page );
 	$empty = get_field( 'home_hero', $page );

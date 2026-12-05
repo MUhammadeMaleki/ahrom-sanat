@@ -58,12 +58,14 @@ jobs:
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-acf-json.php"
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-general-settings.php"
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-article-fields.php"
+          wp eval-file "$GITHUB_WORKSPACE/tests/wp-contact-fields.php"
           wp plugin install https://www.advancedcustomfields.com/latest/ --activate
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-acf-json.php"
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-general-settings.php"
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-home-fields.php"
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-article-fields.php"
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-project-fields.php"
+          wp eval-file "$GITHUB_WORKSPACE/tests/wp-contact-fields.php"
           php -S 127.0.0.1:8080 -t "$RUNNER_TEMP/wp-test" > "$RUNNER_TEMP/wp-server.log" 2>&1 &
           for attempt in {1..10}; do
             if curl --fail --silent http://127.0.0.1:8080/ -o "$RUNNER_TEMP/theme-page.html"; then break; fi

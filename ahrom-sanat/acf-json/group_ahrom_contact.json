@@ -1,0 +1,420 @@
+{
+    "key": "group_ahrom_contact",
+    "title": "اهرم صنعت — تماس با ما",
+    "fields": [
+        {
+            "key": "field_ahrom_contact_hero",
+            "label": "بنر و کلاژ تماس",
+            "name": "contact_hero",
+            "type": "group",
+            "required": 0,
+            "layout": "block",
+            "sub_fields": [
+                {
+                    "key": "field_ahrom_contact_hero_eyebrow",
+                    "label": "برچسب بالای تیتر",
+                    "name": "eyebrow",
+                    "type": "text",
+                    "required": 0
+                },
+                {
+                    "key": "field_ahrom_contact_hero_title",
+                    "label": "تیتر اصلی",
+                    "name": "title",
+                    "type": "text",
+                    "required": 0
+                },
+                {
+                    "key": "field_ahrom_contact_hero_highlight",
+                    "label": "بخش تأکیدی تیتر",
+                    "name": "highlight",
+                    "type": "text",
+                    "required": 0
+                },
+                {
+                    "key": "field_ahrom_contact_hero_description",
+                    "label": "توضیح",
+                    "name": "description",
+                    "type": "textarea",
+                    "required": 0,
+                    "rows": 3,
+                    "new_lines": ""
+                },
+                {
+                    "key": "field_ahrom_contact_hero_image",
+                    "label": "تصویر بنر",
+                    "name": "image",
+                    "type": "image",
+                    "required": 0,
+                    "return_format": "id",
+                    "preview_size": "medium",
+                    "library": "all"
+                },
+                {
+                    "key": "field_ahrom_contact_hero_collage_1",
+                    "label": "تصویر کلاژ اول",
+                    "name": "collage_1",
+                    "type": "group",
+                    "required": 0,
+                    "layout": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_ahrom_contact_hero_collage_1_image",
+                            "label": "تصویر",
+                            "name": "image",
+                            "type": "image",
+                            "required": 0,
+                            "return_format": "id",
+                            "preview_size": "medium",
+                            "library": "all"
+                        },
+                        {
+                            "key": "field_ahrom_contact_hero_collage_1_caption",
+                            "label": "عنوان تصویر",
+                            "name": "caption",
+                            "type": "text",
+                            "required": 0
+                        }
+                    ]
+                },
+                {
+                    "key": "field_ahrom_contact_hero_collage_2",
+                    "label": "تصویر کلاژ دوم",
+                    "name": "collage_2",
+                    "type": "group",
+                    "required": 0,
+                    "layout": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_ahrom_contact_hero_collage_2_image",
+                            "label": "تصویر",
+                            "name": "image",
+                            "type": "image",
+                            "required": 0,
+                            "return_format": "id",
+                            "preview_size": "medium",
+                            "library": "all"
+                        },
+                        {
+                            "key": "field_ahrom_contact_hero_collage_2_caption",
+                            "label": "عنوان تصویر",
+                            "name": "caption",
+                            "type": "text",
+                            "required": 0
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "field_ahrom_contact_form",
+            "label": "محتوای بخش درخواست",
+            "name": "contact_form",
+            "type": "group",
+            "required": 0,
+            "layout": "block",
+            "sub_fields": [
+                {
+                    "key": "field_ahrom_contact_form_eyebrow",
+                    "label": "برچسب بخش",
+                    "name": "eyebrow",
+                    "type": "text",
+                    "required": 0
+                },
+                {
+                    "key": "field_ahrom_contact_form_title",
+                    "label": "عنوان فرم",
+                    "name": "title",
+                    "type": "text",
+                    "required": 0
+                },
+                {
+                    "key": "field_ahrom_contact_form_description",
+                    "label": "توضیح فرم",
+                    "name": "description",
+                    "type": "textarea",
+                    "required": 0,
+                    "rows": 3,
+                    "new_lines": ""
+                },
+                {
+                    "key": "field_ahrom_contact_form_image",
+                    "label": "تصویر پنل فرم",
+                    "name": "image",
+                    "type": "image",
+                    "required": 0,
+                    "return_format": "id",
+                    "preview_size": "medium",
+                    "library": "all"
+                },
+                {
+                    "key": "field_ahrom_contact_form_panel_title",
+                    "label": "عنوان روی تصویر",
+                    "name": "panel_title",
+                    "type": "text",
+                    "required": 0
+                },
+                {
+                    "key": "field_ahrom_contact_form_panel_description",
+                    "label": "توضیح روی تصویر",
+                    "name": "panel_description",
+                    "type": "textarea",
+                    "required": 0,
+                    "rows": 3,
+                    "new_lines": ""
+                },
+                {
+                    "key": "field_ahrom_contact_form_submit_label",
+                    "label": "عنوان دکمه ارسال",
+                    "name": "submit_label",
+                    "type": "text",
+                    "required": 0
+                }
+            ]
+        },
+        {
+            "key": "field_ahrom_contact_partners",
+            "label": "مجموعه‌های همکار",
+            "name": "contact_partners",
+            "type": "group",
+            "required": 0,
+            "layout": "block",
+            "sub_fields": [
+                {
+                    "key": "field_ahrom_contact_partners_title",
+                    "label": "عنوان بخش",
+                    "name": "title",
+                    "type": "text",
+                    "required": 0
+                },
+                {
+                    "key": "field_ahrom_contact_partners_description",
+                    "label": "توضیح بخش",
+                    "name": "description",
+                    "type": "textarea",
+                    "required": 0,
+                    "rows": 3,
+                    "new_lines": ""
+                },
+                {
+                    "key": "field_ahrom_contact_partners_items",
+                    "label": "همکاران",
+                    "name": "items",
+                    "type": "repeater",
+                    "required": 0,
+                    "min": 0,
+                    "max": 8,
+                    "layout": "row",
+                    "button_label": "افزودن همکار",
+                    "collapsed": "field_ahrom_contact_partner_name",
+                    "instructions": "حداکثر هشت همکار واقعی؛ نام یا لوگوی نمونه را به‌عنوان همکاری تأییدشده وارد نکنید.",
+                    "sub_fields": [
+                        {
+                            "key": "field_ahrom_contact_partner_logo",
+                            "label": "لوگو",
+                            "name": "logo",
+                            "type": "image",
+                            "required": 0,
+                            "return_format": "id",
+                            "preview_size": "medium",
+                            "library": "all"
+                        },
+                        {
+                            "key": "field_ahrom_contact_partner_name",
+                            "label": "نام فارسی",
+                            "name": "name",
+                            "type": "text",
+                            "required": 0
+                        },
+                        {
+                            "key": "field_ahrom_contact_partner_name_en",
+                            "label": "عنوان انگلیسی",
+                            "name": "name_en",
+                            "type": "text",
+                            "required": 0
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "field_ahrom_contact_location",
+            "label": "نشانی و تصاویر کارگاه",
+            "name": "contact_location",
+            "type": "group",
+            "required": 0,
+            "layout": "block",
+            "sub_fields": [
+                {
+                    "key": "field_ahrom_contact_location_eyebrow",
+                    "label": "برچسب بخش",
+                    "name": "eyebrow",
+                    "type": "text",
+                    "required": 0
+                },
+                {
+                    "key": "field_ahrom_contact_location_title",
+                    "label": "عنوان بخش",
+                    "name": "title",
+                    "type": "text",
+                    "required": 0
+                },
+                {
+                    "key": "field_ahrom_contact_location_description",
+                    "label": "توضیح تکمیلی",
+                    "name": "description",
+                    "type": "textarea",
+                    "required": 0,
+                    "rows": 3,
+                    "new_lines": ""
+                },
+                {
+                    "key": "field_ahrom_contact_location_map_embed_url",
+                    "label": "لینک نمایش نقشه",
+                    "name": "map_embed_url",
+                    "type": "url",
+                    "required": 0,
+                    "instructions": "فقط URL نقشه Embed، نه کد iframe یا HTML. نشانی پین باید پیش از انتشار تأیید شود."
+                },
+                {
+                    "key": "field_ahrom_contact_location_directions_link",
+                    "label": "دکمه مسیریابی",
+                    "name": "directions_link",
+                    "type": "link",
+                    "required": 0,
+                    "return_format": "array"
+                },
+                {
+                    "key": "field_ahrom_contact_location_workshop_1",
+                    "label": "تصویر کارگاهی اول",
+                    "name": "workshop_1",
+                    "type": "group",
+                    "required": 0,
+                    "layout": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_ahrom_contact_location_workshop_1_image",
+                            "label": "تصویر",
+                            "name": "image",
+                            "type": "image",
+                            "required": 0,
+                            "return_format": "id",
+                            "preview_size": "medium",
+                            "library": "all"
+                        },
+                        {
+                            "key": "field_ahrom_contact_location_workshop_1_caption",
+                            "label": "عنوان تصویر",
+                            "name": "caption",
+                            "type": "text",
+                            "required": 0
+                        }
+                    ]
+                },
+                {
+                    "key": "field_ahrom_contact_location_workshop_2",
+                    "label": "تصویر کارگاهی دوم",
+                    "name": "workshop_2",
+                    "type": "group",
+                    "required": 0,
+                    "layout": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_ahrom_contact_location_workshop_2_image",
+                            "label": "تصویر",
+                            "name": "image",
+                            "type": "image",
+                            "required": 0,
+                            "return_format": "id",
+                            "preview_size": "medium",
+                            "library": "all"
+                        },
+                        {
+                            "key": "field_ahrom_contact_location_workshop_2_caption",
+                            "label": "عنوان تصویر",
+                            "name": "caption",
+                            "type": "text",
+                            "required": 0
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "field_ahrom_contact_faq",
+            "label": "سوالات متداول",
+            "name": "contact_faq",
+            "type": "group",
+            "required": 0,
+            "layout": "block",
+            "sub_fields": [
+                {
+                    "key": "field_ahrom_contact_faq_title",
+                    "label": "عنوان بخش",
+                    "name": "title",
+                    "type": "text",
+                    "required": 0
+                },
+                {
+                    "key": "field_ahrom_contact_faq_description",
+                    "label": "توضیح بخش",
+                    "name": "description",
+                    "type": "textarea",
+                    "required": 0,
+                    "rows": 3,
+                    "new_lines": ""
+                },
+                {
+                    "key": "field_ahrom_contact_faq_items",
+                    "label": "سوال‌ها",
+                    "name": "items",
+                    "type": "repeater",
+                    "required": 0,
+                    "min": 0,
+                    "max": 3,
+                    "layout": "row",
+                    "button_label": "افزودن سوال",
+                    "collapsed": "field_ahrom_contact_faq_question",
+                    "instructions": "تا سه سوال مصوب PRD؛ پاسخ‌ها باید توسط مجموعه تأیید شوند.",
+                    "sub_fields": [
+                        {
+                            "key": "field_ahrom_contact_faq_question",
+                            "label": "پرسش",
+                            "name": "question",
+                            "type": "text",
+                            "required": 0
+                        },
+                        {
+                            "key": "field_ahrom_contact_faq_answer",
+                            "label": "پاسخ",
+                            "name": "answer",
+                            "type": "textarea",
+                            "required": 0,
+                            "rows": 4,
+                            "new_lines": ""
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "page_template",
+                "operator": "==",
+                "value": "page-contact.php"
+            }
+        ]
+    ],
+    "menu_order": 40,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": [],
+    "active": true,
+    "description": "مدل صفحه تماس؛ Repeater همکاران و FAQ نیازمند ACF Pro است. اطلاعات تماس از تنظیمات عمومی خوانده می‌شود.",
+    "show_in_rest": 1,
+    "modified": 1796486404
+}
