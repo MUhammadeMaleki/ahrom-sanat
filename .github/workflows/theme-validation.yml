@@ -1,0 +1,92 @@
+name: Validate and upload theme skeleton
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [.github/workflows/theme-validation.yml]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: theme-skeleton-upload
+  cancel-in-progress: false
+
+jobs:
+  validate-and-upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: runner-only-password
+          MYSQL_DATABASE: wordpress_test
+        ports: ['3306:3306']
+        options: >-
+          --health-cmd="mysqladmin ping -h localhost -prunner-only-password"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check PHP syntax
+        run: find ahrom-sanat -name '*.php' -print0 | xargs -0 -n1 php -l
+      - name: Install and activate on temporary WordPress
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --location https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar -o "$RUNNER_TEMP/wp-cli.phar"
+          wp() { php "$RUNNER_TEMP/wp-cli.phar" --path="$RUNNER_TEMP/wp-test" "$@"; }
+          wp core download --locale=en_US
+          wp config create --dbname=wordpress_test --dbuser=root --dbpass=runner-only-password --dbhost=127.0.0.1:3306
+          wp core install --url=http://127.0.0.1:8080 --title='Theme validation' --admin_user=runner_admin --admin_password="$(openssl rand -hex 24)" --admin_email=test@example.invalid --skip-email
+          cp -R ahrom-sanat "$RUNNER_TEMP/wp-test/wp-content/themes/ahrom-sanat"
+          wp theme activate ahrom-sanat
+          wp eval 'if (wp_get_theme()->errors() || get_stylesheet() !== "ahrom-sanat") { exit(1); } echo "Theme valid and active.\n";'
+          php -S 127.0.0.1:8080 -t "$RUNNER_TEMP/wp-test" > "$RUNNER_TEMP/wp-server.log" 2>&1 &
+          for attempt in {1..10}; do
+            if curl --fail --silent http://127.0.0.1:8080/ -o "$RUNNER_TEMP/theme-page.html"; then break; fi
+            sleep 1
+          done
+          grep -q 'id="main-content"' "$RUNNER_TEMP/theme-page.html"
+          if grep -Ei 'Fatal error|Parse error|Uncaught' "$RUNNER_TEMP/theme-page.html" "$RUNNER_TEMP/wp-server.log"; then exit 1; fi
+          echo 'WordPress installation, theme activation and front-page rendering passed.'
+      - name: Upload only theme files over FTP
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_PORT: ${{ secrets.FTP_PORT }}
+          FTP_SERVER_DIR: ${{ secrets.FTP_SERVER_DIR }}
+        shell: python
+        run: |
+          import ftplib
+          import os
+          from pathlib import Path
+          for key in ('FTP_SERVER', 'FTP_USERNAME', 'FTP_PASSWORD', 'FTP_PORT', 'FTP_SERVER_DIR'):
+              if not os.environ.get(key):
+                  raise SystemExit(f'Missing secret: {key}')
+          ftp = ftplib.FTP()
+          ftp.connect(os.environ['FTP_SERVER'], int(os.environ['FTP_PORT']), timeout=30)
+          ftp.login(os.environ['FTP_USERNAME'], os.environ['FTP_PASSWORD'])
+          ftp.cwd(os.environ['FTP_SERVER_DIR'])
+          remote_root = ftp.pwd()
+          count = 0
+          for path in sorted(Path('ahrom-sanat').rglob('*')):
+              if not path.is_file() or path.name in ('.gitkeep', 'README.md'):
+                  continue
+              relative = path.relative_to('ahrom-sanat')
+              ftp.cwd(remote_root)
+              for directory in relative.parts[:-1]:
+                  try:
+                      ftp.cwd(directory)
+                  except ftplib.error_perm:
+                      ftp.mkd(directory)
+                      ftp.cwd(directory)
+              with path.open('rb') as stream:
+                  ftp.storbinary('STOR ' + relative.name, stream)
+              count += 1
+          ftp.quit()
+          print(f'Uploaded {count} theme files. No remote files deleted. Site theme activation was not changed.')
