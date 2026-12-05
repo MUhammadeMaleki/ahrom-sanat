@@ -1,6 +1,6 @@
 # تنظیمات عمومی مجموعه
 
-گروه `group_ahrom_general_settings` در ACF Local JSON تعریف شده و هفت فیلد دارد: `site_name`، `site_phone`، `site_mobile`، `site_email`، `site_address`، `site_hours` و `site_copyright`. مقدارهای اولیه مطابق PRD است؛ ساعات پاسخگویی تا دریافت مقدار واقعی خالی می‌ماند.
+گروه `group_ahrom_general_settings` در ACF Local JSON تعریف شده و هشت فیلد دارد: `site_name`، `site_phone`، `site_mobile`، `site_email`، `site_address`، `site_hours`، `site_copyright` و `site_footer_intro` (افزوده‌شده در تسک ۱۹). مقدارهای تماس مطابق PRD است؛ ساعات پاسخگویی تا دریافت مقدار واقعی خالی می‌ماند. متن معرفی فوتر از تنظیمات مشترک قابل ویرایش است و پیش‌فرض آن ادعای فنی یا ظرفیت ساختگی ندارد.
 
 با ACF Pro صفحه «اهرم صنعت — تنظیمات عمومی» با slug برابر `ahrom-sanat-settings` روی `acf/init` ثبت می‌شود. در نبود Pro، فرم استاندارد Settings API وردپرس با همین عنوان و slug ارائه می‌شود. فقط نقش دارای `manage_options` دسترسی دارد؛ ذخیره فرم بومی از `options.php` و nonce استاندارد وردپرس استفاده می‌کند.
 
