@@ -13,3 +13,4 @@ require_once __DIR__ . '/inc/assets.php';
 require_once __DIR__ . '/inc/acf.php';
 require_once __DIR__ . '/inc/settings.php';
 require_once __DIR__ . '/inc/article.php';
+require_once __DIR__ . '/inc/service.php';

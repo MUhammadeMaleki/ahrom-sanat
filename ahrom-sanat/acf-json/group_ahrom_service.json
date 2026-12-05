@@ -1,0 +1,126 @@
+{
+    "key": "group_ahrom_service",
+    "title": "اهرم صنعت — زیرساخت محتوای خدمت",
+    "fields": [
+        {
+            "key": "field_ahrom_service_content_ready",
+            "label": "محتوای تخصصی تأیید شده است",
+            "name": "service_content_ready",
+            "type": "true_false",
+            "required": 0,
+            "default_value": 0,
+            "ui": 1,
+            "instructions": "فقط پس از تأیید متن و داده‌های فنی توسط مجموعه روشن شود؛ ساخت صفحه یا انتخاب پروژه به‌تنهایی به‌معنی آمادگی محتوا نیست."
+        },
+        {
+            "key": "field_ahrom_service_eyebrow",
+            "label": "برچسب معرفی",
+            "name": "service_eyebrow",
+            "type": "text",
+            "required": 0
+        },
+        {
+            "key": "field_ahrom_service_intro",
+            "label": "معرفی کوتاه",
+            "name": "service_intro",
+            "type": "textarea",
+            "required": 0,
+            "rows": 3,
+            "new_lines": ""
+        },
+        {
+            "key": "field_ahrom_service_sections",
+            "label": "بخش‌های محتوایی",
+            "name": "service_sections",
+            "type": "repeater",
+            "required": 0,
+            "min": 0,
+            "max": 0,
+            "layout": "block",
+            "button_label": "افزودن بخش",
+            "collapsed": "field_ahrom_service_section_title",
+            "instructions": "ساختار پایه و قابل توسعه؛ عنوان، متن و تصویر واقعی هر بخش را پس از تأیید مجموعه وارد کنید.",
+            "sub_fields": [
+                {
+                    "key": "field_ahrom_service_section_title",
+                    "label": "عنوان بخش",
+                    "name": "title",
+                    "type": "text",
+                    "required": 0
+                },
+                {
+                    "key": "field_ahrom_service_section_body",
+                    "label": "متن بخش",
+                    "name": "body",
+                    "type": "wysiwyg",
+                    "required": 0,
+                    "tabs": "all",
+                    "toolbar": "full",
+                    "media_upload": 1,
+                    "delay": 1
+                },
+                {
+                    "key": "field_ahrom_service_section_image",
+                    "label": "تصویر بخش",
+                    "name": "image",
+                    "type": "image",
+                    "required": 0,
+                    "return_format": "id",
+                    "preview_size": "medium",
+                    "library": "all"
+                }
+            ]
+        },
+        {
+            "key": "field_ahrom_service_related_projects",
+            "label": "پروژه‌های مرتبط",
+            "name": "service_related_projects",
+            "type": "relationship",
+            "required": 0,
+            "post_type": [
+                "project"
+            ],
+            "post_status": [
+                "publish"
+            ],
+            "filters": [
+                "search"
+            ],
+            "return_format": "id",
+            "min": 0,
+            "max": 3,
+            "elements": [
+                "featured_image"
+            ],
+            "instructions": "حداکثر سه پروژه واقعی؛ ترتیب انتخاب‌شده حفظ می‌شود."
+        },
+        {
+            "key": "field_ahrom_service_cta",
+            "label": "دکمه اقدام",
+            "name": "service_cta",
+            "type": "link",
+            "required": 0,
+            "return_format": "array",
+            "instructions": "اختیاری؛ لینک واقعی تماس یا استعلام، بدون نشانی نمونه."
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "service"
+            }
+        ]
+    ],
+    "menu_order": 50,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": [],
+    "active": true,
+    "description": "مدل پایه فاز اول، بدون محتوای قطعی لیزر و ظرفیت‌های فنی؛ بخش‌های تکرارشونده به ACF Pro نیاز دارند.",
+    "show_in_rest": 1,
+    "modified": 1796486406
+}
