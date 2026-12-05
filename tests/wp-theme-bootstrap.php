@@ -1,6 +1,7 @@
 <?php
 /** Run only via wp eval-file against the disposable CI installation. */
-if ( ! defined( 'WP_CLI' ) || ! WP_CLI || 'http://127.0.0.1:8080' !== get_option( 'home' ) ) {
+$test_site = wp_parse_url( get_option( 'home' ) );
+if ( ! defined( 'WP_CLI' ) || ! WP_CLI || '127.0.0.1' !== ( $test_site['host'] ?? '' ) || 8080 !== ( $test_site['port'] ?? 0 ) ) {
 	throw new RuntimeException( 'This test requires the disposable CI WordPress site.' );
 }
 
