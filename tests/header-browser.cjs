@@ -7,10 +7,13 @@ const fs = require('node:fs');
   const errors = [];
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
   page.on('pageerror', error => errors.push(error.message));
+  page.on('requestfailed', request => console.log('Header asset request failed:', request.url(), request.failure()?.errorText));
+  page.on('response', response => { if (response.status() >= 400) console.log('Header HTTP error:', response.status(), response.url()); });
   const root = 'http://127.0.0.1:8080';
   for (const fixture of ['fallback', 'assigned']) {
     await page.goto(`${root}/header-${fixture}-ci.html`);
     await page.evaluate(() => document.fonts.ready);
+    console.log('Header asset URLs:', await page.evaluate(() => [...document.querySelectorAll('script[src],link[rel="stylesheet"]')].map(el => el.src || el.href)));
     await page.screenshot({ path: `test-results/header-${fixture}-initial.png` });
     const header = page.locator('.site-header');
     const nav = page.locator('#header-navigation');
