@@ -55,8 +55,10 @@ jobs:
           wp eval 'if (wp_get_theme()->errors() || get_stylesheet() !== "ahrom-sanat") { exit(1); } echo "Theme valid and active.\n";'
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-theme-bootstrap.php"
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-acf-json.php"
+          wp eval-file "$GITHUB_WORKSPACE/tests/wp-general-settings.php"
           wp plugin install https://www.advancedcustomfields.com/latest/ --activate
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-acf-json.php"
+          wp eval-file "$GITHUB_WORKSPACE/tests/wp-general-settings.php"
           php -S 127.0.0.1:8080 -t "$RUNNER_TEMP/wp-test" > "$RUNNER_TEMP/wp-server.log" 2>&1 &
           for attempt in {1..10}; do
             if curl --fail --silent http://127.0.0.1:8080/ -o "$RUNNER_TEMP/theme-page.html"; then break; fi

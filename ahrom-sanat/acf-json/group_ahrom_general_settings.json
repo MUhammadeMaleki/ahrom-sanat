@@ -1,0 +1,23 @@
+{
+    "key": "group_ahrom_general_settings",
+    "title": "اهرم صنعت — تنظیمات عمومی",
+    "fields": [
+        { "key": "field_ahrom_site_name", "label": "نام مجموعه", "name": "site_name", "type": "text", "default_value": "اهرم صنعت" },
+        { "key": "field_ahrom_site_phone", "label": "تلفن ثابت", "name": "site_phone", "type": "text", "default_value": "021-66140927" },
+        { "key": "field_ahrom_site_mobile", "label": "موبایل", "name": "site_mobile", "type": "text", "default_value": "09122262187" },
+        { "key": "field_ahrom_site_email", "label": "ایمیل", "name": "site_email", "type": "email", "default_value": "info@ahromsanat.ir" },
+        { "key": "field_ahrom_site_address", "label": "نشانی دفتر مرکزی", "name": "site_address", "type": "textarea", "default_value": "تهران، بازار آهن شاد آباد، بلوار مدائن، میدان شهیدان انصاری و رامندی", "rows": 3, "new_lines": "" },
+        { "key": "field_ahrom_site_hours", "label": "ساعات پاسخگویی", "name": "site_hours", "type": "text", "default_value": "", "instructions": "ساعات واقعی پاسخگویی مجموعه را وارد کنید." },
+        { "key": "field_ahrom_site_copyright", "label": "کپی‌رایت", "name": "site_copyright", "type": "text", "default_value": "تمامی حقوق برای اهرم صنعت محفوظ است." }
+    ],
+    "location": [[{ "param": "options_page", "operator": "==", "value": "ahrom-sanat-settings" }]],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "description": "اطلاعات مشترک هدر، فوتر و صفحه تماس",
+    "show_in_rest": 0,
+    "modified": 1796486400
+}
