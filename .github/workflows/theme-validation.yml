@@ -68,10 +68,12 @@ jobs:
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-service-fields.php"
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-footer.php"
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-components.php"
+          wp eval-file "$GITHUB_WORKSPACE/tests/wp-home-render.php"
           wp plugin install https://www.advancedcustomfields.com/latest/ --activate
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-acf-json.php"
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-general-settings.php"
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-home-fields.php"
+          wp eval-file "$GITHUB_WORKSPACE/tests/wp-home-render.php"
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-article-fields.php"
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-project-fields.php"
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-contact-fields.php"
@@ -96,9 +98,11 @@ jobs:
           cp "$RUNNER_TEMP/wp-test/"header-*-ci.html test-results/
           cp "$RUNNER_TEMP/wp-test/"footer-*-ci.html test-results/
           cp "$RUNNER_TEMP/wp-test/components-ci.html" test-results/
+          cp "$RUNNER_TEMP/wp-test/"home*-ci.html test-results/
           node tests/header-browser.cjs
           node tests/footer-browser.cjs
           node tests/components-browser.cjs
+          node tests/home-browser.cjs
       - name: Save header browser screenshots
         if: always()
         uses: actions/upload-artifact@v4
@@ -108,6 +112,7 @@ jobs:
             test-results/header-*
             test-results/footer-*
             test-results/components-*
+            test-results/home-*
           if-no-files-found: ignore
       - name: Upload only theme files over FTP
         env:

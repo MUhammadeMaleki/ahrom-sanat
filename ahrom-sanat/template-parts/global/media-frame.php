@@ -7,6 +7,8 @@ $shapes = array( 'about', 'cnmg', 'department', 'department-reverse', 'project-c
 $shape = in_array( $args['shape'] ?? '', $shapes, true ) ? $args['shape'] : 'about';
 $ratio = in_array( $args['ratio'] ?? '', array( 'landscape', 'square', 'portrait', 'wide' ), true ) ? $args['ratio'] : 'landscape';
 $attributes = array( 'loading' => 'eager' === ( $args['loading'] ?? '' ) ? 'eager' : 'lazy', 'decoding' => 'async' );
+if ( in_array( $args['fetchpriority'] ?? '', array( 'high', 'low', 'auto' ), true ) ) { $attributes['fetchpriority'] = $args['fetchpriority']; }
+if ( ! empty( $args['sizes'] ) ) { $attributes['sizes'] = ahrom_sanat_component_text( $args['sizes'] ); }
 if ( isset( $args['alt'] ) ) { $attributes['alt'] = ahrom_sanat_component_text( $args['alt'] ); }
 $size = ahrom_sanat_component_text( $args['size'] ?? 'ahrom-feature' );
 $image = wp_get_attachment_image( $image_id, $size, false, $attributes );
