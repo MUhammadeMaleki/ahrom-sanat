@@ -35,6 +35,8 @@ try {
 	wp_set_current_user( $admin->ID );
 	global $wp_rewrite;
 	$wp_rewrite->set_permalink_structure( '/%postname%/' );
+	// Simulate the next request: CPT permastructs were initially registered with plain permalinks.
+	ahrom_sanat_register_content_types();
 	$flush_count = 0;
 	$counter = static function () use ( &$flush_count ) { ++$flush_count; };
 	add_action( 'generate_rewrite_rules', $counter );
