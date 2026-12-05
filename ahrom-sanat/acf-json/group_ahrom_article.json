@@ -1,0 +1,24 @@
+{
+    "key": "group_ahrom_article",
+    "title": "اهرم صنعت — یادداشت فنی",
+    "fields": [
+        { "key": "field_ahrom_article_code", "label": "کد مقاله", "name": "article_code", "type": "text", "required": 0, "placeholder": "ART-01" },
+        { "key": "field_ahrom_reading_time", "label": "زمان مطالعه", "name": "reading_time", "type": "text", "required": 0, "placeholder": "۶ دقیقه" },
+        { "key": "field_ahrom_article_summary", "label": "خلاصه یادداشت فنی", "name": "article_summary", "type": "textarea", "required": 0, "rows": 4, "new_lines": "" },
+        { "key": "field_ahrom_article_video_url", "label": "آدرس ویدئو", "name": "article_video_url", "type": "url", "required": 0, "instructions": "لینک مستقیم فایل ویدئو از کتابخانه رسانه یا منبع بیرونی؛ مانند MP4 یا WebM. لینک صفحه YouTube یا Aparat را وارد نکنید." },
+        { "key": "field_ahrom_article_video_poster", "label": "تصویر پیش‌نمایش ویدئو", "name": "article_video_poster", "type": "image", "required": 0, "return_format": "id", "preview_size": "medium", "library": "all", "conditional_logic": [[{ "field": "field_ahrom_article_video_url", "operator": "!=empty" }]] },
+        { "key": "field_ahrom_article_audio_url", "label": "آدرس فایل صوتی", "name": "article_audio_url", "type": "url", "required": 0, "instructions": "لینک مستقیم فایل صوتی از کتابخانه رسانه یا منبع بیرونی؛ مانند MP3 یا OGG." },
+        { "key": "field_ahrom_article_attachment_file", "label": "فایل ضمیمه", "name": "article_attachment_file", "type": "file", "required": 0, "return_format": "id", "library": "all", "mime_types": "pdf,zip,doc,docx,xls,xlsx,csv,txt", "instructions": "نقشه‌های CAD را در صورت نیاز داخل ZIP قرار دهید؛ محدودیت‌های آپلود و حجم مجاز وردپرس همچنان برقرار است." },
+        { "key": "field_ahrom_article_attachment_label", "label": "عنوان دانلود ضمیمه", "name": "article_attachment_label", "type": "text", "required": 0, "conditional_logic": [[{ "field": "field_ahrom_article_attachment_file", "operator": "!=empty" }]] }
+    ],
+    "location": [[{ "param": "post_type", "operator": "==", "value": "post" }]],
+    "menu_order": 20,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "description": "مشخصات و مدیای اختیاری یادداشت؛ بدنه، تصویر شاخص، تاریخ و دسته‌بندی از وردپرس خوانده می‌شوند.",
+    "show_in_rest": 1,
+    "modified": 1796486402
+}
