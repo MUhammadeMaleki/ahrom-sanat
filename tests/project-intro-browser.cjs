@@ -1,0 +1,41 @@
+const { chromium, expect } = require('@playwright/test');
+const assert = require('node:assert/strict');
+(async () => {
+  const browser = await chromium.launch({executablePath:process.env.HEADER_BROWSER_EXECUTABLE || undefined});
+  try {
+    const page = await browser.newPage({viewport:{width:1440,height:1000}}); const errors=[]; page.on('pageerror',e=>errors.push(e.message));
+    const url=name=>`http://127.0.0.1:8080/project-intro-${name}-ci.html`;
+    await page.goto(url('rich')); await page.evaluate(()=>document.fonts.ready);
+    const links=page.locator('.thumb-tile'); await expect(links).toHaveCount(4); await expect(page.locator('.m-cell')).toHaveCount(6); await expect(page.locator('video')).toHaveAttribute('preload','none'); await expect(page.locator('video')).toHaveAttribute('poster',/\.png$/);
+    const selected=async index=>{ await expect(links.nth(index)).toHaveAttribute('aria-pressed','true'); await expect(page.locator('.project-gallery-slide:not([hidden])')).toHaveCount(1); await expect(page.locator('.project-gallery-slide:not([hidden])')).toHaveAttribute('id',await links.nth(index).getAttribute('data-gallery-target')); };
+    await selected(0);
+    for(let i=1;i<4;i++){ await links.nth(i).click(); await selected(i); await expect(page.locator('.project-gallery-slide:not([hidden]) img')).toHaveAttribute('srcset',/\d+w/); }
+    await links.first().focus(); await page.keyboard.press('ArrowLeft'); await selected(1); await expect(links.nth(1)).toBeFocused(); await page.keyboard.press('Home'); await selected(0); await page.keyboard.press('End'); await selected(3); await page.keyboard.press(' '); await selected(3); await links.nth(2).focus(); await page.keyboard.press('Enter'); await selected(2);
+    await page.locator('video').evaluate(el=>el.play()); await expect.poll(()=>page.locator('video').evaluate(el=>el.currentTime),{timeout:10000}).toBeGreaterThan(0); assert.equal(await page.locator('video').evaluate(el=>{el.pause();return el.error;}),null);
+    for(const width of [1440,1025,1024,768,701,700,390,320]){
+      await page.setViewportSize({width,height:1000}); const cols=await page.locator('.left-dossier-col,.right-gallery-col').evaluateAll(els=>els.map(el=>{const r=el.getBoundingClientRect();return{x:r.x,y:r.y,width:r.width};}));
+      if(width>1024){assert.ok(cols[0].x>cols[1].x && Math.abs(cols[0].y-cols[1].y)<1,'RTL asymmetric columns');assert.ok(Math.abs(cols[0].width/cols[1].width-.92/1.08)<.01,'Reference column ratio');}else assert.ok(cols[1].y>cols[0].y,'Stacked intro/media');
+      const matrix=await page.locator('.m-cell').evaluateAll(els=>new Set(els.map(el=>Math.round(el.getBoundingClientRect().x))).size);assert.equal(matrix,width<=700?1:width<=1024?2:3,`Matrix columns ${width}`);
+      const outer=await page.locator('.asymmetric-top').boundingBox();const gutter=width<=700?20:32;assert.ok(Math.abs(outer.x-(Math.max(0,(width-1280)/2)+gutter))<1,'Centered container');
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`Project overflow ${width}`);
+      for(const link of await links.all()){const r=await link.boundingBox();assert.ok(r.width>=44&&r.height>=44,'Thumbnail touch target');}
+      if([1440,390].includes(width)){await page.locator('.project-gallery-slide:not([hidden]) img').evaluate(el=>el.decode());await page.locator('.right-gallery-col').scrollIntoViewIfNeeded();await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));await page.evaluate(()=>scrollTo(0,0));await page.screenshot({path:`test-results/project-intro-${width}.png`,fullPage:true});}
+    }
+    await page.emulateMedia({reducedMotion:'reduce'});await expect(links.first()).toHaveCSS('transition-duration','0s');await links.first().focus();await expect(links.first()).toHaveCSS('outline-style','solid');
+    // Out-of-order decoding must not overwrite the latest intent.
+    await links.first().click();await selected(0);
+    await page.evaluate(()=>{window.projectDecodeRelease={};document.querySelectorAll('.project-gallery-slide img').forEach((img,i)=>{if(i===1||i===2){const native=img.decode.bind(img);img.decode=()=>new Promise((resolve,reject)=>{window.projectDecodeRelease[i]=()=>native().then(resolve,reject);});}});});
+    await links.nth(1).click();await links.nth(2).click();await page.evaluate(()=>window.projectDecodeRelease[2]());await selected(2);await page.evaluate(()=>window.projectDecodeRelease[1]());await selected(2);assert.equal(await page.locator('.project-gallery').getAttribute('aria-busy'),null);
+    for(const selector of ['h1','.lead-copy','.case-badge','.m-cell dd','.m-cell dt','.project-breadcrumb [aria-current]'])await page.locator(selector).first().evaluate(el=>el.textContent='LONGUNBROKENCONTENT'.repeat(30));assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Long project metadata overflow');
+    const failed=await browser.newPage({viewport:{width:390,height:900}});await failed.route('**/project-gallery-ci-3*.png',route=>route.abort());await failed.goto(url('rich'));await failed.locator('.thumb-tile').nth(2).click();await expect(failed.locator('.project-gallery-status')).toContainText('بارگذاری تصویر ممکن نشد');await expect(failed.locator('.thumb-tile').first()).toHaveAttribute('aria-pressed','true');await expect(failed.locator('.project-gallery-status a')).toHaveAttribute('href',/project-gallery-ci-3\.png$/);await failed.unroute('**/project-gallery-ci-3*.png');await failed.locator('.thumb-tile').nth(2).click();await expect(failed.locator('.thumb-tile').nth(2)).toHaveAttribute('aria-pressed','true');await expect(failed.locator('.project-gallery-status')).toHaveClass(/sr-only/);
+    await page.goto(url('minimal'));await expect(page.locator('.asymmetric-top.is-intro-only')).toHaveCount(1);await expect(page.locator('.right-gallery-col,.video-dock,.lead-copy,.case-badge')).toHaveCount(0);
+    await page.goto(url('featured'));await expect(page.locator('.project-gallery-slide')).toHaveCount(1);await expect(page.locator('.thumbs-strip,.video-dock,.meta-matrix')).toHaveCount(0);
+    await page.goto(url('specs'));await expect(page.locator('.meta-matrix.is-specs-only')).toHaveCount(1);await expect(page.locator('.m-cell dd')).toHaveText('0');await expect(page.locator('.project-gallery')).toHaveCount(0);
+    await page.goto(url('video-only'));await expect(page.locator('video')).toHaveCount(1);await expect(page.locator('.right-gallery-col')).toHaveCount(0);
+    await page.goto(url('no-poster'));await expect(page.locator('video')).not.toHaveAttribute('poster');await page.goto(url('no-video'));await expect(page.locator('.video-dock')).toHaveCount(0);
+    await page.goto(url('locked'));await expect(page.locator('.post-password-form')).toBeVisible();await expect(page.locator('.right-gallery-col,.video-dock,.lead-copy,.case-badge')).toHaveCount(0);assert.ok(!(await page.locator('main').innerText()).includes('SECRET-PROJECT-BODY'));
+    const plain=await browser.newPage({javaScriptEnabled:false});await plain.goto(url('rich'));await expect(plain.locator('.thumb-tile')).toHaveCount(4);await expect(plain.locator('.thumb-tile').first()).not.toHaveAttribute('role');const full=await plain.locator('.thumb-tile').nth(1).getAttribute('href');const imageResponse=await plain.request.get(full);assert.equal(imageResponse.status(),200);await plain.locator('.thumb-tile').nth(1).click();await plain.waitForURL(full);
+    const route=await (await page.request.get('http://127.0.0.1:8080/project-intro-route-ci.json')).json();const response=await page.goto(route.url);assert.equal(response.status(),200);await expect(page.locator('main.single-project-dossier')).toHaveCount(1);await expect(page.locator('.thumb-tile')).toHaveCount(4);await page.locator('.thumb-tile').nth(3).click();await expect(page.locator('.thumb-tile').nth(3)).toHaveAttribute('aria-pressed','true');
+    assert.deepEqual(errors,[]);console.log('Project intro: real WP route, responsive 320–1440 RTL/ratio/matrix, native responsive images/video playback, keyboard/RTL arrows/touch targets, latest-request wins, network failure/recovery, long content/reduced-motion, no-JS links and empty/featured/locked/partial states passed.');
+  }finally{await browser.close();}
+})().catch(error=>{console.error(error);process.exit(1);});

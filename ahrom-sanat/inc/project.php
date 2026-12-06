@@ -2,6 +2,45 @@
 /** Public project selection and card data; never falls back to unrelated recent posts. */
 defined( 'ABSPATH' ) || exit;
 
+/** A gallery item must be an existing image attachment with a usable HTTP(S) source. */
+function ahrom_sanat_project_image_id( $value ) {
+	if ( ! is_int( $value ) && ! ( is_string( $value ) && ctype_digit( $value ) ) ) { return 0; }
+	$id = (int) $value;
+	if ( $id <= 0 || ! wp_attachment_is_image( $id ) || 'trash' === get_post_status( $id ) ) { return 0; }
+	$source = wp_get_attachment_image_src( $id, 'ahrom-feature' );
+	return $source && ahrom_sanat_article_media_url( $source[0] ) ? $id : 0;
+}
+
+/** Single-project data permits native previews but never exposes password-locked fields. */
+function ahrom_sanat_project_intro_data( $post_id = 0 ) {
+	$post = get_post( $post_id ? absint( $post_id ) : get_the_ID() );
+	if ( ! $post || 'project' !== $post->post_type ) { return array(); }
+	$data = array( 'id' => $post->ID, 'code' => '', 'category' => '', 'summary' => '', 'video_url' => '', 'poster_id' => 0, 'gallery' => array(), 'specs' => array() );
+	if ( post_password_required( $post ) ) { return $data; }
+	$data['summary'] = trim( wp_strip_all_tags( $post->post_excerpt ) );
+	if ( function_exists( 'get_field' ) ) {
+		$text = static function ( $field ) use ( $post ) { $value = get_field( $field, $post->ID ); return is_scalar( $value ) ? trim( wp_strip_all_tags( (string) $value ) ) : ''; };
+		$data['code'] = $text( 'project_code' ); $data['category'] = $text( 'project_category_label' );
+		foreach ( array( 'material' => 'متریال قطعه', 'tolerance' => 'تلرانس ابعادی', 'duration' => 'مدت اجرا', 'quantity' => 'تیراژ ساخت', 'qc_cert' => 'گواهی کیفیت', 'status' => 'وضعیت پرونده' ) as $key => $label ) {
+			$value = $text( 'project_' . $key );
+			if ( '' !== $value ) { $data['specs'][] = array( 'key' => $key, 'label' => $label, 'value' => $value ); }
+		}
+		$data['video_url'] = ahrom_sanat_article_media_url( get_field( 'project_video_url', $post->ID ) );
+		if ( $data['video_url'] ) { $data['poster_id'] = ahrom_sanat_project_image_id( get_field( 'project_video_poster', $post->ID ) ); }
+		// The model stores ordered IDs; raw ACF values avoid any image-array format coercion.
+		$gallery = get_field( 'project_gallery', $post->ID, false );
+		foreach ( is_array( $gallery ) ? $gallery : array() as $value ) {
+			$id = ahrom_sanat_project_image_id( $value );
+			if ( $id && ! in_array( $id, $data['gallery'], true ) ) { $data['gallery'][] = $id; }
+		}
+	}
+	if ( ! $data['gallery'] ) {
+		$featured = ahrom_sanat_project_image_id( get_post_thumbnail_id( $post ) );
+		if ( $featured ) { $data['gallery'][] = $featured; }
+	}
+	return $data;
+}
+
 function ahrom_sanat_public_project( $post_id ) {
 	if ( ! is_int( $post_id ) && ! ( is_string( $post_id ) && ctype_digit( $post_id ) ) ) { return null; }
 	$post = (int) $post_id > 0 ? get_post( (int) $post_id ) : null;

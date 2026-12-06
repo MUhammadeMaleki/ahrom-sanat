@@ -1,0 +1,16 @@
+<?php
+/** Project shell; native body preserved until narratives in task 33. @package AhromSanat */
+defined( 'ABSPATH' ) || exit;
+?>
+<main id="main-content" class="single-project-dossier" tabindex="-1">
+	<?php while ( have_posts() ) : the_post(); ?>
+		<article id="post-<?php the_ID(); ?>" <?php post_class(); ?>>
+			<?php get_template_part( 'template-parts/project/intro' ); ?>
+			<?php
+			$content = str_replace( ']]>', ']]&gt;', apply_filters( 'the_content', get_the_content() ) );
+			if ( ahrom_sanat_article_has_body( $content ) ) : ?>
+				<div class="project-container project-native-content"><?php echo $content; // Native filtered editor content or password form. ?><?php wp_link_pages(); ?></div>
+			<?php endif; ?>
+		</article>
+	<?php endwhile; ?>
+</main>

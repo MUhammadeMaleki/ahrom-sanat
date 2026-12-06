@@ -72,6 +72,7 @@ jobs:
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-service-fields.php"
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-footer.php"
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-components.php"
+          wp eval-file "$GITHUB_WORKSPACE/tests/wp-project-intro.php"
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-article-header.php"
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-article-body.php"
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-article-closing.php"
@@ -86,6 +87,7 @@ jobs:
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-acf-json.php"
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-general-settings.php"
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-home-fields.php"
+          wp eval-file "$GITHUB_WORKSPACE/tests/wp-project-intro.php"
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-article-closing.php"
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-article-body.php"
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-article-header.php"
@@ -129,6 +131,8 @@ jobs:
           cp "$RUNNER_TEMP/wp-test/"about*-ci.html test-results/
           cp "$RUNNER_TEMP/wp-test/"departments*-ci.html test-results/
           cp "$RUNNER_TEMP/wp-test/"projects*-ci.html test-results/
+          cp "$RUNNER_TEMP/wp-test/"project-intro*-ci.html test-results/
+          cp "$RUNNER_TEMP/wp-test/project-intro-route-ci.json" test-results/
           cp "$RUNNER_TEMP/wp-test/"closing*-ci.html test-results/
           cp "$RUNNER_TEMP/wp-test/"journal*-ci.html test-results/
           cp "$RUNNER_TEMP/wp-test/"article*-ci.html test-results/
@@ -146,6 +150,7 @@ jobs:
           node tests/article-header-browser.cjs
           node tests/article-body-browser.cjs
           node tests/article-closing-browser.cjs
+          node tests/project-intro-browser.cjs
       - name: Save header browser screenshots
         if: always()
         uses: actions/upload-artifact@v4
@@ -159,6 +164,7 @@ jobs:
             test-results/about-*
             test-results/departments-*
             test-results/projects-*
+            test-results/project-intro-*
             test-results/closing-*
             test-results/journal-*
             test-results/article-*
