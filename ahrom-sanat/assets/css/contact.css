@@ -1,5 +1,5 @@
 /* Contact sections follow contact-page-v4_4.html with native/optional content guards. */
-.contact-page { background-image: url('../images/tool-pattern.svg'); }
+.contact-page { background-image: url('../images/tool-pattern.svg'); background-size: 180px 180px; background-attachment: fixed; }
 .contact-container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--spacing-gutter); }
 .contact-hero-wrap { padding-block: 36px 64px; }
 .contact-breadcrumb { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; color: var(--muted); margin-bottom: 18px; }
@@ -134,6 +134,7 @@ textarea.form-control { min-height: 125px; resize: vertical; }
 .contact-page .side-photo-card { position: relative; flex: 1; min-height: 170px; overflow: hidden; background: var(--ink); border: 1px solid var(--line); clip-path: polygon(18px 0,100% 0,100% 100%,0 100%,0 18px); margin: 0; }
 .contact-page .side-photo-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
 .contact-page .side-photo-card:hover img { transform: scale(1.04); }
+@media (min-width: 1025px) { .contact-page .side-photo-card { aspect-ratio: 3 / 2; flex: 0 0 auto; } }
 .contact-page .side-photo-label { position: absolute; bottom: 12px; inset-inline-start: 12px; max-width: calc(100% - 24px); background: rgb(14 23 29 / .88); color: #fff; font-size: 12px; font-weight: 800; padding: 5px 12px; border-inline-start: 3px solid var(--accent); }
 .contact-page .faq-section { padding-block: 12px 88px; }
 .contact-page .faq-layout { display: grid; grid-template-columns: minmax(0,.78fr) minmax(0,1.22fr); gap: 44px; align-items: start; }
