@@ -103,6 +103,8 @@
     figures.forEach(figure => watch(figure.querySelector('img')));
     const prepare = async () => {
       const request = ++revision;
+      // Some engines blur a focused button as soon as disabled is set.
+      const restoreFocus = document.activeElement === retry;
       retry.disabled = true; comparison.setAttribute('aria-busy', 'true');
       const loaded = await Promise.allSettled(figures.map(async figure => {
         let image = figure.querySelector('img');
@@ -115,11 +117,10 @@
       if (request !== revision) return;
       retry.disabled = false; comparison.removeAttribute('aria-busy');
       if (loaded.some(result => result.status === 'rejected')) { degrade(); return; }
-      const restoreFocus = document.activeElement === retry;
       figures.forEach(figure => figure.classList.remove('is-unavailable'));
       stage.classList.add('is-enhanced'); range.hidden = false; line.hidden = false; retry.hidden = true;
       status.textContent = ''; status.classList.add('sr-only'); split();
-      if (restoreFocus) range.focus({preventScroll:true});
+      if (restoreFocus && (document.activeElement === retry || document.activeElement === document.body)) range.focus({preventScroll:true});
     };
     retry.addEventListener('click', prepare);
     prepare();
