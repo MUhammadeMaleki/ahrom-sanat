@@ -8,7 +8,7 @@ $title = '' !== $title ? $title : __( 'یادداشت بدون عنوان', 'ahr
 $image = $data['image_id'] ? wp_get_attachment_image( $data['image_id'], 'ahrom-feature', false, array( 'class' => 'article-cover-image', 'loading' => 'eager', 'fetchpriority' => 'high', 'sizes' => '(max-width: 1024px) 100vw, 50vw' ) ) : '';
 ?>
 <header class="post-hero-section">
-	<div class="container">
+	<div class="article-container">
 		<nav class="article-breadcrumb" aria-label="<?php esc_attr_e( 'مسیر صفحه', 'ahrom-sanat' ); ?>">
 			<a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'صفحه اصلی', 'ahrom-sanat' ); ?></a>
 			<span aria-hidden="true">/</span>

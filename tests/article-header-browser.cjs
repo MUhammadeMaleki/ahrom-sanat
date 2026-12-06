@@ -14,6 +14,10 @@ const assert = require('node:assert/strict');
   await expect(page.locator('.cover-insert-frame')).toHaveCSS('clip-path', /polygon/);
   for (const width of [1440, 1025, 1024, 768, 701, 700, 390, 320]) {
     await page.setViewportSize({ width, height: 1000 });
+    const outer = await page.locator('.post-header-card').boundingBox();
+    const gutter = width <= 700 ? 20 : 32;
+    const expectedLeft = Math.max(0, (width - 1280) / 2) + gutter;
+    assert.ok(Math.abs(outer.x - expectedLeft) < 1 && Math.abs(width - outer.x - outer.width - expectedLeft) < 1, `Centered reference container/gutters ${width}`);
     const boxes = await page.locator('.hero-info-pane, .hero-cover-pane').evaluateAll(els => els.map(el => { const r = el.getBoundingClientRect(); return { x: r.x, y: r.y, width: r.width }; }));
     if (width > 1024) { assert.ok(boxes[0].x > boxes[1].x && Math.abs(boxes[0].y - boxes[1].y) < 1, 'RTL desktop columns'); assert.ok(Math.abs(boxes[0].width / boxes[1].width - .96 / 1.04) < .01, 'Reference column ratio'); }
     else { assert.ok(boxes[1].y > boxes[0].y && Math.abs(boxes[0].x - boxes[1].x) < 1, 'Stacked columns'); }
