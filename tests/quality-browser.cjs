@@ -5,6 +5,8 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const live = process.env.QUALITY_LIVE === '1';
 const fixtures = ['home-ci.html', 'home-empty-ci.html', 'journal-cards-ci.html', 'journal-cards-no-match-ci.html', 'article-body-rich-ci.html', 'article-body-empty-ci.html', 'project-results-rich-ci.html', 'project-results-empty-ci.html', 'contact-details-rich-ci.html', 'contact-details-empty-ci.html', 'service-template-rich-ci.html', 'service-template-empty-ci.html'];
+const isolatedSections = ['about-ci.html','departments-ci.html','projects-ci.html','closing-ci.html'];
+fixtures.push(...isolatedSections, 'project-intro-rich-ci.html','project-narrative-rich-ci.html','contact-hero-rich-ci.html','article-closing-rich-ci.html');
 const urls = live ? ['/', '/?page_id=21', '/?p=1', '/?page_id=12'].map(p => 'https://muhammademaleki.ir' + p) : fixtures.map(p => 'http://127.0.0.1:8080/' + p);
 (async () => {
  fs.mkdirSync('test-results', {recursive:true});
@@ -19,7 +21,7 @@ const urls = live ? ['/', '/?page_id=21', '/?p=1', '/?page_id=12'].map(p => 'htt
    for (const url of urls) {
     const response = await page.goto(url, {waitUntil:'networkidle'}); assert.equal(response.status(),200);
     await page.evaluate(() => document.fonts.ready);
-    await expect(page.locator('main')).toHaveCount(1); await expect(page.locator('h1')).toHaveCount(1);
+    await expect(page.locator('main')).toHaveCount(1); await expect(page.locator('h1')).toHaveCount(isolatedSections.some(f => url.endsWith('/'+f)) ? 0 : 1);
     assert.equal(await page.locator('html').getAttribute('dir'), 'rtl');
     await expect(page.locator('link[rel=preload][as=font]')).toHaveCount(1);
     await expect(page.locator('link[rel=preload][as=font]')).toHaveAttribute('crossorigin','');
@@ -41,6 +43,12 @@ const urls = live ? ['/', '/?page_id=21', '/?p=1', '/?page_id=12'].map(p => 'htt
     await page.goto(url); await page.keyboard.press('Tab');
     assert.equal(await page.evaluate(() => document.activeElement.getAttribute('href')), '#main-content');
     await page.keyboard.press('Enter'); await expect(page.locator('#main-content')).toBeFocused();
+    const menu = page.locator('.header-menu-toggle');
+    await menu.focus(); await page.keyboard.press('Enter');
+    await expect(menu).toHaveAttribute('aria-expanded','true');
+    await expect(page.locator('#header-navigation')).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(menu).toBeFocused(); await expect(menu).toHaveAttribute('aria-expanded','false');
     console.log(`${name}: ${url} — responsive/RTL/skip link; violations=${check.violations.length}`);
    }
    assert.deepEqual(errors,[]);
