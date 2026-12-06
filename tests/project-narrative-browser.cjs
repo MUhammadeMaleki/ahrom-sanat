@@ -26,7 +26,13 @@ const assert = require('node:assert/strict');
       if(width>1024){await expect(aside).toBeVisible(); const geometry=await zone.locator(':scope > *').evaluateAll(els=>els.map(el=>{const r=el.getBoundingClientRect();return{x:r.x,y:r.y,width:r.width};}));assert.ok(geometry[0].x>geometry[1].x && Math.abs(geometry[0].width/geometry[1].width-1.32/.68)<.01,'Reference RTL narrative ratio');}
       else await expect(aside).toBeHidden();
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`Narrative overflow ${width}`);
-      if([1440,390].includes(width)){await zone.scrollIntoViewIfNeeded();await page.screenshot({path:`test-results/project-narrative-${width}.png`,fullPage:true});}
+      if([1440,390].includes(width)){
+        // Full-page captures must start at the top or sticky/fixed elements are
+        // painted at the previous scroll offset inside the stitched screenshot.
+        await page.evaluate(()=>{document.activeElement?.blur();scrollTo(0,0);});
+        await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+        await page.screenshot({path:`test-results/project-narrative-${width}.png`,fullPage:true});
+      }
     }
     await page.setViewportSize({width:1440,height:450}); await expect(aside).toHaveCSS('position','static');
     await page.setViewportSize({width:1440,height:1000});
