@@ -1,0 +1,14 @@
+<?php
+/** Contact shell; native editor/password/multipage content preserved. @package AhromSanat */
+defined( 'ABSPATH' ) || exit;
+?>
+<main id="main-content" class="contact-page" tabindex="-1">
+	<?php while ( have_posts() ) : the_post(); ?>
+		<article id="post-<?php the_ID(); ?>" <?php post_class(); ?>>
+			<?php get_template_part( 'template-parts/contact/hero' ); ?>
+			<?php $content = str_replace( ']]>', ']]&gt;', apply_filters( 'the_content', get_the_content() ) ); if ( ahrom_sanat_article_has_body( $content ) ) : ?>
+				<div class="contact-container contact-native-content"><?php echo $content; // Native filtered content or password form. ?><?php wp_link_pages(); ?></div>
+			<?php endif; ?>
+		</article>
+	<?php endwhile; ?>
+</main>

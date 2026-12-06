@@ -72,6 +72,7 @@ jobs:
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-service-fields.php"
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-footer.php"
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-components.php"
+          wp eval-file "$GITHUB_WORKSPACE/tests/wp-contact-hero.php"
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-project-intro.php"
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-project-narrative.php"
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-project-results.php"
@@ -89,6 +90,7 @@ jobs:
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-acf-json.php"
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-general-settings.php"
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-home-fields.php"
+          wp eval-file "$GITHUB_WORKSPACE/tests/wp-contact-hero.php"
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-project-intro.php"
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-project-narrative.php"
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-project-results.php"
@@ -112,6 +114,7 @@ jobs:
           # Taxonomies must register again after toggling plain/pretty in the fixture process.
           wp rewrite flush
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-journal-routes.php"
+          wp eval-file "$GITHUB_WORKSPACE/tests/wp-contact-hero-route.php"
           wp language core install fa_IR --activate
           WP_CI_ROOT="$RUNNER_TEMP/wp-test" php -S 127.0.0.1:8080 -t "$RUNNER_TEMP/wp-test" "$GITHUB_WORKSPACE/tests/wp-ci-router.php" > "$RUNNER_TEMP/wp-server.log" 2>&1 &
           for attempt in {1..10}; do
@@ -141,6 +144,8 @@ jobs:
           cp "$RUNNER_TEMP/wp-test/project-narrative-route-ci.json" test-results/
           cp "$RUNNER_TEMP/wp-test/"project-results*-ci.html test-results/
           cp "$RUNNER_TEMP/wp-test/project-results-route-ci.json" test-results/
+          cp "$RUNNER_TEMP/wp-test/"contact-hero*-ci.html test-results/
+          cp "$RUNNER_TEMP/wp-test/contact-hero-route-ci.json" test-results/
           cp "$RUNNER_TEMP/wp-test/"closing*-ci.html test-results/
           cp "$RUNNER_TEMP/wp-test/"journal*-ci.html test-results/
           cp "$RUNNER_TEMP/wp-test/"article*-ci.html test-results/
@@ -161,6 +166,7 @@ jobs:
           node tests/project-intro-browser.cjs
           node tests/project-narrative-browser.cjs
           node tests/project-results-browser.cjs
+          node tests/contact-hero-browser.cjs
       - name: Save header browser screenshots
         if: always()
         uses: actions/upload-artifact@v4
@@ -177,6 +183,7 @@ jobs:
             test-results/project-intro-*
             test-results/project-narrative-*
             test-results/project-results-*
+            test-results/contact-hero-*
             test-results/closing-*
             test-results/journal-*
             test-results/article-*
