@@ -1,0 +1,43 @@
+/* Article header: single-blog-post-v6 reference, scoped to native posts. */
+.single-article { background-image: url('../images/tool-pattern.svg'); }
+.post-hero-section { padding: 38px 0 32px; }
+.article-breadcrumb { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; font-size: 13px; font-weight: 700; color: var(--muted); }
+.article-breadcrumb > span[aria-hidden] { color: var(--accent); }
+.article-breadcrumb [aria-current] { color: var(--ink); }
+.article-breadcrumb a:hover { color: var(--accent); }
+.article-breadcrumb a:focus-visible { outline-offset: 1px; }
+.post-header-card { display: grid; grid-template-columns: .96fr 1.04fr; background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--accent); clip-path: polygon(0 0, calc(100% - 28px) 0, 100% 28px, 100% 100%, 0 100%); }
+.post-header-card.is-text-only { grid-template-columns: minmax(0, 1fr); }
+.hero-info-pane { min-width: 0; padding: 36px 40px; display: flex; flex-direction: column; justify-content: space-between; gap: 20px; }
+.meta-line-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding-bottom: 14px; border-bottom: 1px dashed var(--line-strong); }
+.post-doc-code { font-family: var(--mono); font-size: 11.5px; font-weight: 800; color: var(--accent-dark); background: var(--accent-glow); padding: 4px 10px; }
+.post-info-txt { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12.5px; font-weight: 700; color: var(--muted); }
+.hero-info-pane h1 { margin-top: 18px; font-size: clamp(24px, 2.8vw, 35px); font-weight: 900; line-height: 1.35; color: var(--ink); }
+.excerpt-summary-box { background: var(--bg); border-inline-start: 4px solid var(--accent); padding: 16px 20px; }
+.excerpt-label { display: block; font-size: 11.5px; font-weight: 900; color: var(--accent-dark); margin-bottom: 4px; }
+.excerpt-summary-box p { margin: 0; font-size: 14.2px; line-height: 1.88; color: var(--ink-soft); white-space: pre-line; }
+.hero-cover-pane { min-width: 0; position: relative; padding: 24px; background: var(--bg); border-inline-start: 1px solid var(--line); display: flex; align-items: stretch; }
+.cover-cad-stage { position: relative; width: 100%; min-height: 360px; padding: 10px; display: flex; }
+.cover-cad-outline { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; color: var(--accent); }
+.cover-insert-frame { position: relative; width: 100%; min-height: 340px; margin: 0; overflow: hidden; background: var(--ink); clip-path: polygon(32px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 32px), calc(100% - 32px) 100%, 10px 100%, 0 calc(100% - 10px), 0 32px); }
+.cover-insert-frame .article-cover-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.cover-insert-frame::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(14 23 29 / .12), transparent 45%, rgb(14 23 29 / .84)); pointer-events: none; }
+.cover-top-tag { position: relative; display: inline-block; margin: 16px; z-index: 1; background: var(--accent); color: #fff; font-size: 12px; font-weight: 800; padding: 5px 14px; clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%); }
+.cover-bottom-bar { position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; padding: 14px 16px; color: #fff; font-size: 12px; font-weight: 700; }
+.cover-bottom-bar small { font-family: var(--mono); font-size: 11px; font-weight: 800; color: #5eead4; }
+.cover-insert-frame { display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; }
+.cover-insert-frame > .cover-bottom-bar { margin-top: auto; width: 100%; }
+.post-header-card *, .article-breadcrumb > * { min-width: 0; overflow-wrap: anywhere; }
+/* Keep existing body readable until the editor/media layout in task 30. */
+.article-body-fallback { padding-block: 12px 80px; overflow-wrap: anywhere; }
+.article-body-fallback > p + p { margin-top: 1em; }
+@media (max-width: 1024px) {
+  .post-header-card { grid-template-columns: minmax(0, 1fr); }
+  .hero-cover-pane { border-inline-start: 0; border-top: 1px solid var(--line); }
+}
+@media (max-width: 700px) {
+  .hero-info-pane { padding: 26px 20px; }
+  .hero-cover-pane { padding: 18px; }
+  .cover-cad-stage { min-height: 280px; }
+  .cover-insert-frame { min-height: 260px; }
+}
