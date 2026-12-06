@@ -12,7 +12,7 @@
 .as-button:disabled, .as-button[aria-disabled="true"] { opacity: .55; cursor: not-allowed; transform: none; pointer-events: none; }
 .as-button > [aria-hidden] { flex-shrink: 0; }
 .as-section-heading { max-width: 100%; }
-.as-kicker { margin: 0 0 6px; font-family: var(--mono); font-size: 12px; font-weight: 800; color: var(--accent); overflow-wrap: anywhere; }
+.as-kicker { margin: 0 0 6px; font-family: var(--mono); font-size: 12px; font-weight: 800; color: var(--accent-dark); overflow-wrap: anywhere; }
 .as-section-title { margin: 0; font-size: var(--text-section); font-weight: 900; line-height: 1.25; color: var(--ink); overflow-wrap: anywhere; }
 .as-section-title > span { color: var(--accent); }
 .as-section-description { margin: 14px 0 0; color: var(--ink-soft); line-height: 1.9; white-space: pre-line; overflow-wrap: anywhere; }

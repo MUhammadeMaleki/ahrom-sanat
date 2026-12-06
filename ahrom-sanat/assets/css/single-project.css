@@ -48,7 +48,7 @@
 
 /* Engineering input/output and decorative reading progress: reference section 02. */
 .project-flow-section { padding-block: 48px 84px; }
-.project-sec-kicker { font-family: var(--mono); font-size: 12px; font-weight: 800; color: var(--accent); margin-bottom: 6px; }
+.project-sec-kicker { font-family: var(--mono); font-size: 12px; font-weight: 800; color: var(--accent-dark); margin-bottom: 6px; }
 .project-sec-heading { font-size: clamp(24px,3.2vw,38px); font-weight: 900; line-height: 1.25; margin-bottom: 36px; }
 .narrative-sticky-grid { display: grid; grid-template-columns: minmax(0,1.32fr) minmax(0,.68fr); gap: 44px; align-items: start; }
 .narrative-sticky-grid > * { min-width: 0; }
@@ -58,7 +58,7 @@
 .io-rich-box.output-box { border-inline-start: 5px solid var(--accent); background: linear-gradient(180deg,#fff 0%,#f3f9fa 100%); }
 .io-rich-box.is-in-view { box-shadow: 0 14px 32px rgb(14 23 29 / .065); }
 .io-box-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
-.io-box-code { font-family: var(--mono); font-size: 11.5px; font-weight: 800; color: var(--accent); background: var(--accent-glow); padding: 4px 12px; }
+.io-box-code { font-family: var(--mono); font-size: 11.5px; font-weight: 800; color: var(--accent-dark); background: var(--accent-glow); padding: 4px 12px; }
 .io-box-tag { font-size: 12px; font-weight: 800; color: var(--muted); }
 .output-box .io-box-tag { color: var(--accent-dark); }
 .io-rich-box h3 { font-size: 21px; font-weight: 900; margin-bottom: 16px; line-height: 1.35; }
