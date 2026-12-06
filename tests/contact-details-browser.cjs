@@ -27,7 +27,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs');
     const questions=page.locator('.faq-question');await questions.nth(1).focus();await page.keyboard.press('Enter');await expect(page.locator('.faq-item[open]')).toHaveCount(1);await expect(page.locator('.faq-item').nth(1)).toHaveAttribute('open','');
     await page.keyboard.press('Space');await expect(page.locator('.faq-item[open]')).toHaveCount(0);
     await questions.nth(2).focus();await page.keyboard.press('Enter');await expect(page.locator('.faq-item').nth(2)).toHaveAttribute('open','');await expect(questions.nth(2)).toHaveCSS('outline-style','solid');
-    await page.locator('[data-map-load]').click();await expect(page.locator('iframe')).toHaveCount(1);assert.equal(mapRequests,1);
+    await page.locator('[data-map-load]').click();await expect(page.locator('iframe')).toHaveCount(1);await expect.poll(()=>mapRequests).toBe(1);
     await expect(page.locator('iframe')).toHaveAttribute('title','نقشه نشانی دفتر مرکزی');await expect(page.locator('iframe')).toHaveAttribute('sandbox','allow-scripts allow-same-origin allow-popups allow-forms');await expect(page.locator('iframe')).toHaveAttribute('referrerpolicy','strict-origin-when-cross-origin');
     await expect(page.locator('.map-external-link a')).toBeVisible();await expect(page.locator('.map-top-bar a')).toHaveAttribute('rel',/noopener/);
     for(const selector of['.partner-name-box strong','.partner-name-box span','.faq-question > span:first-child','.faq-answer','.office-address','.side-photo-label'])await page.locator(selector).first().evaluate(el=>el.textContent='LONGUNBROKENCONTENT'.repeat(40));
