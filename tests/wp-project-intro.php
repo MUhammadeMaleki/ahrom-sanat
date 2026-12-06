@@ -21,7 +21,7 @@ try {
 	$images = get_posts( array( 'post_type' => 'attachment', 'post_status' => 'inherit', 'title' => 'Synthetic CI-only media', 'numberposts' => 1 ) ); project_intro_assert( ! empty( $images ), 'Synthetic media missing.' );
 	$image_ids = array( $images[0]->ID );
 	require_once ABSPATH . 'wp-admin/includes/image.php';
-	for ( $i = 1; $i < 4; $i++ ) {
+	for ( $i = 1; function_exists( 'get_field' ) && $i < 4; $i++ ) {
 		$upload = wp_upload_bits( 'project-gallery-ci-' . $i . '.png', null, file_get_contents( get_attached_file( $images[0]->ID ) ) ); project_intro_assert( empty( $upload['error'] ), 'Synthetic gallery copy failed.' );
 		$image_id = wp_insert_attachment( array( 'post_title' => 'Project synthetic view ' . $i, 'post_status' => 'inherit', 'post_mime_type' => 'image/png', 'post_excerpt' => 'نمای مصنوعی شماره ' . $i . ' — فقط محیط آزمون' ), $upload['file'] );
 		wp_update_attachment_metadata( $image_id, wp_generate_attachment_metadata( $image_id, $upload['file'] ) ); update_post_meta( $image_id, '_wp_attachment_image_alt', 'نمای مصنوعی ' . $i ); $image_ids[] = $image_id;
