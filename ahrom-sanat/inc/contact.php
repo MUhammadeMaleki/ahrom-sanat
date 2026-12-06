@@ -49,6 +49,9 @@ function ahrom_sanat_inquiry_register() {
 	register_post_type( 'ahrom_inquiry', array( 'labels' => array( 'name' => 'درخواست‌های تماس', 'singular_name' => 'درخواست تماس', 'edit_item' => 'جزئیات درخواست', 'all_items' => 'همه درخواست‌ها' ), 'public' => false, 'publicly_queryable' => false, 'exclude_from_search' => true, 'show_in_rest' => false, 'can_export' => false, 'delete_with_user' => false, 'show_ui' => true, 'rewrite' => false, 'query_var' => false, 'supports' => false, 'menu_icon' => 'dashicons-email-alt', 'map_meta_cap' => false, 'capabilities' => array( 'edit_post' => 'manage_options', 'read_post' => 'manage_options', 'delete_post' => 'manage_options', 'edit_posts' => 'manage_options', 'edit_others_posts' => 'manage_options', 'publish_posts' => 'manage_options', 'read_private_posts' => 'manage_options', 'delete_posts' => 'manage_options', 'delete_private_posts' => 'manage_options', 'delete_published_posts' => 'manage_options', 'delete_others_posts' => 'manage_options', 'edit_private_posts' => 'manage_options', 'edit_published_posts' => 'manage_options', 'create_posts' => 'do_not_allow' ) ) );
 }
 add_action( 'init', 'ahrom_sanat_inquiry_register' );
+// Listing many requests must not preload every multi-megabyte attachment into memory.
+add_action( 'pre_get_posts', static function ( $query ) { if ( 'ahrom_inquiry' === $query->get( 'post_type' ) ) { $query->set( 'update_post_meta_cache', false ); } } );
+add_filter( 'wp_insert_post_data', static function ( $data ) { if ( 'ahrom_inquiry' === $data['post_type'] && 'trash' !== $data['post_status'] ) { $data['post_status'] = 'private'; } return $data; } );
 function ahrom_sanat_inquiry_settings() {
 	register_setting( 'ahrom_inquiry', 'ahrom_sanat_inquiry_recipient', array( 'type' => 'string', 'show_in_rest' => false, 'sanitize_callback' => static function ( $value ) {
 		$value = is_string( $value ) ? trim( $value ) : '';

@@ -67,7 +67,7 @@ const pdf = Buffer.from('%PDF-1.4\n% Synthetic CI-only attachment\n%%EOF\n');
     assert(!nativePage.url().includes('0912') && !nativePage.url().includes('CI_ONLY'));
     await native.close();
     // Real admin cookie session, metadata read permission and nonce-protected byte-exact download.
-    const admin = await browser.newContext(), adminPage = await admin.newPage(); await adminPage.goto(`${origin}/wp-login.php`);
+    const admin = await browser.newContext(), adminPage = await admin.newPage(); await adminPage.goto(`${origin}/wp-login.php?redirect_to=${encodeURIComponent(origin+'/wp-admin/index.php')}`);
     await adminPage.locator('#user_login').fill('runner_admin'); await adminPage.locator('#user_pass').fill(process.env.AHROM_CI_ADMIN_PASSWORD);
     await Promise.all([adminPage.waitForURL(/wp-admin/),adminPage.locator('#wp-submit').click()]);
     const nonce = (await (await admin.request.get(`${origin}/wp-admin/admin-ajax.php?action=rest-nonce`)).text()).trim();
