@@ -238,3 +238,49 @@ add_action( 'admin_post_ahrom_inquiry_download', static function () {
 	nocache_headers(); header( 'Content-Type: application/octet-stream' ); header( 'X-Content-Type-Options: nosniff' ); header( 'Content-Security-Policy: sandbox' ); header( 'Content-Length: ' . strlen( $file['bytes'] ) ); header( 'Content-Disposition: attachment; filename="drawing.' . strtolower( pathinfo( $file['name'], PATHINFO_EXTENSION ) ) . '"; filename*=UTF-8\'\'' . rawurlencode( $file['name'] ) ); echo $file['bytes']; exit;
 } );
 add_action( 'admin_post_ahrom_inquiry_retry', static function () { $id = absint( $_GET['id'] ?? 0 ); if ( ! current_user_can( 'manage_options' ) || 'ahrom_inquiry' !== get_post_type( $id ) ) { wp_die( 'دسترسی مجاز نیست.', '', array( 'response' => 403 ) ); } check_admin_referer( 'ahrom_inquiry_retry_' . $id ); ahrom_sanat_inquiry_notify( $id ); wp_safe_redirect( admin_url( 'post.php?post=' . $id . '&action=edit' ) ); exit; } );
+
+/** Only explicit HTTPS embed endpoints; no HTML, arbitrary hosts, credentials or ports. */
+function ahrom_sanat_contact_map_url( $value ) {
+	if ( ! is_string( $value ) || preg_match( '/[\x00-\x20<>"\x27]/', $value ) ) { return ''; }
+	$url = wp_parse_url( $value );
+	if ( ! is_array( $url ) || 'https' !== ( $url['scheme'] ?? '' ) || isset( $url['user'] ) || isset( $url['pass'] ) || isset( $url['port'] ) || isset( $url['fragment'] ) ) { return ''; }
+	$host = strtolower( $url['host'] ?? '' ); $path = $url['path'] ?? '';
+	$google = in_array( $host, array( 'www.google.com', 'google.com' ), true ) && '/maps/embed' === $path;
+	$osm = in_array( $host, array( 'www.openstreetmap.org', 'openstreetmap.org' ), true ) && '/export/embed.html' === $path;
+	return ( $google || $osm ) && ! empty( $url['query'] ) ? esc_url_raw( $value, array( 'https' ) ) : '';
+}
+/** Normalize optional groups independently of ACF Pro availability. No invented partner/FAQ/pin data. */
+function ahrom_sanat_contact_details_normalize( $groups ) {
+	$groups = is_array( $groups ) ? $groups : array();
+	$text = static function ( $value ) { return is_scalar( $value ) ? trim( wp_strip_all_tags( (string) $value ) ) : ''; };
+	$data = array( 'partners' => array(), 'faq' => array(), 'photos' => array(), 'map' => '', 'directions' => array() );
+	foreach ( array( 'partners', 'location', 'faq' ) as $section ) {
+		$group = is_array( $groups[$section] ?? null ) ? $groups[$section] : array();
+		$groups[$section] = $group;
+		foreach ( array( 'title', 'description', 'eyebrow' ) as $key ) { $data[$section . '_' . $key] = $text( $group[$key] ?? '' ); }
+	}
+	$partners = $groups['partners']['items'] ?? array();
+	foreach ( is_array( $partners ) ? $partners : array() as $row ) {
+		if ( ! is_array( $row ) ) { continue; } $logo = ahrom_sanat_contact_image_id( $row['logo'] ?? 0 ); $name = $text( $row['name'] ?? '' ); $en = $text( $row['name_en'] ?? '' );
+		if ( '' === $name . $en && $logo ) { $name = $text( get_post_meta( $logo, '_wp_attachment_image_alt', true ) ); }
+		if ( '' === $name . $en ) { continue; } $data['partners'][] = array( 'logo' => $logo, 'name' => $name, 'name_en' => $en ); if ( 8 === count( $data['partners'] ) ) { break; }
+	}
+	$faq = $groups['faq']['items'] ?? array();
+	foreach ( is_array( $faq ) ? $faq : array() as $row ) {
+		if ( ! is_array( $row ) ) { continue; } $question = $text( $row['question'] ?? '' ); $answer = $text( $row['answer'] ?? '' );
+		if ( '' !== $question && '' !== $answer ) { $data['faq'][] = array( 'question' => $question, 'answer' => $answer ); } if ( 3 === count( $data['faq'] ) ) { break; }
+	}
+	$location = is_array( $groups['location'] ?? null ) ? $groups['location'] : array(); $data['map'] = ahrom_sanat_contact_map_url( $location['map_embed_url'] ?? '' );
+	$link = $location['directions_link'] ?? array(); $url = is_array( $link ) && is_string( $link['url'] ?? null ) ? ahrom_sanat_article_media_url( $link['url'] ) : '';
+	$parts = $url ? wp_parse_url( $url ) : array();
+	if ( $url && ! isset( $parts['user'] ) && ! isset( $parts['pass'] ) ) { $data['directions'] = array( 'url' => $url, 'title' => $text( $link['title'] ?? '' ), 'target' => '_blank' === ( $link['target'] ?? '' ) ? '_blank' : '' ); }
+	foreach ( array( 'workshop_1', 'workshop_2' ) as $key ) { $row = is_array( $location[$key] ?? null ) ? $location[$key] : array(); $image = ahrom_sanat_contact_image_id( $row['image'] ?? 0 ); if ( $image ) { $data['photos'][] = array( 'image' => $image, 'caption' => $text( $row['caption'] ?? '' ) ); } }
+	$data['address'] = ahrom_sanat_get_setting( 'site_address' ); $data['brand'] = ahrom_sanat_get_setting( 'site_name' );
+	return $data;
+}
+function ahrom_sanat_contact_details_data( $id = 0 ) {
+	$hero = ahrom_sanat_contact_hero_data( $id ); if ( ! $hero || $hero['locked'] ) { return array(); }
+	$id = $id ? absint( $id ) : get_the_ID(); $groups = array();
+	foreach ( array( 'partners', 'location', 'faq' ) as $key ) { $groups[$key] = function_exists( 'get_field' ) ? get_field( 'contact_' . $key, $id ) : array(); }
+	return ahrom_sanat_contact_details_normalize( $groups );
+}

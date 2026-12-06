@@ -1,5 +1,25 @@
 /* Native POST remains available without JS; enhanced sends preserve input on errors. */
 (() => {
+  document.querySelectorAll('.faq-list').forEach(list => {
+    list.querySelectorAll('details').forEach(item => item.addEventListener('toggle', () => {
+      if (item.open) list.querySelectorAll('details').forEach(other => {if (other !== item) other.open=false;});
+    }));
+  });
+  document.querySelectorAll('[data-contact-map]').forEach(canvas => {
+    const button=canvas.querySelector('[data-map-load]'), card=canvas.querySelector('.map-pin-card');
+    if (!button || !card) return;
+    button.hidden=false;
+    button.addEventListener('click', () => {
+      if (canvas.querySelector('iframe')) return;
+      const url=new URL(canvas.dataset.mapUrl);
+      if (url.protocol!=='https:' || !['www.google.com','google.com','www.openstreetmap.org','openstreetmap.org'].includes(url.hostname)) return;
+      const frame=document.createElement('iframe'); frame.title='نقشه نشانی دفتر مرکزی'; frame.loading='lazy';
+      frame.referrerPolicy='strict-origin-when-cross-origin'; frame.setAttribute('sandbox','allow-scripts allow-same-origin allow-popups allow-forms');
+      frame.src=url.href; frame.tabIndex=0;
+      frame.addEventListener('error', () => {frame.remove();card.hidden=false;button.textContent='تلاش دوباره برای نمایش نقشه';});
+      canvas.append(frame);card.hidden=true;frame.focus();
+    });
+  });
   document.querySelectorAll('[data-inquiry-form]').forEach(form => {
     const submit = form.querySelector('[type=submit]'), status = form.querySelector('.form-status-msg'), file = form.querySelector('[type=file]');
     const remove = form.querySelector('.inquiry-remove-file'), label = form.querySelector('[data-file-label]');
