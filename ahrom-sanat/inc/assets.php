@@ -50,6 +50,9 @@ function ahrom_sanat_enqueue_assets() {
 	ahrom_sanat_enqueue_asset( 'ahrom-sanat-navigation', '/assets/js/navigation.js' );
 
 	$context = ahrom_sanat_asset_context();
+	if ( 'single-blog' === $context ) {
+		ahrom_sanat_enqueue_asset( 'ahrom-sanat-article-prose', '/assets/css/article-prose.css', array( 'ahrom-sanat-components' ) );
+	}
 	if ( $context ) {
 		ahrom_sanat_enqueue_asset( 'ahrom-sanat-' . $context, '/assets/css/' . $context . '.css', array( 'ahrom-sanat-components' ) );
 	}

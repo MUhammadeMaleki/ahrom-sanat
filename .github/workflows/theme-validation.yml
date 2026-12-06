@@ -56,6 +56,10 @@ jobs:
           wp config set WP_SITEURL http://127.0.0.1:8080
           wp config set WP_CONTENT_URL http://127.0.0.1:8080/wp-content
           wp core install --url=http://127.0.0.1:8080 --title='Theme validation' --admin_user=runner_admin --admin_password="$(openssl rand -hex 24)" --admin_email=test@example.invalid --skip-email
+          # Generated test-only media; never uploaded to the production theme/site.
+          if ! command -v ffmpeg >/dev/null; then sudo apt-get update && sudo apt-get install -y ffmpeg; fi
+          ffmpeg -hide_banner -loglevel error -f lavfi -i color=c=0x007a87:s=320x180:r=10 -t 2 -an -c:v libvpx -y "$RUNNER_TEMP/wp-test/article-ci.webm"
+          ffmpeg -hide_banner -loglevel error -f lavfi -i sine=frequency=440:sample_rate=8000 -t 2 -y "$RUNNER_TEMP/wp-test/article-ci.wav"
           cp -R ahrom-sanat "$RUNNER_TEMP/wp-test/wp-content/themes/ahrom-sanat"
           wp theme activate ahrom-sanat
           wp eval 'if (wp_get_theme()->errors() || get_stylesheet() !== "ahrom-sanat") { exit(1); } echo "Theme valid and active.\n";'
@@ -69,6 +73,7 @@ jobs:
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-footer.php"
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-components.php"
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-article-header.php"
+          wp eval-file "$GITHUB_WORKSPACE/tests/wp-article-body.php"
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-journal.php"
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-journal-cards.php"
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-home-closing.php"
@@ -80,6 +85,7 @@ jobs:
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-acf-json.php"
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-general-settings.php"
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-home-fields.php"
+          wp eval-file "$GITHUB_WORKSPACE/tests/wp-article-body.php"
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-article-header.php"
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-journal-cards.php"
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-journal.php"
@@ -136,6 +142,7 @@ jobs:
           node tests/journal-cards-browser.cjs
           node tests/journal-filter-browser.cjs
           node tests/article-header-browser.cjs
+          node tests/article-body-browser.cjs
       - name: Save header browser screenshots
         if: always()
         uses: actions/upload-artifact@v4

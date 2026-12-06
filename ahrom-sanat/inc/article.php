@@ -50,7 +50,7 @@ function ahrom_sanat_article_media_url( $value ) {
 /** Return only usable blocks. No HTML is emitted; templates escape at output time. */
 function ahrom_sanat_get_article_media( $post_id = 0 ) {
 	$post_id = $post_id ? absint( $post_id ) : (int) get_the_ID();
-	if ( ! function_exists( 'get_field' ) || ! $post_id || 'post' !== get_post_type( $post_id ) ) {
+	if ( ! function_exists( 'get_field' ) || ! $post_id || 'post' !== get_post_type( $post_id ) || post_password_required( $post_id ) ) {
 		return array();
 	}
 	$media = array();
@@ -83,3 +83,17 @@ function ahrom_sanat_get_article_media( $post_id = 0 ) {
 	}
 	return $media;
 }
+
+/** Empty editor paragraphs are not a body; media/embeds/forms still are. */
+function ahrom_sanat_article_has_body( $html ) {
+	$text = html_entity_decode( wp_strip_all_tags( $html ), ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+	$text = preg_replace( '/[\s\p{Z}\x{200B}\x{FEFF}]+/u', '', $text );
+	return '' !== (string) $text || (bool) preg_match( '/<(?:img|video|audio|iframe|embed|object|svg|table|hr|form|input|button|canvas)\b/i', $html );
+}
+
+/** Native block style choices; no custom block or content migration required. */
+function ahrom_sanat_article_block_styles() {
+	register_block_style( 'core/group', array( 'name' => 'tech-callout', 'label' => __( 'نکته کارگاهی', 'ahrom-sanat' ) ) );
+	register_block_style( 'core/image', array( 'name' => 'inline-figure', 'label' => __( 'قاب تصویر اینسرتی', 'ahrom-sanat' ) ) );
+}
+add_action( 'init', 'ahrom_sanat_article_block_styles' );
