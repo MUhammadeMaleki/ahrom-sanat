@@ -22,7 +22,8 @@ function ahrom_header_fixture( $name ) {
 	echo '<main id="main-content" tabindex="-1" style="min-height:1800px;padding:60px 32px"><h1>محیط تست هدر</h1><p>محتوای نمونه فقط برای بررسی فاصله‌ها و رفتار پیمایش.</p><section id="services" style="margin-top:400px">خدمات</section></main>';
 	load_template( get_template_directory() . '/footer.php', false );
 	$html = ob_get_clean();
-	ahrom_header_assert( false !== strpos( $html, '/assets/js/navigation.js' ) && false !== strpos( $html, '/assets/css/header-footer.css' ), 'Exported header fixture is missing its assets.' );
+	$inline = strpos( $html, 'id="ahrom-sanat-navigation-inline"' );
+	ahrom_header_assert( false !== $inline && $inline < strpos( $html, '<main ' ) && 1 === substr_count( $html, 'id="ahrom-sanat-navigation-inline"' ) && false !== strpos( $html, 'const setMenu =' ) && false === strpos( $html, '/assets/js/navigation.js' ) && false !== strpos( $html, '/assets/css/header-footer.css' ), 'Critical header runtime must precede main content, execute once and replace the late external copy.' );
 	file_put_contents( ABSPATH . $name . '.html', $html );
 }
 // All records below remain ONLY inside the disposable installation for browser checks.
