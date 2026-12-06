@@ -5,6 +5,8 @@
   "description": "Local frontend build tooling for the Ahrom Sanat WordPress theme",
   "scripts": {
     "build": "tailwindcss -i ./ahrom-sanat/assets/tailwind/input.css -o ./ahrom-sanat/assets/css/tailwind.css --minify",
+    "test:quality:assets": "node tests/quality-assets.cjs",
+    "test:quality": "node tests/quality-browser.cjs",
     "dev": "tailwindcss -i ./ahrom-sanat/assets/tailwind/input.css -o ./ahrom-sanat/assets/css/tailwind.css --watch"
   },
   "engines": {
