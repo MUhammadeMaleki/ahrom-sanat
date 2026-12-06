@@ -27,7 +27,7 @@ const urls = live ? ['/', '/?page_id=21', '/?p=1', '/?page_id=12'].map(p => 'htt
     await expect(page.locator('link[rel=preload][as=font]')).toHaveAttribute('crossorigin','');
     const invalidImages = await page.locator('img[src*="/uploads/"]').evaluateAll(images => images.filter(img => !Number(img.getAttribute('width')) || !Number(img.getAttribute('height')) || !img.hasAttribute('alt')).map(img => img.getAttribute('src')));
     assert.deepEqual(invalidImages,[], 'Native upload images need dimensions and alt attributes');
-    const check = {engine:name,url,widths:[],violations:[],incomplete:[]}; report.checks.push(check);
+    const check = {engine:name,url,widths:[],axeScanned:name === 'chromium',violations:[],incomplete:[]}; report.checks.push(check);
     for (const width of [1440,1024,768,390,320]) {
      await page.setViewportSize({width,height:1000});
      assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `${name} overflow ${url} ${width}`);
@@ -49,7 +49,7 @@ const urls = live ? ['/', '/?page_id=21', '/?p=1', '/?page_id=12'].map(p => 'htt
     await expect(page.locator('#header-navigation')).toBeVisible();
     await page.keyboard.press('Escape');
     await expect(menu).toBeFocused(); await expect(menu).toHaveAttribute('aria-expanded','false');
-    console.log(`${name}: ${url} — responsive/RTL/skip link; violations=${check.violations.length}`);
+    console.log(`${name}: ${url} — responsive/RTL/skip link/mobile menu; ${check.axeScanned ? 'axe violations='+check.violations.length : 'axe not run in this engine'}`);
    }
    assert.deepEqual(errors,[]);
   } finally { await browser.close(); }
