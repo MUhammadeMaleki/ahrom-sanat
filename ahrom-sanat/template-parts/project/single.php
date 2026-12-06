@@ -12,6 +12,7 @@ defined( 'ABSPATH' ) || exit;
 			if ( ahrom_sanat_article_has_body( $content ) ) : ?>
 				<div class="project-container project-native-content"><?php echo $content; // Native filtered editor content or password form. ?><?php wp_link_pages(); ?></div>
 			<?php endif; ?>
+			<?php get_template_part( 'template-parts/project/results' ); ?>
 		</article>
 	<?php endwhile; ?>
 </main>

@@ -56,6 +56,28 @@ function ahrom_sanat_project_narratives( $post_id = 0 ) {
 	return $items;
 }
 
+/** Optional comparison/results; formatted ACF Repeater rows, not its raw row count. */
+function ahrom_sanat_project_results_data( $post_id = 0 ) {
+	$post = get_post( $post_id ? absint( $post_id ) : get_the_ID() );
+	if ( ! $post || 'project' !== $post->post_type || post_password_required( $post ) ) { return array(); }
+	$data = array( 'before' => 0, 'after' => 0, 'outcomes' => array(), 'contact_url' => '' );
+	if ( function_exists( 'get_field' ) ) {
+		foreach ( array( 'before', 'after' ) as $key ) { $data[ $key ] = ahrom_sanat_project_image_id( get_field( 'project_' . $key . '_img', $post->ID ) ); }
+		$rows = get_field( 'project_outcomes', $post->ID );
+		foreach ( is_array( $rows ) ? $rows : array() as $row ) {
+			if ( ! is_array( $row ) ) { continue; }
+			$value = is_scalar( $row['value'] ?? null ) ? trim( wp_strip_all_tags( (string) $row['value'] ) ) : '';
+			$label = is_scalar( $row['label'] ?? null ) ? trim( wp_strip_all_tags( (string) $row['label'] ) ) : '';
+			if ( '' === $value || '' === $label ) { continue; }
+			$data['outcomes'][] = array( 'value' => $value, 'label' => $label );
+			if ( 3 === count( $data['outcomes'] ) ) { break; }
+		}
+	}
+	$url = ahrom_sanat_contact_url(); $contact = get_post( url_to_postid( $url ) );
+	if ( $contact && 'page' === $contact->post_type && 'publish' === $contact->post_status && '' === $contact->post_password ) { $data['contact_url'] = $url; }
+	return $data;
+}
+
 function ahrom_sanat_public_project( $post_id ) {
 	if ( ! is_int( $post_id ) && ! ( is_string( $post_id ) && ctype_digit( $post_id ) ) ) { return null; }
 	$post = (int) $post_id > 0 ? get_post( (int) $post_id ) : null;

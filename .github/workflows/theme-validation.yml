@@ -74,6 +74,7 @@ jobs:
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-components.php"
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-project-intro.php"
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-project-narrative.php"
+          wp eval-file "$GITHUB_WORKSPACE/tests/wp-project-results.php"
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-article-header.php"
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-article-body.php"
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-article-closing.php"
@@ -90,6 +91,7 @@ jobs:
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-home-fields.php"
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-project-intro.php"
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-project-narrative.php"
+          wp eval-file "$GITHUB_WORKSPACE/tests/wp-project-results.php"
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-article-closing.php"
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-article-body.php"
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-article-header.php"
@@ -137,6 +139,8 @@ jobs:
           cp "$RUNNER_TEMP/wp-test/project-intro-route-ci.json" test-results/
           cp "$RUNNER_TEMP/wp-test/"project-narrative*-ci.html test-results/
           cp "$RUNNER_TEMP/wp-test/project-narrative-route-ci.json" test-results/
+          cp "$RUNNER_TEMP/wp-test/"project-results*-ci.html test-results/
+          cp "$RUNNER_TEMP/wp-test/project-results-route-ci.json" test-results/
           cp "$RUNNER_TEMP/wp-test/"closing*-ci.html test-results/
           cp "$RUNNER_TEMP/wp-test/"journal*-ci.html test-results/
           cp "$RUNNER_TEMP/wp-test/"article*-ci.html test-results/
@@ -156,6 +160,7 @@ jobs:
           node tests/article-closing-browser.cjs
           node tests/project-intro-browser.cjs
           node tests/project-narrative-browser.cjs
+          node tests/project-results-browser.cjs
       - name: Save header browser screenshots
         if: always()
         uses: actions/upload-artifact@v4
@@ -171,6 +176,7 @@ jobs:
             test-results/projects-*
             test-results/project-intro-*
             test-results/project-narrative-*
+            test-results/project-results-*
             test-results/closing-*
             test-results/journal-*
             test-results/article-*

@@ -1,4 +1,4 @@
-/* Progressive project gallery and informational reading timeline. */
+/* Progressive project gallery, informational timeline and native comparison range. */
 (() => {
   document.querySelectorAll('[data-project-gallery]').forEach(gallery => {
     const links = [...gallery.querySelectorAll('[data-gallery-target]')];
@@ -79,5 +79,47 @@
     if ('ResizeObserver' in window) { const observer = new ResizeObserver(schedule); [zone, aside, header].filter(Boolean).forEach(el => observer.observe(el)); }
     if (document.fonts) document.fonts.ready.then(schedule);
     update();
+  });
+  document.querySelectorAll('[data-project-comparison]').forEach(comparison => {
+    const stage = comparison.querySelector('.ba-stage'), range = comparison.querySelector('.ba-range');
+    const line = comparison.querySelector('.ba-split-line'), status = comparison.querySelector('.ba-status'), retry = comparison.querySelector('.ba-retry');
+    const figures = [...comparison.querySelectorAll('.ba-figure')];
+    if (!stage || !range || !line || !status || !retry || figures.length !== 2) return;
+    const number = new Intl.NumberFormat('fa-IR', {useGrouping:false});
+    let revision = 0;
+    const split = () => {
+      const value = Math.max(0, Math.min(100, Number(range.value)));
+      stage.style.setProperty('--ba-split', `${value}%`);
+      range.setAttribute('aria-valuetext', `${number.format(value)}٪ تصویر قبل، ${number.format(100 - value)}٪ تصویر بعد`);
+    };
+    range.addEventListener('input', split);
+    const degrade = () => {
+      stage.classList.remove('is-enhanced'); range.hidden = true; line.hidden = true;
+      figures.forEach(figure => { const image = figure.querySelector('img'); figure.classList.toggle('is-unavailable', image.complete && !image.naturalWidth); });
+      status.classList.remove('sr-only'); status.textContent = 'بارگذاری تصاویر مقایسه کامل نشد. از پیوند فایل تصاویر یا تلاش دوباره استفاده کنید.';
+      retry.hidden = false;
+    };
+    const watch = image => image.addEventListener('error', degrade);
+    figures.forEach(figure => watch(figure.querySelector('img')));
+    const prepare = async () => {
+      const request = ++revision;
+      retry.disabled = true; comparison.setAttribute('aria-busy', 'true');
+      const loaded = await Promise.allSettled(figures.map(async figure => {
+        let image = figure.querySelector('img');
+        if (image.complete && !image.naturalWidth) { const clone = image.cloneNode(true); image.replaceWith(clone); image = clone; watch(image); }
+        image.loading = 'eager';
+        if (image.decode) await image.decode();
+        else if (!image.complete) await new Promise((resolve,reject) => {image.addEventListener('load',resolve,{once:true});image.addEventListener('error',reject,{once:true});});
+        if (!image.naturalWidth) throw new Error('Comparison image unavailable');
+      }));
+      if (request !== revision) return;
+      retry.disabled = false; comparison.removeAttribute('aria-busy');
+      if (loaded.some(result => result.status === 'rejected')) { degrade(); return; }
+      figures.forEach(figure => figure.classList.remove('is-unavailable'));
+      stage.classList.add('is-enhanced'); range.hidden = false; line.hidden = false; retry.hidden = true;
+      status.textContent = ''; status.classList.add('sr-only'); split();
+    };
+    retry.addEventListener('click', prepare);
+    prepare();
   });
 })();
