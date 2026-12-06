@@ -15,7 +15,7 @@ const assert = require('node:assert/strict');
     for (const [fraction,index] of [[.1,0],[.35,1],[.6,2],[.88,3],[.1,0]]) {
       await at(fraction); await expect(steps.nth(index)).toHaveClass(/is-current/); await expect(page.locator('.decor-step.is-current')).toHaveCount(1); await expect(page.locator('.decor-step.is-passed')).toHaveCount(index+1);
       await expect(page.locator('.io-rich-box').nth(fraction>=.48?1:0)).toHaveClass(/is-in-view/);
-      const progress=await page.locator('.decor-tl-track').evaluate(el=>Number(el.style.getPropertyValue('--timeline-progress')));assert.ok(Math.abs(progress-fraction*.9)<.02,'Reading fill tracks scroll');
+      await expect.poll(async()=>Math.abs(await page.locator('.decor-tl-track').evaluate(el=>Number(el.style.getPropertyValue('--timeline-progress')))-fraction*.9),{message:'Reading fill tracks scroll'}).toBeLessThan(.02);
     }
     await at(.4); const sticky=await aside.boundingBox(); assert.ok(Math.abs(sticky.y-104)<2,`Sticky reference top: ${sticky.y}`);
     // Native keyboard scrolling updates reading state and never steals focus.
