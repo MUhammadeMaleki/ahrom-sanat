@@ -35,7 +35,10 @@ const assert = require('node:assert/strict');
     assert.ok(state.duration > 0 && state.ready >= 2 && !state.error, `Playback ${selector}`);
   }
   const fileURL = await page.locator('.media-file-box a').getAttribute('href'); const fileResponse = await page.request.get(fileURL); assert.equal(fileResponse.status(), 200); assert.equal(await fileResponse.text(), 'CI article attachment only.\n');
-  await page.locator('.article-prose a').focus(); await expect(page.locator('.article-prose a')).toBeFocused(); await page.keyboard.press('Tab'); await expect(page.locator('.media-file-box a')).toBeFocused();
+  await page.locator('.article-prose a').focus(); await expect(page.locator('.article-prose a')).toBeFocused();
+  // Chromium also tabs through scrollable code/table containers for keyboard access.
+  for (let step = 0; step < 8 && !(await page.locator('.media-file-box a').evaluate(el => el === document.activeElement)); step++) await page.keyboard.press('Tab');
+  await expect(page.locator('.media-file-box a')).toBeFocused();
   for (const selector of ['.mf-info strong', '.media-file-box a > span:first-child', '.mv-head > span', '.ma-top > strong', '.article-prose h2', '.article-prose figcaption']) await page.locator(selector).first().evaluate(el => el.textContent = 'LONGUNBROKENCONTENT'.repeat(30));
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Long prose/media labels overflow');
   await page.goto(url('empty')); await expect(page.locator('.post-body-section, .fullwidth-article-card, .article-prose, .intro-media-stack, .media-file-box')).toHaveCount(0);
