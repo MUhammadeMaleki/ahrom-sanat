@@ -15,7 +15,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs');
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),`Service overflow ${width}`);
    if([1440,390].includes(width))await page.screenshot({path:`test-results/service-template-${width}.png`,fullPage:true});
   }
-  await page.locator('.service-hero .as-button').focus();await expect(page.locator('.service-hero .as-button')).toHaveCSS('outline-style','solid');await page.keyboard.press('Tab');assert(await page.locator('.prj-link-bar').first().evaluate(el=>document.activeElement===el));
+  await page.locator('.service-hero .as-button').focus();await expect(page.locator('.service-hero .as-button')).toBeFocused();await expect(page.locator('.service-hero .as-button')).not.toHaveCSS('box-shadow','none');await page.keyboard.press('Tab');assert(await page.locator('.prj-link-bar').first().evaluate(el=>document.activeElement===el));
   for(const selector of['h1','.service-intro','.service-section h2','.prj-content h3'])await page.locator(selector).first().evaluate(el=>el.textContent='LONGUNBROKENCONTENT'.repeat(35));assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
   for(const state of['empty','pending','no-acf']){await page.goto(url(state));await expect(page.locator('.service-pending')).toHaveCount(1);await expect(page.locator('.service-hero-media,.service-projects,.service-section')).toHaveCount(0);if(state!=='empty')await expect(page.locator('.service-native-body')).toContainText('NATIVE-SERVICE-CONTENT');}
   await page.goto(url('locked'));await expect(page.locator('.post-password-form')).toHaveCount(1);await expect(page.locator('.service-section,.service-pending,.service-hero-media,.service-projects')).toHaveCount(0);
