@@ -29,7 +29,7 @@ function ahrom_sanat_filter_footer_menu( $items, $args ) {
 	if ( 'footer' !== ( $args->theme_location ?? '' ) ) {
 		return $items;
 	}
-	$items = ahrom_sanat_filter_header_menu( $items, (object) array( 'theme_location' => 'primary' ) );
+	$items = ahrom_sanat_filter_header_menu( $items, (object) array( 'theme_location' => 'primary', 'preserve_contact' => true ) );
 	return array_values( array_filter( $items, static function ( $item ) {
 		if ( 'post_type_archive' === $item->type && 'project' === $item->object ) {
 			return false;

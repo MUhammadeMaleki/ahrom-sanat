@@ -47,7 +47,7 @@ function ahrom_sanat_filter_header_menu( $items, $args ) {
 	foreach ( $items as $item ) {
 		// Keep the dedicated header CTA; omit its duplicate from primary navigation only.
 		$contact_item = ( 'post_type' === $item->type && 'page' === $item->object && ( 'page-contact.php' === get_page_template_slug( $item->object_id ) || 'contact' === get_post_field( 'post_name', $item->object_id ) ) ) || untrailingslashit( $item->url ) === $contact_url;
-		if ( $contact_item ) { $removed[ $item->ID ] = true; }
+		if ( $contact_item && empty( $args->preserve_contact ) ) { $removed[ $item->ID ] = true; }
 		$id = 'post_type' === $item->type && 'service' === $item->object ? (int) $item->object_id : 0;
 		if ( ! $id && 'custom' === $item->type ) {
 			$id = ahrom_sanat_service_id_from_url( $item->url );

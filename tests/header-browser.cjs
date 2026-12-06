@@ -1,11 +1,13 @@
 const { chromium, expect } = require('@playwright/test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
+const AxeBuilder = require('@axe-core/playwright').default;
 (async () => {
   fs.mkdirSync('test-results', { recursive: true });
   const browser = await chromium.launch({ executablePath: process.env.HEADER_BROWSER_EXECUTABLE || undefined });
   const errors = [];
-  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  const page = await context.newPage();
   page.on('pageerror', error => errors.push(error.message));
   page.on('requestfailed', request => console.log('Header asset request failed:', request.url(), request.failure()?.errorText));
   page.on('response', response => { if (response.status() >= 400) console.log('Header HTTP error:', response.status(), response.url()); });
@@ -74,6 +76,10 @@ const fs = require('node:fs');
       await expect(page.locator('.sub-menu').first()).toBeVisible();
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `Open menu overflow at ${width}`);
       if (width === 390) await page.screenshot({ path: `test-results/header-${fixture}-mobile-open.png` });
+      if (width === 390) {
+        const scan = await new AxeBuilder({page}).include('.header-drawer').withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();
+        assert.deepEqual(scan.violations, [], 'Open drawer accessibility violations');
+      }
       await button.press('Escape');
       await expect(button).toBeFocused();
       await expect(button).toHaveAttribute('aria-expanded', 'false');
