@@ -15,6 +15,7 @@ const assert = require('node:assert/strict');
   await page.locator('.article-prose img').evaluateAll(els => Promise.all(els.map(async el => { el.loading = 'eager'; await el.decode(); })));
   await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
   await expect(page.locator('.article-prose .is-style-tech-callout')).toHaveCSS('border-inline-start-width', '4px');
+  await expect(page.locator('.is-style-tech-callout > p:first-child > strong')).toHaveCSS('color', 'rgb(0, 88, 98)');
   await expect(page.locator('.article-prose h2').first()).toHaveCSS('font-size', '21px');
   await expect(page.locator('.article-prose ul')).toHaveCSS('list-style-type', 'disc'); await expect(page.locator('.article-prose ol')).toHaveCSS('list-style-type', 'decimal');
   await expect(page.locator('.article-prose')).toContainText('SHORTCODE-RENDERED');
