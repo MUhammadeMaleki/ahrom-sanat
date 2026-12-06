@@ -23,10 +23,11 @@
 :is(.article-prose, .editor-styles-wrapper) :is(figcaption,.wp-caption-text) { margin: 0; padding: 10px 8px 4px; font-size: 13px; font-weight: 700; line-height: 1.8; color: var(--muted, #566b77); text-align: start; }
 :is(.article-prose, .editor-styles-wrapper) :is(.tech-callout,.is-style-tech-callout,blockquote) { margin-block: 26px; margin-inline: 0; background: linear-gradient(90deg,rgb(0 122 135 / .08),var(--bg, #eef2f3)); border-inline-start: 4px solid var(--accent, #007a87); padding: 18px 22px; }
 :is(.article-prose, .editor-styles-wrapper) :is(.tech-callout,.is-style-tech-callout) > strong,
-:is(.article-prose, .editor-styles-wrapper) :is(.tech-callout,.is-style-tech-callout) > p:first-child > strong { display: block; font-size: 14px; font-weight: 900; color: var(--accent-dark, #005862); margin-bottom: 4px; }
-:is(.article-prose, .editor-styles-wrapper) :is(.tech-callout,.is-style-tech-callout) > p:first-child:has(> strong:only-child) { margin-bottom: 4px; }
+:is(.article-prose, .editor-styles-wrapper) :is(.tech-callout,.is-style-tech-callout) p:first-child > strong:only-child { display: block; font-size: 14px; font-weight: 900; color: var(--accent-dark, #005862); margin-bottom: 4px; }
+:is(.article-prose, .editor-styles-wrapper) :is(.tech-callout,.is-style-tech-callout) p:first-child:has(> strong:only-child) { margin-bottom: 4px; }
 :is(.article-prose, .editor-styles-wrapper) :is(.tech-callout,.is-style-tech-callout,blockquote) p { font-size: 14.5px; line-height: 1.95; }
 :is(.article-prose, .editor-styles-wrapper) :is(.tech-callout,.is-style-tech-callout,blockquote) > :last-child { margin-bottom: 0; }
+:is(.article-prose, .editor-styles-wrapper) .is-style-tech-callout .wp-block-group__inner-container > :last-child { margin-bottom: 0; }
 :is(.article-prose, .editor-styles-wrapper) cite { font-size: 13px; color: var(--muted, #566b77); }
 :is(.article-prose, .editor-styles-wrapper) :is(pre,.wp-block-table) { overflow-x: auto; max-width: 100%; margin-block: 24px; }
 :is(.article-prose, .editor-styles-wrapper) pre { direction: ltr; text-align: left; padding: 18px; background: var(--bg, #eef2f3); font-family: var(--mono, monospace); font-size: 13px; white-space: pre; }
