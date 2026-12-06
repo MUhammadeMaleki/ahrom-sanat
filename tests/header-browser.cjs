@@ -10,6 +10,8 @@ const fs = require('node:fs');
   page.on('requestfailed', request => console.log('Header asset request failed:', request.url(), request.failure()?.errorText));
   page.on('response', response => { if (response.status() >= 400) console.log('Header HTTP error:', response.status(), response.url()); });
   const root = 'http://127.0.0.1:8080';
+  // Delaying the old footer request must not expose then collapse the mobile menu.
+  await page.route('**/assets/js/navigation.js*', route => route.abort());
   for (const fixture of ['fallback', 'assigned']) {
     await page.goto(`${root}/header-${fixture}-ci.html`);
     await page.evaluate(() => document.fonts.ready);
@@ -18,6 +20,8 @@ const fs = require('node:fs');
     const header = page.locator('.site-header');
     const nav = page.locator('#header-navigation');
     await expect(header).toHaveClass(/is-enhanced/);
+    await expect(page.locator('#ahrom-sanat-navigation-inline')).toHaveCount(1);
+    await expect(page.locator('script[src*="/navigation.js"]')).toHaveCount(0);
     await expect(nav).toBeVisible();
     await expect(page.locator('.header-menu-toggle')).toBeHidden();
     await expect(page.locator('.header-links > li')).toHaveCount(4);

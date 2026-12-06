@@ -79,3 +79,16 @@ function ahrom_sanat_preload_font() {
 	}
 }
 add_action( 'wp_head', 'ahrom_sanat_preload_font', 1 );
+
+/** Initialize the small critical header before painting the rest of the page.
+ * Keeping its native HTML visible when JS is disabled preserves the no-JS menu.
+ * The queued external copy remains a fallback if the trusted local file cannot be read.
+ */
+function ahrom_sanat_print_navigation() {
+	$file = get_theme_file_path( '/assets/js/navigation.js' );
+	if ( ! is_readable( $file ) ) { return; }
+	$script = file_get_contents( $file );
+	if ( false === $script ) { return; }
+	wp_print_inline_script_tag( $script, array( 'id' => 'ahrom-sanat-navigation-inline' ) );
+	wp_dequeue_script( 'ahrom-sanat-navigation' );
+}
