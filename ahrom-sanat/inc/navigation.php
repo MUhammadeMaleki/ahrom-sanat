@@ -43,7 +43,11 @@ function ahrom_sanat_filter_header_menu( $items, $args ) {
 		return $items;
 	}
 	$removed = array();
+	$contact_url = untrailingslashit( ahrom_sanat_contact_url() );
 	foreach ( $items as $item ) {
+		// Keep the dedicated header CTA; omit its duplicate from primary navigation only.
+		$contact_item = ( 'post_type' === $item->type && 'page' === $item->object && ( 'page-contact.php' === get_page_template_slug( $item->object_id ) || 'contact' === get_post_field( 'post_name', $item->object_id ) ) ) || untrailingslashit( $item->url ) === $contact_url;
+		if ( $contact_item ) { $removed[ $item->ID ] = true; }
 		$id = 'post_type' === $item->type && 'service' === $item->object ? (int) $item->object_id : 0;
 		if ( ! $id && 'custom' === $item->type ) {
 			$id = ahrom_sanat_service_id_from_url( $item->url );
@@ -86,7 +90,7 @@ function ahrom_sanat_submenu_button( $id, $title ) {
 	return '<button class="submenu-toggle" type="button" aria-expanded="false" aria-controls="' . esc_attr( $id ) . '" aria-label="' . esc_attr( sprintf( __( 'زیرمنوی %s', 'ahrom-sanat' ), $title ) ) . '"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m4 6 4 4 4-4"/></svg></button>';
 }
 
-/** No database writes: the approved four-item navigation until a menu is assigned. */
+/** No database writes: three navigation items; contact remains the separate CTA. */
 function ahrom_sanat_header_fallback( $args = array() ) {
 	$services = get_posts( array( 'post_type' => 'service', 'post_status' => 'publish', 'posts_per_page' => -1, 'orderby' => array( 'menu_order' => 'ASC', 'title' => 'ASC' ), 'meta_key' => 'service_content_ready', 'meta_value' => '1' ) );
 	$services = array_filter( $services, static function ( $post ) { return ahrom_sanat_is_service_ready( $post->ID ); } );
@@ -94,7 +98,6 @@ function ahrom_sanat_header_fallback( $args = array() ) {
 		array( __( 'صفحه اصلی', 'ahrom-sanat' ), home_url( '/' ), is_front_page() ),
 		array( __( 'خدمات', 'ahrom-sanat' ), home_url( '/#services' ), is_singular( 'service' ) ),
 		array( __( 'یادداشت', 'ahrom-sanat' ), ahrom_sanat_notes_url(), ( is_home() && ! is_front_page() ) || is_singular( 'post' ) || is_category() || is_tag() ),
-		array( __( 'تماس با ما', 'ahrom-sanat' ), ahrom_sanat_contact_url(), is_page( 'contact' ) || is_page_template( 'page-contact.php' ) ),
 	);
 	echo '<ul id="header-menu" class="header-links">';
 	foreach ( $items as $index => $item ) {

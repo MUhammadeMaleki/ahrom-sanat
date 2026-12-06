@@ -1,10 +1,15 @@
-name: Validate and upload theme skeleton
+name: Validate, package and deploy theme
 
 on:
   workflow_dispatch:
+    inputs:
+      deploy:
+        description: Upload the validated theme to the configured FTP target
+        type: boolean
+        default: true
   push:
     branches: [main]
-    paths: [.github/workflows/theme-validation.yml]
+    paths: ['.github/workflows/theme-validation.yml', 'ahrom-sanat/**', 'tests/**', 'scripts/**', 'package.json', 'package-lock.json', '.nvmrc']
 
 permissions:
   contents: read
@@ -16,7 +21,7 @@ concurrency:
 jobs:
   validate-and-upload:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     services:
       mysql:
         image: mysql:8.0
@@ -213,42 +218,23 @@ jobs:
             test-results/article-*
             test-results/quality-*
           if-no-files-found: ignore
+      - name: Package and verify release
+        run: |
+          npm run release:package
+          npm run test:release
+          python tests/deploy-ftp-test.py
+      - name: Save installable theme release
+        uses: actions/upload-artifact@v4
+        with:
+          name: ahrom-sanat-release
+          path: dist/ahrom-sanat-1.0.0.*
+          if-no-files-found: error
       - name: Upload only theme files over FTP
+        if: github.event_name == 'push' || inputs.deploy
         env:
           FTP_SERVER: ${{ secrets.FTP_SERVER }}
           FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
           FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
           FTP_PORT: ${{ secrets.FTP_PORT }}
           FTP_SERVER_DIR: ${{ secrets.FTP_SERVER_DIR }}
-        shell: python
-        run: |
-          import ftplib
-          import os
-          from pathlib import Path
-          for key in ('FTP_SERVER', 'FTP_USERNAME', 'FTP_PASSWORD', 'FTP_PORT', 'FTP_SERVER_DIR'):
-              if not os.environ.get(key):
-                  raise SystemExit(f'Missing secret: {key}')
-          ftp = ftplib.FTP()
-          ftp.connect(os.environ['FTP_SERVER'], int(os.environ['FTP_PORT']), timeout=30)
-          ftp.login(os.environ['FTP_USERNAME'], os.environ['FTP_PASSWORD'])
-          ftp.cwd(os.environ['FTP_SERVER_DIR'])
-          remote_root = ftp.pwd()
-          count = 0
-          for path in sorted(Path('ahrom-sanat').rglob('*')):
-              if not path.is_file() or path.name in ('.gitkeep', 'README.md'):
-                  continue
-              relative = path.relative_to('ahrom-sanat')
-              if relative.parts[:2] == ('assets', 'tailwind'):
-                  continue
-              ftp.cwd(remote_root)
-              for directory in relative.parts[:-1]:
-                  try:
-                      ftp.cwd(directory)
-                  except ftplib.error_perm:
-                      ftp.mkd(directory)
-                      ftp.cwd(directory)
-              with path.open('rb') as stream:
-                  ftp.storbinary('STOR ' + relative.name, stream)
-              count += 1
-          ftp.quit()
-          print(f'Uploaded {count} theme files. No remote files deleted. Site theme activation was not changed.')
+        run: python scripts/deploy-ftp.py

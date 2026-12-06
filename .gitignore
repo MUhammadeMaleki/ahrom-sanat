@@ -20,6 +20,7 @@ uploads/
 tmp/
 .tmp/
 test-results/
+dist/
 
 # IDE and OS metadata
 .idea/

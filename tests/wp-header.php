@@ -42,7 +42,7 @@ ahrom_header_assert( false !== strpos( $fallback, 'ماشین‌کاری تأی�
 $dom = new DOMDocument();
 @$dom->loadHTML( '<?xml encoding="utf-8" ?>' . $fallback );
 $xpath = new DOMXPath( $dom );
-ahrom_header_assert( 4 === $xpath->query( '//ul[@id="header-menu"]/li' )->length, 'Fallback must have four root items.' );
+ahrom_header_assert( 3 === $xpath->query( '//ul[@id="header-menu"]/li' )->length, 'Fallback must have three root items; contact remains the separate CTA.' );
 ahrom_header_assert( 1 === $xpath->query( '//nav[@aria-label]' )->length && 1 === $xpath->query( '//a[@href="#main-content"]' )->length, 'Header landmarks/skip link missing.' );
 // Persian direction for visual QA, without modifying production language behavior.
 add_filter( 'language_attributes', static function () { return 'lang="fa-IR" dir="rtl"'; } );
@@ -60,6 +60,7 @@ wp_update_nav_menu_item( $menu, 0, array( 'menu-item-title' => 'یادداشت',
 wp_update_nav_menu_item( $menu, 0, array( 'menu-item-title' => 'تماس با ما', 'menu-item-url' => get_permalink( $contact ), 'menu-item-status' => 'publish' ) );
 set_theme_mod( 'nav_menu_locations', array( 'primary' => $menu ) );
 $assigned = ahrom_header_capture();
+ahrom_header_assert( 0 === substr_count( substr( $assigned, strpos( $assigned, '<nav ' ), strpos( $assigned, '</nav>' ) - strpos( $assigned, '<nav ' ) ), 'تماس با ما' ) && 1 === substr_count( $assigned, 'header-cta' ), 'Contact must be absent from primary navigation but retain its header CTA.' );
 ahrom_header_assert( false !== strpos( $assigned, 'ماشین‌کاری تأییدشده' ) && false === strpos( $assigned, 'خدمت تأییدنشده' ) && false === strpos( $assigned, 'رابط ناقص' ) && false === strpos( $assigned, 'زیرشاخه پنهان' ), 'Assigned menu service guard failed: ' . wp_json_encode( array( 'ready_present' => false !== strpos( $assigned, 'ماشین‌کاری تأییدشده' ), 'blocked_present' => false !== strpos( $assigned, 'خدمت تأییدنشده' ), 'custom_present' => false !== strpos( $assigned, 'رابط ناقص' ), 'descendant_present' => false !== strpos( $assigned, 'زیرشاخه پنهان' ), 'resolved_blocked' => url_to_postid( get_permalink( $blocked ) ), 'blocked_id' => $blocked ) ) );
 ahrom_header_assert( false !== strpos( $assigned, 'aria-controls="header-submenu-' . $parent . '"' ) && false !== strpos( $assigned, 'id="header-submenu-' . $parent . '"' ), 'Disclosure IDs do not match.' );
 ahrom_header_fixture( 'header-assigned-ci' );

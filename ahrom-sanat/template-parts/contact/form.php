@@ -4,7 +4,7 @@ defined( 'ABSPATH' ) || exit;
 $page_id = get_the_ID();
 if ( ! ahrom_sanat_inquiry_page( $page_id ) ) { return; }
 $group = function_exists( 'get_field' ) ? get_field( 'contact_form', $page_id ) : array(); $group = is_array( $group ) ? $group : array();
-$copy = array(); foreach ( array( 'eyebrow', 'title', 'description', 'panel_title', 'panel_description', 'submit_label' ) as $key ) { $copy[$key] = trim( wp_strip_all_tags( ahrom_sanat_component_text( $group[$key] ?? '' ) ) ); }
+$copy = array(); foreach ( array( 'eyebrow', 'title', 'description', 'panel_eyebrow', 'panel_title', 'panel_description', 'submit_label' ) as $key ) { $copy[$key] = trim( wp_strip_all_tags( ahrom_sanat_component_text( $group[$key] ?? '' ) ) ); }
 $copy['title'] = $copy['title'] ?: __( 'فرم ارسال درخواست و پیام', 'ahrom-sanat' ); $copy['description'] = $copy['description'] ?: __( 'مشخصات خود و شرح درخواست را وارد کنید.', 'ahrom-sanat' ); $copy['submit_label'] = $copy['submit_label'] ?: __( 'ارسال درخواست', 'ahrom-sanat' );
 $image = ahrom_sanat_contact_image_id( $group['image'] ?? 0 ); $ready = (bool) ahrom_sanat_inquiry_recipient(); $visitor = ahrom_sanat_inquiry_visitor();
 $flash = ahrom_sanat_inquiry_flash(); $values = $flash['values'] ?? array(); $result = $flash['result'] ?? array(); $errors = $result['errors'] ?? array();
@@ -16,12 +16,12 @@ $action = add_query_arg( array( 'action' => 'ahrom_inquiry_submit', 'page_id' =>
 		<?php if ( $image ) : ?>
 			<div class="studio-visual-pane">
 				<?php echo wp_get_attachment_image( $image, 'ahrom-feature', false, array( 'alt' => '', 'aria-hidden' => 'true', 'loading' => 'lazy', 'decoding' => 'async', 'sizes' => '(max-width: 700px) calc(100vw - 40px), (max-width: 1024px) calc(100vw - 64px), 540px' ) ); ?>
-				<?php if ( $copy['eyebrow'] ) : ?><span class="studio-top-tag"><?php echo esc_html( $copy['eyebrow'] ); ?></span><?php endif; ?>
+				<?php if ( $copy['panel_eyebrow'] || $copy['eyebrow'] ) : ?><span class="studio-top-tag"><?php echo esc_html( $copy['panel_eyebrow'] ?: $copy['eyebrow'] ); ?></span><?php endif; ?>
 				<?php if ( $copy['panel_title'] || $copy['panel_description'] ) : ?><div class="studio-bottom-quote"><?php if ( $copy['panel_title'] ) : ?><p class="studio-panel-title"><?php echo esc_html( $copy['panel_title'] ); ?></p><?php endif; ?><?php if ( $copy['panel_description'] ) : ?><p><?php echo esc_html( $copy['panel_description'] ); ?></p><?php endif; ?></div><?php endif; ?>
 			</div>
 		<?php endif; ?>
 		<div class="studio-form-pane">
-			<?php if ( ! $image && $copy['eyebrow'] ) : ?><p class="contact-form-kicker"><?php echo esc_html( $copy['eyebrow'] ); ?></p><?php endif; ?>
+			<?php if ( $copy['eyebrow'] ) : ?><p class="contact-form-kicker"><?php echo esc_html( $copy['eyebrow'] ); ?></p><?php endif; ?>
 			<h2 id="contact-inquiry-title"><?php echo esc_html( $copy['title'] ); ?></h2><p class="form-lead"><?php echo esc_html( $copy['description'] ); ?></p>
 			<?php if ( ! $ready ) : ?><p class="inquiry-unavailable" role="status"><?php esc_html_e( 'دریافت درخواست از طریق فرم فعلاً فعال نیست. از شماره‌های تماس بالا استفاده کنید.', 'ahrom-sanat' ); ?></p><?php endif; ?>
 			<form method="post" action="<?php echo esc_url( $action ); ?>" enctype="multipart/form-data" data-inquiry-form data-endpoint="<?php echo esc_url( rest_url( 'ahrom-sanat/v1/inquiries' ) ); ?>" data-token-endpoint="<?php echo esc_url( rest_url( 'ahrom-sanat/v1/inquiry-token' ) ); ?>" data-file-limit="<?php echo (int) ahrom_sanat_inquiry_limit(); ?>">

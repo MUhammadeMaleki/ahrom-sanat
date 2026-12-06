@@ -107,6 +107,9 @@ textarea.form-control { min-height: 125px; resize: vertical; }
 .contact-page .logo-tile { background: var(--surface); border: 1px solid var(--line); min-height: 114px; padding: 20px 22px; display: flex; align-items: center; gap: 14px; min-width: 0; clip-path: polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,0 100%); transition: border-color .25s,transform .25s; }
 .contact-page .logo-tile:hover { border-color: var(--accent); transform: translateY(-3px); }
 .contact-page .logo-tile img { width: 44px; height: 44px; object-fit: contain; flex-shrink: 0; }
+.contact-page .partner-mark { width: 44px; height: 44px; flex-shrink: 0; color: var(--ink-soft); stroke: currentColor; stroke-width: 3; }
+.contact-page .logo-tile:nth-child(2n) .partner-mark { transform: rotate(30deg); }
+.contact-page .logo-tile:nth-child(3n) .partner-mark circle { fill: currentColor; }
 .contact-page .partner-name-box { min-width: 0; display: flex; flex-direction: column; gap: 2px; overflow-wrap: anywhere; }
 .contact-page .partner-name-box strong { font-size: 14.5px; font-weight: 900; line-height: 1.35; }
 .contact-page .partner-name-box span { font-family: var(--mono); font-size: 10px; font-weight: 700; color: var(--muted); letter-spacing: .04em; text-align: start; }
@@ -119,6 +122,10 @@ textarea.form-control { min-height: 125px; resize: vertical; }
 .contact-page .location-description { margin-bottom: 14px; white-space: pre-line; color: var(--ink-soft); }
 .contact-page .map-canvas { position: relative; width: 100%; min-height: 290px; flex: 1; background: var(--ink); overflow: hidden; display: grid; place-items: center; padding: 20px; }
 .contact-page .map-pin-card { background: var(--ink); color: #fff; padding: 18px 24px; border-inline-start: 4px solid var(--accent); max-width: 390px; clip-path: polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,0 100%); }
+.contact-page .map-bg-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .45; }
+.contact-page .is-location-visual .map-pin-card { position: relative; z-index: 1; box-shadow: 0 16px 34px rgb(14 23 29 / .35); }
+.contact-page .is-location-visual .map-pin-card p { margin-bottom: 0; }
+.contact-page .location-visual-note { font-size: 11px; color: var(--muted); margin-top: 10px; }
 .contact-page .map-pin-card strong { display: block; font-size: 15px; font-weight: 900; margin-bottom: 4px; }
 .contact-page .map-pin-card p { color: #cbd5e1; font-size: 13px; line-height: 1.75; margin-bottom: 14px; }
 .contact-page .map-canvas iframe { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 290px; border: 0; }

@@ -51,6 +51,14 @@
                     "library": "all"
                 },
                 {
+                    "key": "field_ahrom_contact_hero_hours_note",
+                    "label": "متن هماهنگی در نبود ساعات قطعی",
+                    "name": "hours_note",
+                    "type": "text",
+                    "required": 0,
+                    "instructions": "فقط زمانی استفاده می‌شود که ساعات پاسخگویی در تنظیمات عمومی خالی باشد؛ مانند «برای هماهنگی تماس بگیرید»."
+                },
+                {
                     "key": "field_ahrom_contact_hero_collage_1",
                     "label": "تصویر کلاژ اول",
                     "name": "collage_1",
@@ -151,6 +159,13 @@
                     "key": "field_ahrom_contact_form_panel_title",
                     "label": "عنوان روی تصویر",
                     "name": "panel_title",
+                    "type": "text",
+                    "required": 0
+                },
+                {
+                    "key": "field_ahrom_contact_form_panel_eyebrow",
+                    "label": "برچسب روی تصویر فرم",
+                    "name": "panel_eyebrow",
                     "type": "text",
                     "required": 0
                 },
@@ -285,6 +300,17 @@
                     "return_format": "array"
                 },
                 {
+                    "key": "field_ahrom_contact_location_map_image",
+                    "label": "تصویر نمایشی پشت نشانی",
+                    "name": "map_image",
+                    "type": "image",
+                    "required": 0,
+                    "return_format": "id",
+                    "preview_size": "medium",
+                    "library": "all",
+                    "instructions": "اختیاری؛ مانند تصویر پس‌زمینه مرجع. جایگزین نقشه یا مختصات تأییدشده نیست و فقط وقتی لینک Embed خالی باشد نمایش داده می‌شود."
+                },
+                {
                     "key": "field_ahrom_contact_location_workshop_1",
                     "label": "تصویر کارگاهی اول",
                     "name": "workshop_1",
@@ -416,5 +442,5 @@
     "active": true,
     "description": "مدل صفحه تماس؛ Repeater همکاران و FAQ نیازمند ACF Pro است. اطلاعات تماس از تنظیمات عمومی خوانده می‌شود.",
     "show_in_rest": 1,
-    "modified": 1796486404
+    "modified": 1796572804
 }

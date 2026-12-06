@@ -1,10 +1,10 @@
 /*
 Theme Name: Ahrom Sanat
 Description: قالب اختصاصی فارسی اهرم صنعت برای معرفی خدمات، پروژه‌ها و یادداشت‌های فنی.
-Version: 0.1.0
+Version: 1.0.0
 Requires at least: 6.0
 Requires PHP: 7.4
 Text Domain: ahrom-sanat
 */
 
-/* Design tokens and compiled styles will be added in subsequent tasks. */
+/* Compiled/local assets are loaded conditionally from inc/assets.php. */

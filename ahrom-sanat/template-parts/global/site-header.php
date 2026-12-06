@@ -22,3 +22,11 @@ defined( 'ABSPATH' ) || exit;
 		<?php get_template_part( 'template-parts/global/button', null, array( 'label' => __( 'تماس با ما', 'ahrom-sanat' ), 'url' => ahrom_sanat_contact_url(), 'size' => 'compact', 'class' => 'header-cta', 'arrow' => true ) ); ?>
 	</div>
 </header>
+<dialog class="header-drawer" id="header-drawer" aria-labelledby="header-drawer-title" aria-modal="true">
+	<div class="header-drawer-top">
+		<div><span class="header-drawer-coordinate" lang="en" dir="ltr">AHROM SANAT // NAVIGATION</span><h2 id="header-drawer-title"><?php echo esc_html( ahrom_sanat_get_setting( 'site_name' ) ); ?></h2></div>
+		<button class="header-drawer-close" type="button" aria-label="<?php esc_attr_e( 'بستن منوی اصلی', 'ahrom-sanat' ); ?>"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="m7 7 10 10M17 7 7 17"/></svg></button>
+	</div>
+	<div class="header-drawer-body"><p class="header-drawer-intro"><?php esc_html_e( 'صفحهٔ موردنظر خود را انتخاب کنید.', 'ahrom-sanat' ); ?></p><div data-drawer-navigation></div></div>
+	<div class="header-drawer-bottom" aria-hidden="true"><span></span><small dir="ltr">PRECISION IN EVERY DETAIL</small></div>
+</dialog>

@@ -28,6 +28,7 @@ function ahrom_sanat_contact_hero_data( $post_id = 0 ) {
 	}
 	foreach ( array( 'phone' => 'تلفن تماس مستقیم', 'mobile' => 'شماره تماس موبایل', 'hours' => 'ساعات پاسخگویی', 'address' => 'نشانی دفتر مرکزی' ) as $key => $label ) {
 		$value = ahrom_sanat_get_setting( 'site_' . $key );
+		if ( 'hours' === $key && '' === $value ) { $value = $text( $hero['hours_note'] ?? '' ); }
 		if ( '' !== $value ) { $data['dock'][] = array( 'key' => $key, 'label' => $label, 'value' => $value, 'url' => in_array( $key, array( 'phone', 'mobile' ), true ) ? ahrom_sanat_phone_uri( $value ) : '' ); }
 	}
 	return $data;
@@ -253,7 +254,7 @@ function ahrom_sanat_contact_map_url( $value ) {
 function ahrom_sanat_contact_details_normalize( $groups ) {
 	$groups = is_array( $groups ) ? $groups : array();
 	$text = static function ( $value ) { return is_scalar( $value ) ? trim( wp_strip_all_tags( (string) $value ) ) : ''; };
-	$data = array( 'partners' => array(), 'faq' => array(), 'photos' => array(), 'map' => '', 'directions' => array() );
+	$data = array( 'partners' => array(), 'faq' => array(), 'photos' => array(), 'map' => '', 'map_image' => 0, 'directions' => array() );
 	foreach ( array( 'partners', 'location', 'faq' ) as $section ) {
 		$group = is_array( $groups[$section] ?? null ) ? $groups[$section] : array();
 		$groups[$section] = $group;
@@ -271,6 +272,7 @@ function ahrom_sanat_contact_details_normalize( $groups ) {
 		if ( '' !== $question && '' !== $answer ) { $data['faq'][] = array( 'question' => $question, 'answer' => $answer ); } if ( 3 === count( $data['faq'] ) ) { break; }
 	}
 	$location = is_array( $groups['location'] ?? null ) ? $groups['location'] : array(); $data['map'] = ahrom_sanat_contact_map_url( $location['map_embed_url'] ?? '' );
+	$data['map_image'] = ahrom_sanat_contact_image_id( $location['map_image'] ?? 0 );
 	$link = $location['directions_link'] ?? array(); $url = is_array( $link ) && is_string( $link['url'] ?? null ) ? ahrom_sanat_article_media_url( $link['url'] ) : '';
 	$parts = $url ? wp_parse_url( $url ) : array();
 	if ( $url && ! isset( $parts['user'] ) && ! isset( $parts['pass'] ) ) { $data['directions'] = array( 'url' => $url, 'title' => $text( $link['title'] ?? '' ), 'target' => '_blank' === ( $link['target'] ?? '' ) ? '_blank' : '' ); }
