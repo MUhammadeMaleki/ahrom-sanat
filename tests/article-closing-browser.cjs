@@ -18,8 +18,13 @@ const assert = require('node:assert/strict');
       const positions = await page.locator('.related-grid .tech-post-card').evaluateAll(els => els.map(el => { const r = el.getBoundingClientRect(); return { x: r.x, y: r.y, width: r.width }; }));
       assert.equal(new Set(positions.map(r => Math.round(r.x))).size, width > 1024 ? 3 : 1, `Reference three/one columns ${width}`);
       if (width > 1024) assert.ok(positions[0].x > positions[1].x && positions[1].x > positions[2].x, 'RTL card order');
-      const a = await page.locator('.fullwidth-article-card').boundingBox(), b = await page.locator('.photo-cta-box').boundingBox();
-      assert.ok(Math.abs(a.x - b.x) < 1 && Math.abs(a.width - b.width) < 1 && Math.abs(b.y - a.y - a.height - 36) < 1, `CTA alignment/reference 36px gap ${width}`);
+      // Read both rectangles in one frame: scroll anchoring after a resize can
+      // otherwise move the viewport between two asynchronous boundingBox calls.
+      const { a, b } = await page.evaluate(() => ({
+        a: document.querySelector('.fullwidth-article-card').getBoundingClientRect().toJSON(),
+        b: document.querySelector('.photo-cta-box').getBoundingClientRect().toJSON(),
+      }));
+      assert.ok(Math.abs(a.x - b.x) < 1 && Math.abs(a.width - b.width) < 1 && Math.abs(b.y - a.y - a.height - 36) < 1, `CTA alignment/reference 36px gap ${width}: ${JSON.stringify({ a, b })}`);
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `Closing overflow ${width}`);
       if ([1440, 390].includes(width)) { for (const el of await page.locator('.photo-cta-box, .tpc-media-wrap').all()) { await el.scrollIntoViewIfNeeded(); await page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))); } await page.evaluate(() => scrollTo(0, 0)); await page.screenshot({ path: `test-results/article-closing-${width}.png`, fullPage: true }); }
     }
