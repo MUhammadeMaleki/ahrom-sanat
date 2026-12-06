@@ -53,7 +53,7 @@ function ahrom_sanat_enqueue_assets() {
 	if ( in_array( $context, array( 'archive-blog', 'single-blog' ), true ) ) {
 		ahrom_sanat_enqueue_asset( 'ahrom-sanat-article-cards', '/assets/css/article-cards.css', array( 'ahrom-sanat-components' ) );
 	}
-	if ( 'single-blog' === $context ) {
+	if ( in_array( $context, array( 'single-blog', 'single-service' ), true ) ) {
 		ahrom_sanat_enqueue_asset( 'ahrom-sanat-article-prose', '/assets/css/article-prose.css', array( 'ahrom-sanat-components' ) );
 	}
 	if ( $context ) {

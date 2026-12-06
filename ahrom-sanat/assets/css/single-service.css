@@ -1,0 +1,40 @@
+/* Phase-one service layout borrows the reference silhouette, not its unapproved capacities. */
+.single-service-page { background-image: url('../images/tool-pattern.svg'); padding-bottom: 80px; }
+.service-container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--spacing-gutter); }
+.service-hero { padding-block: 36px 64px; }
+.service-breadcrumb { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-size: 13px; font-weight: 700; color: var(--muted); margin-bottom: 32px; }
+.service-breadcrumb [aria-current] { color: var(--ink); }
+.service-hero-grid { display: grid; grid-template-columns: minmax(0,1.05fr) minmax(0,.95fr); gap: 56px; align-items: center; }
+.service-hero-grid.is-text-only { grid-template-columns: minmax(0,1fr); }
+.service-hero-grid > * { min-width: 0; }
+.service-hero h1 { font-size: clamp(32px,4.6vw,58px); font-weight: 900; line-height: 1.2; margin-bottom: 20px; overflow-wrap: anywhere; }
+.service-intro { max-width: 560px; font-size: 16px; color: var(--ink-soft); line-height: 1.9; white-space: pre-line; margin-bottom: 32px; overflow-wrap: anywhere; }
+.service-hero-media { padding: 16px; border: 1px dashed var(--accent); }
+.service-hero-media .as-media-frame__visual { aspect-ratio: 6 / 5; }
+.service-pending { padding: 24px 28px; background: var(--surface); border: 1px solid var(--line); border-inline-start: 4px solid var(--accent); margin-bottom: 32px; }
+.service-pending h2 { font-size: 20px; font-weight: 900; margin-bottom: 10px; }
+.service-pending p { color: var(--ink-soft); line-height: 1.9; }
+.service-pending a { display: inline-flex; min-height: 44px; align-items: center; color: var(--accent-dark); font-weight: 800; }
+.service-native-body { padding: 32px; border: 1px solid var(--line); background: var(--surface); margin-bottom: 32px; }
+.service-section { min-width: 0; padding: 32px; border: 1px solid var(--line); border-inline-start: 4px solid var(--accent); background: var(--surface); margin-bottom: 32px; clip-path: polygon(24px 0,100% 0,100% calc(100% - 24px),calc(100% - 24px) 100%,0 100%,0 24px); }
+.service-section.has-media { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 36px; align-items: center; }
+.service-section > * { min-width: 0; }
+.service-section.is-reversed .service-section-media { order: -1; }
+.service-section h2 { font-size: 24px; font-weight: 900; margin-bottom: 18px; }
+.single-service-page :is(.service-section,.service-pending) { overflow-wrap: anywhere; }
+.service-projects { padding-top: 20px; }
+.service-projects-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,280px),1fr)); gap: 24px; margin-top: 26px; }
+.single-service-page .project-card { min-width: 0; background: var(--surface); border: 1px solid var(--line); display: flex; flex-direction: column; }
+.single-service-page .prj-media { position: relative; }
+.single-service-page :is(.prj-code-badge,.prj-code-fallback) { background: var(--accent); color: var(--accent-ink); font-family: var(--mono); font-size: 11px; font-weight: 800; padding: 4px 10px; overflow-wrap: anywhere; }
+.single-service-page .prj-code-badge { position: absolute; bottom: 12px; inset-inline-start: 12px; max-width: calc(100% - 24px); }
+.single-service-page .prj-content { padding: 22px 24px; display: flex; flex-direction: column; gap: 10px; flex: 1; min-width: 0; }
+.single-service-page .prj-content h3 { font-size: 17px; font-weight: 900; line-height: 1.4; overflow-wrap: anywhere; }
+.single-service-page .prj-cat { font-size: 12px; font-weight: 800; color: var(--accent); }
+.single-service-page .prj-meta-mini { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; padding-top: 14px; border-top: 1px dashed var(--line); font-size: 12px; }
+.single-service-page .prj-meta-mini > div { min-width: 0; overflow-wrap: anywhere; }
+.single-service-page .prj-meta-mini dt { color: var(--muted); }
+.single-service-page .prj-link-bar { padding: 14px 24px; min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 12px; border-top: 1px solid var(--line); font-size: 13px; font-weight: 800; overflow-wrap: anywhere; }
+.single-service-page .prj-link-bar:hover { background: var(--accent-glow); color: var(--accent-dark); }
+@media (max-width: 1024px) { .service-hero-grid,.service-section.has-media { grid-template-columns: minmax(0,1fr); } .service-section.is-reversed .service-section-media { order: initial; } }
+@media (max-width: 700px) { .service-native-body,.service-section { padding: 24px 20px; } .service-projects-grid { grid-template-columns: minmax(0,1fr); } }

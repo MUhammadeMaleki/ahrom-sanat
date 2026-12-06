@@ -76,6 +76,7 @@ jobs:
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-contact-hero.php"
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-contact-inquiry.php"
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-contact-details.php"
+          wp eval-file "$GITHUB_WORKSPACE/tests/wp-service-template.php"
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-project-intro.php"
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-project-narrative.php"
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-project-results.php"
@@ -114,6 +115,7 @@ jobs:
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-contact-fields.php"
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-service-fields.php"
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-header.php"
+          wp eval-file "$GITHUB_WORKSPACE/tests/wp-service-template.php"
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-footer.php"
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-journal-integration.php"
           # Taxonomies must register again after toggling plain/pretty in the fixture process.
@@ -122,6 +124,7 @@ jobs:
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-contact-hero-route.php"
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-contact-inquiry-route.php"
           wp eval-file "$GITHUB_WORKSPACE/tests/wp-contact-details-route.php"
+          wp eval-file "$GITHUB_WORKSPACE/tests/wp-service-template-route.php"
           wp language core install fa_IR --activate
           WP_CI_ROOT="$RUNNER_TEMP/wp-test" php -S 127.0.0.1:8080 -t "$RUNNER_TEMP/wp-test" "$GITHUB_WORKSPACE/tests/wp-ci-router.php" > "$RUNNER_TEMP/wp-server.log" 2>&1 &
           for attempt in {1..10}; do
@@ -156,6 +159,8 @@ jobs:
           cp "$RUNNER_TEMP/wp-test/contact-inquiry-route-ci.json" test-results/
           cp "$RUNNER_TEMP/wp-test/"contact-details-*-ci.html test-results/
           cp "$RUNNER_TEMP/wp-test/contact-details-route-ci.json" test-results/
+          cp "$RUNNER_TEMP/wp-test/"service-template-*-ci.html test-results/
+          cp "$RUNNER_TEMP/wp-test/service-template-route-ci.json" test-results/
           cp "$RUNNER_TEMP/wp-test/"closing*-ci.html test-results/
           cp "$RUNNER_TEMP/wp-test/"journal*-ci.html test-results/
           cp "$RUNNER_TEMP/wp-test/"article*-ci.html test-results/
@@ -179,6 +184,7 @@ jobs:
           node tests/contact-hero-browser.cjs
           node tests/contact-inquiry-browser.cjs
           node tests/contact-details-browser.cjs
+          node tests/service-template-browser.cjs
       - name: Save header browser screenshots
         if: always()
         uses: actions/upload-artifact@v4
@@ -198,6 +204,7 @@ jobs:
             test-results/contact-hero-*
             test-results/contact-inquiry-*
             test-results/contact-details-*
+            test-results/service-template-*
             test-results/closing-*
             test-results/journal-*
             test-results/article-*

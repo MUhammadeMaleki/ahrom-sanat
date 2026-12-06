@@ -1,6 +1,6 @@
 <?php
-/** single-service.php skeleton; dedicated layout follows in later tasks. @package AhromSanat */
+/** Phase-one service shell, without speculative machinery or capacity claims. @package AhromSanat */
 defined( 'ABSPATH' ) || exit;
 get_header();
-get_template_part( 'template-parts/global/content-loop' );
+get_template_part( 'template-parts/service/single' );
 get_footer();

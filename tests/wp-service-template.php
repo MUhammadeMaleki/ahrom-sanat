@@ -1,0 +1,48 @@
+<?php
+/** Base service template tests on disposable WordPress only. */
+$site = wp_parse_url( get_option( 'home' ) );
+if ( ! defined( 'WP_CLI' ) || ! WP_CLI || '127.0.0.1' !== ( $site['host'] ?? '' ) || 8080 !== ( $site['port'] ?? 0 ) ) { throw new RuntimeException( 'Disposable CI site required.' ); }
+function service_template_assert( $ok, $message ) { if ( ! $ok ) { throw new RuntimeException( $message ); } }
+function service_template_export( $id, $name ) {
+	$q = new WP_Query( array( 'post_type' => 'service', 'p' => $id ) ); $GLOBALS['wp_query'] = $q; $GLOBALS['wp_the_query'] = $q; $GLOBALS['post'] = get_post( $id ); setup_postdata( $GLOBALS['post'] );
+	service_template_assert( 'single-service.php' === basename( get_single_template() ), 'Native service hierarchy failed.' );
+	$GLOBALS['wp_styles'] = new WP_Styles(); $GLOBALS['wp_scripts'] = new WP_Scripts(); ahrom_sanat_enqueue_assets();
+	ob_start(); load_template( get_template_directory() . '/single-service.php', false ); $html = ob_get_clean();
+	service_template_assert( 1 === substr_count( $html, '<h1' ) && 1 === substr_count( $html, '<main ' ) && false !== strpos( $html, '/single-service.css' ) && false !== strpos( $html, '/article-prose.css' ), 'Service shell/assets failed.' );
+	file_put_contents( ABSPATH . 'service-template-' . $name . '-ci.html', $html ); return $html;
+}
+$saved = array( $GLOBALS['wp_query'], $GLOBALS['wp_the_query'], $GLOBALS['post'] ?? null ); $ids = array(); $keep = array(); $shortcodes = 0;
+try {
+	add_filter( 'language_attributes', static function () { return 'lang="fa-IR" dir="rtl"'; } );
+	$make = static function ( $type, $args = array() ) use ( &$ids ) { $id = wp_insert_post( array_merge( array( 'post_type' => $type, 'post_status' => 'publish', 'post_title' => 'خدمت نمونه آزمون، نه ظرفیت واقعی' ), $args ) ); $ids[] = $id; return $id; };
+	$id = $make( 'service', array( 'post_name' => 'service-template-ci', 'post_excerpt' => 'خلاصه بومی آزمون', 'post_content' => '<p>NATIVE-SERVICE-CONTENT</p>' ) );
+	$html = service_template_export( $id, function_exists( 'get_field' ) ? 'pending' : 'no-acf' ); service_template_assert( false !== strpos( $html, 'service-pending' ) && false !== strpos( $html, 'NATIVE-SERVICE-CONTENT' ) && 'خلاصه بومی آزمون' === ahrom_sanat_service_data( $id )['intro'] && false === strpos( $html, 'service-hero-media' ), 'Unapproved content became approved/hidden or empty image appeared.' );
+	$wrong = $make( 'post' ); service_template_assert( array() === ahrom_sanat_service_data( $wrong ), 'Service presentation leaked to another type.' );
+	$empty = $make( 'service' ); $html = service_template_export( $empty, 'empty' ); service_template_assert( false !== strpos( $html, 'اطلاعات در حال تکمیل' ) && false === strpos( $html, 'service-native-body' ) && false === strpos( $html, 'class="service-section' ) && false === strpos( $html, 'class="service-projects"' ), 'Empty service produced wrappers/claims.' );
+	if ( function_exists( 'update_field' ) ) {
+		$images = get_posts( array( 'post_type' => 'attachment', 'post_status' => 'inherit', 'title' => 'Synthetic CI-only media', 'numberposts' => 1 ) ); service_template_assert( ! empty( $images ), 'Service CI image missing.' ); $image = $images[0]->ID; set_post_thumbnail( $id, $image );
+		$set = static function ( $key, $value ) use ( $id ) { update_field( 'field_ahrom_service_' . $key, $value, $id ); };
+		$set( 'content_ready', true ); $set( 'intro', 'معرفی تأییدشده فقط برای آزمون رابط؛ نه توانمندی واقعی' ); $set( 'eyebrow', 'SERVICE // CI ONLY' );
+		$set( 'cta', array( 'url' => 'https://example.test/contact/', 'title' => 'بررسی درخواست آزمون', 'target' => '_blank' ) );
+		$projects = array(); for ( $i = 1; $i <= 4; $i++ ) { $projects[] = $make( 'project', array( 'post_title' => 'پرونده نمونه آزمون ' . $i ) ); }
+		$draft = $make( 'project', array( 'post_status' => 'draft' ) ); $locked = $make( 'project', array( 'post_password' => 'ci-secret' ) );
+		$set( 'related_projects', array( $wrong, $draft, $locked, $projects[2], $projects[0], $projects[2], $projects[1], $projects[3] ) );
+		$rows = array( array(), array( 'title' => 'شرح فرآیند نمونه آزمون', 'body' => '<p>متن بخش آزمایشی اول</p>', 'image' => $image ), array( 'title' => 'الزامات نمونه آزمون', 'body' => '<p>متن بخش آزمایشی دوم</p>', 'image' => $image ), array( 'title' => 'بخش متنی بدون تصویر', 'body' => '<ul><li>آیتم آزمایشی</li></ul>', 'image' => 0 ) );
+		$set( 'sections', $rows ); $data = ahrom_sanat_service_data( $id ); service_template_assert( $data['ready'] && 3 === count( $data['sections'] ) && array( $projects[2], $projects[0], $projects[1] ) === $data['projects'], 'Service rows/order/approval or related project guards failed.' );
+		$html = service_template_export( $id, 'rich' ); service_template_assert( false === strpos( $html, 'class="service-pending"' ) && 3 === substr_count( $html, 'class="project-card"' ) && 3 === preg_match_all( '/<section class="service-section(?: |")/', $html ) && false !== strpos( $html, 'srcset=' ), 'Ready service presentation failed.' );
+		// Keep the service route as draft, so isolated menu/readiness tests remain unchanged.
+		wp_update_post( array( 'ID' => $id, 'post_status' => 'draft' ) ); $keep = array_merge( array( $id ), array_slice( $projects, 0, 3 ) ); file_put_contents( ABSPATH . 'service-template-route-ci.json', wp_json_encode( array( 'id' => $id ) ) );
+		// Use another service for destructive state tests, leaving the route draft intact.
+		$test = $make( 'service', array( 'post_content' => '<p>Native service</p>' ) );
+		add_shortcode( 'service_ci_probe', static function () use ( &$shortcodes ) { $shortcodes++; return 'SHORTCODE-EXECUTED'; } );
+		update_field( 'field_ahrom_service_sections', array( array( 'field_ahrom_service_section_title' => 'عنوان با کلید خام', 'field_ahrom_service_section_body' => '<p>RAW-KEY-BODY</p>', 'field_ahrom_service_section_image' => $image ), array( 'title' => '<script>alert(1)</script><b>عنوان امن</b>', 'body' => '<script>alert(1)</script><p onclick="alert(1)">متن امن [service_ci_probe]</p>', 'image' => $wrong ), array( 'title' => '', 'body' => '<p> </p>', 'image' => 0 ) ), $test );
+		$data = ahrom_sanat_service_data( $test ); service_template_assert( 2 === count( $data['sections'] ) && false !== strpos( $data['sections'][0]['html'], 'RAW-KEY-BODY' ) && 0 === $shortcodes && false === strpos( $data['sections'][1]['html'], '<script' ) && false === strpos( $data['sections'][1]['html'], 'onclick' ) && ! $data['sections'][1]['image'], 'Raw keys/escaping/shortcode boundary failed.' );
+		update_field( 'field_ahrom_service_cta', array( 'url' => 'javascript:alert(1)', 'title' => 'bad', 'target' => '_blank' ), $test ); service_template_assert( ! ahrom_sanat_service_data( $test )['cta'], 'Unsafe CTA accepted.' );
+		wp_update_post( array( 'ID' => $test, 'post_password' => 'ci-secret', 'post_excerpt' => 'SECRET-EXCERPT' ) ); set_post_thumbnail( $test, $image ); $html = service_template_export( $test, 'locked' ); service_template_assert( false !== strpos( $html, 'post-password-form' ) && false === strpos( $html, 'SECRET-EXCERPT' ) && false === strpos( $html, 'RAW-KEY-BODY' ) && false === strpos( $html, 'service-hero-media' ) && false === strpos( $html, 'class="service-pending"' ), 'Locked service leaked presentation data.' );
+		remove_shortcode( 'service_ci_probe' ); echo "Service raw-array contract tested with Free ACF; Pro persistence is a separate host check.\n";
+	}
+	echo "Service template: readiness/native content, optional image/rows/CTA, selected public projects, escaping and raw shortcode boundary, empty/locked/no-ACF states passed.\n";
+} finally {
+	foreach ( $ids as $id ) { if ( ! in_array( $id, $keep, true ) ) { wp_delete_post( $id, true ); } }
+	list( $GLOBALS['wp_query'], $GLOBALS['wp_the_query'], $GLOBALS['post'] ) = $saved;
+}
