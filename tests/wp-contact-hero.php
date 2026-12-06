@@ -3,9 +3,9 @@
 $site = wp_parse_url( get_option( 'home' ) );
 if ( ! defined( 'WP_CLI' ) || ! WP_CLI || '127.0.0.1' !== ( $site['host'] ?? '' ) || 8080 !== ( $site['port'] ?? 0 ) ) { throw new RuntimeException( 'Disposable CI site required.' ); }
 function contact_hero_assert( $ok, $message ) { if ( ! $ok ) { throw new RuntimeException( $message ); } }
-function contact_hero_query( $id ) { $q = new WP_Query( array( 'page_id' => $id ) ); $GLOBALS['wp_query'] = $q; $GLOBALS['wp_the_query'] = $q; return $q; }
+function contact_hero_query( $id ) { $q = new WP_Query( array( 'page_id' => $id ) ); $GLOBALS['wp_query'] = $q; $GLOBALS['wp_the_query'] = $q; $GLOBALS['post'] = get_post( $id ); setup_postdata( $GLOBALS['post'] ); return $q; }
 function contact_hero_export( $id, $name ) {
-	contact_hero_query( $id ); contact_hero_assert( 'page-contact.php' === basename( get_page_template() ), 'Native contact template hierarchy failed.' );
+	contact_hero_query( $id ); contact_hero_assert( 'page-contact.php' === basename( get_page_template() ), 'Native contact template hierarchy failed: ' . basename( get_page_template() ) );
 	$GLOBALS['wp_styles'] = new WP_Styles(); $GLOBALS['wp_scripts'] = new WP_Scripts(); ahrom_sanat_enqueue_assets();
 	ob_start(); load_template( get_template_directory() . '/header.php', false ); get_template_part( 'template-parts/contact/page' ); load_template( get_template_directory() . '/footer.php', false ); $html = ob_get_clean();
 	contact_hero_assert( 1 === substr_count( $html, '<h1' ) && 1 === substr_count( $html, '<main ' ) && false !== strpos( $html, '/assets/css/contact.css' ), 'Contact shell/headings/assets failed.' );
