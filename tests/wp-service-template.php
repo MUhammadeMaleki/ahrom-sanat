@@ -7,7 +7,7 @@ function service_template_export( $id, $name ) {
 	$q = new WP_Query( array( 'post_type' => 'service', 'p' => $id ) ); $GLOBALS['wp_query'] = $q; $GLOBALS['wp_the_query'] = $q; $GLOBALS['post'] = get_post( $id ); setup_postdata( $GLOBALS['post'] );
 	service_template_assert( 'single-service.php' === basename( get_single_template() ), 'Native service hierarchy failed.' );
 	$GLOBALS['wp_styles'] = new WP_Styles(); $GLOBALS['wp_scripts'] = new WP_Scripts(); ahrom_sanat_enqueue_assets();
-	ob_start(); load_template( get_template_directory() . '/single-service.php', false ); $html = ob_get_clean();
+	ob_start(); load_template( get_template_directory() . '/header.php', false ); get_template_part( 'template-parts/service/single' ); load_template( get_template_directory() . '/footer.php', false ); $html = ob_get_clean();
 	service_template_assert( 1 === substr_count( $html, '<h1' ) && 1 === substr_count( $html, '<main ' ) && false !== strpos( $html, '/single-service.css' ) && false !== strpos( $html, '/article-prose.css' ), 'Service shell/assets failed.' );
 	file_put_contents( ABSPATH . 'service-template-' . $name . '-ci.html', $html ); return $html;
 }
