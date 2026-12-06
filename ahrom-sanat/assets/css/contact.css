@@ -108,8 +108,6 @@ textarea.form-control { min-height: 125px; resize: vertical; }
 .contact-page .logo-tile:hover { border-color: var(--accent); transform: translateY(-3px); }
 .contact-page .logo-tile img { width: 44px; height: 44px; object-fit: contain; flex-shrink: 0; }
 .contact-page .partner-mark { width: 44px; height: 44px; flex-shrink: 0; color: var(--ink-soft); stroke: currentColor; stroke-width: 3; }
-.contact-page .logo-tile:nth-child(2n) .partner-mark { transform: rotate(30deg); }
-.contact-page .logo-tile:nth-child(3n) .partner-mark circle { fill: currentColor; }
 .contact-page .partner-name-box { min-width: 0; display: flex; flex-direction: column; gap: 2px; overflow-wrap: anywhere; }
 .contact-page .partner-name-box strong { font-size: 14.5px; font-weight: 900; line-height: 1.35; }
 .contact-page .partner-name-box span { font-family: var(--mono); font-size: 10px; font-weight: 700; color: var(--muted); letter-spacing: .04em; text-align: start; }
