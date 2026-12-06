@@ -102,7 +102,7 @@
 .compare-frame-card { background: var(--surface); border: 1px solid var(--line); padding: 28px; }
 .compare-toolbar { margin-bottom: 18px; }
 .compare-toolbar h2 { font-size: 20px; font-weight: 900; line-height: 1.5; }
-.ba-stage { --ba-split: 50%; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px; direction: ltr; }
+.ba-stage { --ba-split: 50%; width: 100%; min-width: 0; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px; direction: ltr; }
 .ba-stage.is-single-image { grid-template-columns: minmax(0,1fr); }
 .ba-figure { margin: 0; min-width: 0; }
 .ba-photo { display: block; width: 100%; height: auto; }

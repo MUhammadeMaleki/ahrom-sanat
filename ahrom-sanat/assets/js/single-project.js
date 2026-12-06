@@ -115,9 +115,11 @@
       if (request !== revision) return;
       retry.disabled = false; comparison.removeAttribute('aria-busy');
       if (loaded.some(result => result.status === 'rejected')) { degrade(); return; }
+      const restoreFocus = document.activeElement === retry;
       figures.forEach(figure => figure.classList.remove('is-unavailable'));
       stage.classList.add('is-enhanced'); range.hidden = false; line.hidden = false; retry.hidden = true;
       status.textContent = ''; status.classList.add('sr-only'); split();
+      if (restoreFocus) range.focus({preventScroll:true});
     };
     retry.addEventListener('click', prepare);
     prepare();
