@@ -16,7 +16,7 @@ concurrency:
 jobs:
   validate-and-upload:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     services:
       mysql:
         image: mysql:8.0
@@ -39,10 +39,12 @@ jobs:
         run: npm ci
       - name: Build production CSS
         run: npm run build
+      - name: Check page asset budgets
+        run: node tests/quality-assets.cjs
       - name: Check PHP syntax
         run: find ahrom-sanat -name '*.php' -print0 | xargs -0 -n1 php -l
       - name: Install browser for navigation checks
-        run: npx playwright install --with-deps chromium
+        run: npx playwright install --with-deps chromium firefox webkit
       - name: Install and activate on temporary WordPress
         shell: bash
         run: |
@@ -185,6 +187,7 @@ jobs:
           node tests/contact-inquiry-browser.cjs
           node tests/contact-details-browser.cjs
           node tests/service-template-browser.cjs
+          QUALITY_ENGINES=chromium,firefox,webkit node tests/quality-browser.cjs
       - name: Save header browser screenshots
         if: always()
         uses: actions/upload-artifact@v4
@@ -208,6 +211,7 @@ jobs:
             test-results/closing-*
             test-results/journal-*
             test-results/article-*
+            test-results/quality-*
           if-no-files-found: ignore
       - name: Upload only theme files over FTP
         env:

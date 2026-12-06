@@ -70,3 +70,12 @@ function ahrom_sanat_enqueue_assets() {
 	}
 }
 add_action( 'wp_enqueue_scripts', 'ahrom_sanat_enqueue_assets' );
+
+/** Discover the single shared font early, without a third-party font request. */
+function ahrom_sanat_preload_font() {
+	$font = '/assets/fonts/anjoman/AnjomanMaxVF.woff2';
+	if ( is_readable( get_theme_file_path( $font ) ) ) {
+		echo '<link rel="preload" href="' . esc_url( get_theme_file_uri( $font ) ) . '" as="font" type="font/woff2" crossorigin>' . "\n";
+	}
+}
+add_action( 'wp_head', 'ahrom_sanat_preload_font', 1 );
