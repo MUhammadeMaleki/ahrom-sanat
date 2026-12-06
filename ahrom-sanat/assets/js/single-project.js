@@ -1,4 +1,4 @@
-/* Gallery only; timeline/comparison are independent enhancements in later tasks. */
+/* Progressive project gallery and informational reading timeline. */
 (() => {
   document.querySelectorAll('[data-project-gallery]').forEach(gallery => {
     const links = [...gallery.querySelectorAll('[data-gallery-target]')];
@@ -44,5 +44,40 @@
         event.preventDefault(); links[next].focus(); select(next);
       });
     });
+  });
+
+  document.querySelectorAll('[data-project-narrative]').forEach(zone => {
+    const aside = zone.querySelector('.sticky-timeline-aside');
+    const track = zone.querySelector('.decor-tl-track');
+    const steps = [...zone.querySelectorAll('.decor-step')];
+    const boxes = [...zone.querySelectorAll('[data-narrative-box]')];
+    if (!aside || !track || !steps.length || !boxes.length) return;
+    const header = document.querySelector('[data-site-header]');
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const rect = zone.getBoundingClientRect();
+      const headerStyle = header ? getComputedStyle(header) : null;
+      const top = header && headerStyle.position === 'sticky' ? header.offsetHeight + (parseFloat(headerStyle.top) || 0) + 28 : 104;
+      zone.style.setProperty('--project-timeline-top', `${top}px`);
+      aside.classList.toggle('is-not-sticky', aside.offsetHeight + top + 24 > innerHeight);
+      const progress = Math.max(0, Math.min(1, (innerHeight * .5 - rect.top) / Math.max(rect.height, 1)));
+      const active = Math.min(steps.length - 1, Math.floor(progress * steps.length));
+      steps.forEach((step, index) => {
+        step.classList.toggle('is-current', index === active);
+        step.classList.toggle('is-passed', index <= active);
+      });
+      track.style.setProperty('--timeline-progress', String(progress * .9));
+      // Reading emphasis is decorative: no focus moves, live announcements or fake completion state.
+      const box = boxes.length === 1 ? 0 : progress >= .48 ? 1 : 0;
+      boxes.forEach((item, index) => item.classList.toggle('is-in-view', index === box));
+    };
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
+    addEventListener('scroll', schedule, {passive:true});
+    addEventListener('resize', schedule);
+    addEventListener('pageshow', schedule);
+    if ('ResizeObserver' in window) { const observer = new ResizeObserver(schedule); [zone, aside, header].filter(Boolean).forEach(el => observer.observe(el)); }
+    if (document.fonts) document.fonts.ready.then(schedule);
+    update();
   });
 })();

@@ -41,6 +41,21 @@ function ahrom_sanat_project_intro_data( $post_id = 0 ) {
 	return $data;
 }
 
+/** Optional rich engineering narratives, sanitized before empty-state detection. */
+function ahrom_sanat_project_narratives( $post_id = 0 ) {
+	$post = get_post( $post_id ? absint( $post_id ) : get_the_ID() );
+	if ( ! $post || 'project' !== $post->post_type || post_password_required( $post ) || ! function_exists( 'get_field' ) ) { return array(); }
+	$items = array();
+	foreach ( array( 'input' => array( 'ورودی و صورت‌مسئله فنی', 'ورودی پروژه و الزامات مهندسی', 'PROJECT INPUT' ), 'output' => array( 'خروجی و نتیجه نهایی', 'خروجی نهایی و دستاورد کیفی پروژه', 'PROJECT OUTPUT' ) ) as $key => $labels ) {
+		// Raw WYSIWYG avoids executing arbitrary shortcodes while preserving editor HTML.
+		$value = get_field( 'project_' . $key . '_narrative', $post->ID, false );
+		$html = is_string( $value ) ? wp_kses_post( wpautop( wp_kses_post( $value ) ) ) : '';
+		if ( ! ahrom_sanat_article_has_body( $html ) ) { continue; }
+		$items[] = array( 'key' => $key, 'tag' => $labels[0], 'title' => $labels[1], 'code' => $labels[2], 'html' => $html );
+	}
+	return $items;
+}
+
 function ahrom_sanat_public_project( $post_id ) {
 	if ( ! is_int( $post_id ) && ! ( is_string( $post_id ) && ctype_digit( $post_id ) ) ) { return null; }
 	$post = (int) $post_id > 0 ? get_post( (int) $post_id ) : null;
