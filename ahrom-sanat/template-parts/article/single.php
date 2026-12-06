@@ -1,5 +1,5 @@
 <?php
-/** Native article shell; related content and CTA follow in task 31. @package AhromSanat */
+/** Complete native article shell. @package AhromSanat */
 defined( 'ABSPATH' ) || exit;
 ?>
 <main id="main-content" class="single-article" tabindex="-1">
@@ -8,5 +8,6 @@ defined( 'ABSPATH' ) || exit;
 			<?php get_template_part( 'template-parts/article/header' ); ?>
 			<?php get_template_part( 'template-parts/article/body' ); ?>
 		</article>
+		<?php get_template_part( 'template-parts/article/closing' ); ?>
 	<?php endwhile; ?>
 </main>

@@ -97,3 +97,39 @@ function ahrom_sanat_article_block_styles() {
 	register_block_style( 'core/image', array( 'name' => 'inline-figure', 'label' => __( 'قاب تصویر اینسرتی', 'ahrom-sanat' ) ) );
 }
 add_action( 'init', 'ahrom_sanat_article_block_styles' );
+
+/** Three deterministic public suggestions, common categories first, no global loop mutation. */
+function ahrom_sanat_article_related_ids( $post_id = 0 ) {
+	$post = get_post( $post_id ? absint( $post_id ) : get_the_ID() );
+	if ( ! $post || 'post' !== $post->post_type || post_password_required( $post ) ) { return array(); }
+	$args = array( 'post_type' => 'post', 'post_status' => 'publish', 'has_password' => false, 'posts_per_page' => 3, 'post__not_in' => array( $post->ID ), 'ignore_sticky_posts' => true, 'orderby' => array( 'date' => 'DESC', 'ID' => 'DESC' ), 'fields' => 'ids', 'no_found_rows' => true );
+	$categories = wp_get_post_categories( $post->ID );
+	$ids = ! is_wp_error( $categories ) && $categories ? get_posts( array_merge( $args, array( 'category__in' => $categories ) ) ) : array();
+	if ( count( $ids ) < 3 ) {
+		$ids = array_merge( $ids, get_posts( array_merge( $args, array( 'posts_per_page' => 3 - count( $ids ), 'post__not_in' => array_merge( array( $post->ID ), $ids ) ) ) ) );
+	}
+	// Card visibility is also checked at render time; never recommend a locked post even with its cookie.
+	return array_values( array_unique( array_map( 'absint', $ids ) ) );
+}
+
+/** Shared front-page CTA photo, neutral article copy and a real public contact destination. */
+function ahrom_sanat_article_cta_data( $post_id = 0 ) {
+	$post = get_post( $post_id ? absint( $post_id ) : get_the_ID() );
+	if ( ! $post || 'post' !== $post->post_type || post_password_required( $post ) ) { return array(); }
+	$url = ahrom_sanat_contact_url();
+	$contact = get_post( url_to_postid( $url ) );
+	if ( ! $contact || 'page' !== $contact->post_type || 'publish' !== $contact->post_status || '' !== $contact->post_password ) { return array(); }
+	$image_id = 0;
+	$front = get_post( (int) get_option( 'page_on_front' ) );
+	if ( 'page' === get_option( 'show_on_front' ) && $front && 'page' === $front->post_type && 'publish' === $front->post_status && '' === $front->post_password ) {
+		$cta = ahrom_sanat_home_group( 'home_cta', $front->ID );
+		$image_id = is_numeric( $cta['image'] ?? null ) ? absint( $cta['image'] ) : 0;
+	}
+	return array(
+		'kicker' => __( 'مشاوره فنی و ساخت سفارشی', 'ahrom-sanat' ),
+		'title' => __( 'نقشه قطعه یا پروژه مشابهی برای اجرا دارید؟', 'ahrom-sanat' ),
+		'description' => __( 'برای بررسی نقشه و هماهنگی سفارش با کارشناسان مجموعه در ارتباط باشید.', 'ahrom-sanat' ),
+		'image' => $image_id,
+		'link' => array( 'url' => $url, 'title' => __( 'ارتباط با مجموعه و ارسال نقشه', 'ahrom-sanat' ), 'target' => '' ),
+	);
+}
