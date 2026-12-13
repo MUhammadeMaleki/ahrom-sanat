@@ -7,7 +7,7 @@ function ahrom_sanat_setting_fields() {
 		'site_name' => array( 'label' => __( 'نام مجموعه', 'ahrom-sanat' ), 'type' => 'text', 'default' => 'اهرم صنعت' ),
 		'site_phone' => array( 'label' => __( 'تلفن ثابت', 'ahrom-sanat' ), 'type' => 'tel', 'default' => '021-66140927' ),
 		'site_mobile' => array( 'label' => __( 'موبایل', 'ahrom-sanat' ), 'type' => 'tel', 'default' => '09122262187' ),
-		'site_footer_mobile' => array( 'label' => __( 'موبایل دوم فوتر', 'ahrom-sanat' ), 'type' => 'tel', 'default' => '+989123044518' ),
+		'site_footer_mobile' => array( 'label' => __( 'موبایل دوم فوتر', 'ahrom-sanat' ), 'type' => 'tel', 'default' => '09123044518' ),
 		'site_email' => array( 'label' => __( 'ایمیل', 'ahrom-sanat' ), 'type' => 'email', 'default' => 'info@ahromsanat.ir' ),
 		'site_address' => array( 'label' => __( 'نشانی دفتر مرکزی', 'ahrom-sanat' ), 'type' => 'textarea', 'default' => 'تهران، بازار آهن شاد آباد، بلوار مدائن، میدان شهیدان انصاری و رامندی' ),
 		'site_hours' => array( 'label' => __( 'ساعات پاسخگویی', 'ahrom-sanat' ), 'type' => 'text', 'default' => '' ),

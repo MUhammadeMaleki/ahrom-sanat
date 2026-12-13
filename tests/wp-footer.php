@@ -41,7 +41,7 @@ try {
 	ahrom_footer_assert( 3 === $xpath->query( '//*[contains(@class,"footer-grid")]/*' )->length, 'Footer needs three columns.' );
 	ahrom_footer_assert( 4 === $xpath->query( '//nav/ul/li' )->length, 'Footer fallback needs four links.' );
 	ahrom_footer_assert( 3 === $xpath->query( '//a[starts-with(@href,"tel:")]' )->length && 1 === $xpath->query( '//a[@href="mailto:info@ahromsanat.ir"]' )->length, 'Contact actions missing.' );
-	ahrom_footer_assert( 1 === $xpath->query( '//a[@href="tel:+989123044518"]' )->length, 'Additional footer mobile missing.' );
+	ahrom_footer_assert( 1 === $xpath->query( '//a[@href="tel:09123044518"]' )->length && false === strpos( $html, 'tel:+989123044518' ), 'Domestic-format footer mobile missing or old number remains.' );
 	ahrom_footer_assert( false !== strpos( $html, 'tel:02166140927' ) && false !== strpos( $html, 'tel:09122262187' ) && false !== strpos( $html, 'تهران، بازار آهن شاد آباد' ), 'Footer does not use PRD contact data.' );
 	ahrom_footer_assert( false === strpos( $html, 'footer-hours' ) && false === strpos( $html, 'کارخانه' ) && false === strpos( $html, 'HOME // V2' ), 'Footer exposes empty hours, wrong address label or preview metadata.' );
 	ahrom_footer_assert( 'tel:+982166140927' === ahrom_sanat_phone_uri( '+98 (21) 6614-0927' ) && '' === ahrom_sanat_phone_uri( 'invalid' ), 'Telephone URI formatting failed.' );
