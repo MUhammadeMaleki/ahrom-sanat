@@ -1,10 +1,9 @@
-/* Supplied Anjoman Max variable webfont; see ../fonts/anjoman/FontLicense.txt. */
+/* Vazirmatn v33.003, self-hosted; SIL OFL in ../fonts/vazirmatn/OFL.txt. */
 @font-face {
-  font-family: 'Anjoman';
-  src: url('../fonts/anjoman/AnjomanMaxVF.woff2') format('woff2'),
-       url('../fonts/anjoman/AnjomanMaxVF.woff') format('woff');
+  font-family: 'Vazirmatn';
+  src: url('../fonts/vazirmatn/Vazirmatn-Variable.woff2') format('woff2');
   font-style: normal;
-  font-weight: 100 1000;
+  font-weight: 100 900;
   font-display: swap;
 }
 
@@ -13,5 +12,5 @@ button,
 input,
 textarea,
 select {
-  font-family: var(--font-sans, 'Anjoman', 'Segoe UI', Tahoma, sans-serif);
+  font-family: var(--font-sans, 'Vazirmatn', 'Segoe UI', Tahoma, sans-serif);
 }

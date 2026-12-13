@@ -15,8 +15,8 @@
   --color-header: rgba(238, 242, 243, 0.92);
   --color-night: #0a1419;
 
-  --font-sans: 'Anjoman', 'Vazirmatn', 'Segoe UI', Tahoma, sans-serif;
-  --font-mono: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  --font-sans: 'Vazirmatn', 'Segoe UI', Tahoma, sans-serif;
+  --font-mono: 'Vazirmatn', 'Segoe UI', Tahoma, sans-serif;
   --text-body: 1rem;
   --text-body--line-height: 1.85;
   --text-label: 0.875rem;

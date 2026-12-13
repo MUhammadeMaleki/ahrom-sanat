@@ -1,5 +1,5 @@
 /* Shared front-end and editor reading styles; editor has no front-end token sheet. */
-.editor-styles-wrapper { font-family: 'Anjoman', 'Segoe UI', Tahoma, sans-serif; }
+.editor-styles-wrapper { font-family: 'Vazirmatn', 'Segoe UI', Tahoma, sans-serif; --mono: 'Vazirmatn', 'Segoe UI', Tahoma, sans-serif; }
 :is(.article-prose, .editor-styles-wrapper) { color: var(--ink-soft, #2b3c46); font-size: 15.5px; line-height: 2.05; overflow-wrap: anywhere; display: flow-root; }
 :is(.article-prose, .editor-styles-wrapper) :is(h1,h2,h3,h4,h5,h6) { color: var(--ink, #0e171d); font-weight: 900; line-height: 1.4; margin-block: 30px 12px; scroll-margin-top: 100px; }
 :is(.article-prose, .editor-styles-wrapper) h2 { font-size: 21px; padding-inline-start: 14px; border-inline-start: 4px solid var(--accent, #007a87); }

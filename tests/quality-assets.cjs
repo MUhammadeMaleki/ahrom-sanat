@@ -2,7 +2,7 @@
 const fs=require('node:fs'),path=require('node:path'),zlib=require('node:zlib'),assert=require('node:assert/strict');
 const root='ahrom-sanat/assets',shared=['css/tailwind.css','css/fonts.css','css/base.css','css/components.css','css/header-footer.css','js/navigation.js'];
 const contexts={home:['css/home.css'],journal:['css/archive-blog.css','css/article-cards.css','js/blog-filter.js'],article:['css/single-blog.css','css/article-cards.css','css/article-prose.css'],project:['css/single-project.css','js/single-project.js'],contact:['css/contact.css','js/contact-page.js'],service:['css/single-service.css','css/article-prose.css']};
-const report={fontBytes:fs.statSync(path.join(root,'fonts/anjoman/AnjomanMaxVF.woff2')).size,contexts:{}};
+const report={fontBytes:fs.statSync(path.join(root,'fonts/vazirmatn/Vazirmatn-Variable.woff2')).size,contexts:{}};
 // Numerical checks complement axe's "incomplete" results over SVG/photo backgrounds.
 const tokens=fs.readFileSync(path.join(root,'tailwind/tokens.css'),'utf8');
 const color=name=>tokens.match(new RegExp(`--color-${name}:\\s*#([0-9a-f]{6});`,'i'))[1].match(/../g).map(v=>parseInt(v,16));

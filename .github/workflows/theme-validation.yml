@@ -143,8 +143,8 @@ jobs:
           grep -q '/assets/css/tailwind.css' "$RUNNER_TEMP/theme-page.html"
           grep -q '/assets/css/base.css' "$RUNNER_TEMP/theme-page.html"
           grep -q '<title>' "$RUNNER_TEMP/theme-page.html"
-          curl --fail --silent http://127.0.0.1:8080/wp-content/themes/ahrom-sanat/assets/fonts/anjoman/AnjomanMaxVF.woff2 -o "$RUNNER_TEMP/served-font.woff2"
-          cmp ahrom-sanat/assets/fonts/anjoman/AnjomanMaxVF.woff2 "$RUNNER_TEMP/served-font.woff2"
+          curl --fail --silent http://127.0.0.1:8080/wp-content/themes/ahrom-sanat/assets/fonts/vazirmatn/Vazirmatn-Variable.woff2 -o "$RUNNER_TEMP/served-font.woff2"
+          cmp ahrom-sanat/assets/fonts/vazirmatn/Vazirmatn-Variable.woff2 "$RUNNER_TEMP/served-font.woff2"
           if grep -Ei 'Fatal error|Parse error|Uncaught' "$RUNNER_TEMP/theme-page.html" "$RUNNER_TEMP/wp-server.log"; then exit 1; fi
           echo 'WordPress installation, theme activation and front-page rendering passed.'
           mkdir -p test-results
@@ -172,6 +172,7 @@ jobs:
           cp "$RUNNER_TEMP/wp-test/"journal*-ci.html test-results/
           cp "$RUNNER_TEMP/wp-test/"article*-ci.html test-results/
           node tests/header-browser.cjs
+          node tests/fonts-browser.cjs
           node tests/footer-browser.cjs
           node tests/components-browser.cjs
           node tests/home-browser.cjs
