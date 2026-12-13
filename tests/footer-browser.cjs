@@ -18,6 +18,7 @@ const fs = require('node:fs');
     await expect(footer).toHaveCSS('background-color', 'rgb(255, 255, 255)');
     await expect(footer.locator('.footer-value').first()).toHaveCSS('direction', 'ltr');
     await expect(footer.locator('a[href="tel:02166140927"]')).toBeVisible();
+    await expect(footer.locator('a[href="tel:+989123044518"]')).toBeVisible();
     await expect(footer.locator('a[href="mailto:info@ahromsanat.ir"]')).toBeVisible();
     const cols = await footer.locator('.footer-grid > *').evaluateAll(nodes => nodes.map(el => el.getBoundingClientRect().width));
     assert.ok(cols[0] > cols[1] && Math.abs(cols[1] - cols[2]) < 2, 'Desktop 1.3/1/1 proportions drifted.');
