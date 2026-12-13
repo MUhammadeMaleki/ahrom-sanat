@@ -20,8 +20,9 @@ const pdf = Buffer.from('%PDF-1.4\n% Synthetic CI-only attachment\n%%EOF\n');
     assert(cookie?.httpOnly && cookie.sameSite === 'Lax');
     for (const width of [1440,1024,768,390,320]) {
       await page.setViewportSize({width,height:1000});
+      await page.evaluate(async () => { await document.fonts.ready; await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))); });
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `Horizontal overflow at ${width}`);
-      const first = await page.locator('#inquiry-full_name').boundingBox(), company = await page.locator('#inquiry-company').boundingBox();
+      const [first, company] = await page.locator('#inquiry-full_name, #inquiry-company').evaluateAll(elements => elements.map(el => el.getBoundingClientRect().toJSON()));
       assert(width <= 700 ? company.y > first.y : Math.abs(first.y-company.y) < 2, `Form grid at ${width}`);
       assert((await page.locator('[type=submit]').boundingBox()).height >= 44);
       if ([1440,390].includes(width)) await page.screenshot({path:`test-results/contact-inquiry-${width}.png`,fullPage:true});

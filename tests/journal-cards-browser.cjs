@@ -6,14 +6,22 @@ const fs = require('node:fs');
   const browser = await chromium.launch({ executablePath: process.env.HEADER_BROWSER_EXECUTABLE || undefined });
   const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
   const errors = []; page.on('pageerror', e => errors.push(e.message));
-  const imagesReady = async () => page.locator('.tpc-image').evaluateAll(els => Promise.all(els.map(async el => { el.loading = 'eager'; await el.decode(); })));
+  // Responsive srcset can change while a previous decode is still pending.
+  // Retry readiness, but persistently broken media must still fail the test.
+  const imagesReady = async () => expect.poll(() => page.locator('.tpc-image').evaluateAll(els => Promise.all(els.map(async el => {
+    el.loading = 'eager'; const source = el.currentSrc;
+    try { await el.decode(); return el.complete && el.naturalWidth > 0 && el.currentSrc === source; }
+    catch { return false; }
+  })).then(ready => ready.every(Boolean))), {timeout:10000,message:'All responsive card images must decode successfully'}).toBe(true);
   for (const filtered of [false, true]) {
     await page.goto(`http://127.0.0.1:8080/journal-cards${filtered ? '-filtered' : ''}-ci.html`); await page.evaluate(() => document.fonts.ready); await imagesReady();
     await expect(page.locator('.tech-post-card')).toHaveCount(7); await expect(page.locator('.tech-post-card h2')).toHaveCount(7); await expect(page.locator('.tpc-footer')).toHaveCount(7);
     await expect(page.locator('.tpc-image').first()).toHaveAttribute('srcset', /\d+w/); await expect(page.locator('.tpc-read-badge').first()).toHaveText('۶ دقیقه');
     const card = page.locator('.tech-post-card').first(); await expect(card).toHaveCSS('clip-path', /polygon/);
     for (const width of [1440, 1025, 1024, 768, 701, 700, 390, 320]) {
-      await page.setViewportSize({ width, height: 1000 }); await imagesReady();
+      await page.setViewportSize({ width, height: 1000 });
+      await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+      await imagesReady();
       const spans = await page.locator('.tech-post-card').evaluateAll(els => els.map(el => getComputedStyle(el).gridColumnStart));
       const expected = width <= 1024 ? Array(7).fill('span 1') : filtered ? Array(7).fill('span 4') : [7, 5, 4, 4, 4, 5, 7].map(n => `span ${n}`);
       assert.deepEqual(spans, expected, `Grid spans ${width}, filtered=${filtered}`);
