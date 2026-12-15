@@ -55,8 +55,9 @@ function ahrom_sanat_seed_import_image( $relative_path, $title, $alt, $slug ) {
 
 /** Seed Service 1 (Laser Cutting) once on live/staging hosts after ACF and CPTs load. */
 function ahrom_sanat_maybe_seed_laser_service() {
-	$version = '1';
-	if ( $version === get_option( 'ahrom_sanat_laser_service_seed_version' ) ) {
+	$version = '2';
+	$current = (string) get_option( 'ahrom_sanat_laser_service_seed_version', '' );
+	if ( $version === $current ) {
 		return;
 	}
 	if ( ( defined( 'WP_CLI' ) && WP_CLI ) || wp_doing_ajax() || wp_doing_cron() || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) ) {
@@ -73,6 +74,89 @@ function ahrom_sanat_maybe_seed_laser_service() {
 		return;
 	}
 	set_transient( 'ahrom_sanat_laser_seed_lock', '1', 60 );
+
+	$img_ind_industrial = ahrom_sanat_seed_import_image(
+		'/assets/images/services/ind-industrial-parts.jpg',
+		'برش لیزر قطعات صنعتی و ماشین‌سازی',
+		'فلنج‌ها، پلیت‌ها و قطعات فلزی برش‌خورده با لیزر برای صنایع و ماشین‌سازی',
+		'ind-industrial-parts'
+	);
+	$img_ind_road = ahrom_sanat_seed_import_image(
+		'/assets/images/services/ind-road-construction.jpg',
+		'برش لیزر قطعات ماشین‌آلات راهسازی و سنگین',
+		'پلیت‌های ضخیم و اتصالات فولادی ماشین‌آلات راهسازی برش‌خورده با لیزر',
+		'ind-road-construction'
+	);
+	$img_ind_agri = ahrom_sanat_seed_import_image(
+		'/assets/images/services/ind-agriculture.jpg',
+		'برش لیزر و خم‌کاری قطعات ادوات کشاورزی',
+		'شاسی و قطعات فولادی ادوات و ماشین‌آلات کشاورزی تولیدشده در اهرم صنعت',
+		'ind-agriculture'
+	);
+	$img_ind_furniture = ahrom_sanat_seed_import_image(
+		'/assets/images/services/ind-furniture-metal.jpg',
+		'برش لیزر قطعات صنعت مبلمان و فلزات ظریف',
+		'فریم‌های فلزی مبلمان و پنل‌های ظریف برش‌خورده با لیزر در اهرم صنعت',
+		'ind-furniture-metal'
+	);
+
+	$industries_fields = array(
+		'field_ahrom_service_industries_eyebrow'      => '۰۱ — صنایع مشتری و حوزه‌های کاربرد',
+		'field_ahrom_service_industries_title'        => 'کدام صنایع از خدمات برش لیزر اهرم صنعت استفاده می‌کنند؟',
+		'field_ahrom_service_industries_title_accent' => 'برش لیزر',
+		'field_ahrom_service_industries_intro'        => 'برش دقیق فلزات از ضخامت ۰.۰۵ تا ۲۰ میلی‌متر همراه با خم برک ۳ متری، جوش و مونتاژ کامل برای حوزه‌های تخصصی صنعت.',
+		'field_ahrom_service_industries_badge'        => 'تک‌قطعه تا تیراژ بالا • مطابق نقشه و نمونه',
+		'field_ahrom_service_industries'              => array(
+			array(
+				'code'        => 'IND-01',
+				'title'       => 'قطعات صنعتی و ماشین‌سازی',
+				'description' => 'برش فلنج، پلیت، شاسی و بدنه خطوط تولید دقیقاً طبق تلرانس نقشه.',
+				'tags'        => 'فلنج و پلیت، شاسی صنعتی',
+				'image'       => $img_ind_industrial,
+			),
+			array(
+				'code'        => 'IND-02',
+				'title'       => 'ماشین‌آلات راهسازی و سنگین',
+				'description' => 'برش ورق‌های ضخیم تا ۲۰ میل، براکت‌ها و اتصالات سنگین همراه با جوش.',
+				'tags'        => 'ورق تا ۲۰ میل، اتصالات سنگین',
+				'image'       => $img_ind_road,
+			),
+			array(
+				'code'        => 'IND-03',
+				'title'       => 'ادوات و ماشین‌آلات کشاورزی',
+				'description' => 'ساخت شاسی، کاور و قطعات یدکی ادوات کشاورزی مطابق نقشه یا نمونه.',
+				'tags'        => 'شاسی ادوات، تولید از نمونه',
+				'image'       => $img_ind_agri,
+			),
+			array(
+				'code'        => 'IND-04',
+				'title'       => 'صنعت مبلمان و قطعات ظریف',
+				'description' => 'برش تمیز ورق‌های ظریف از ۰.۰۵ میل برای پایه‌ها، یراق و پنل‌های دکوراتیو.',
+				'tags'        => 'از ۰.۰۵ میل، پایه و دکوراتیو',
+				'image'       => $img_ind_furniture,
+			),
+		),
+		'field_ahrom_service_industries_cta_title'    => 'صنعت یا قطعهٔ خاص دیگری مدنظر دارید؟',
+		'field_ahrom_service_industries_cta_text'     => 'تابلو برق، سازه‌های فلزی و هر نوع سفارش اختصاصی دیگر را مطابق نقشه یا نمونه از صفر تا صد اجرا می‌کنیم.',
+		'field_ahrom_service_industries_cta_label'    => 'استعلام و ارسال نقشه',
+		'field_ahrom_service_machinery_eyebrow'       => '۰۲ — تجهیزات و ماشین‌آلات خط برش و فرم‌دهی',
+		'field_ahrom_service_matrix_eyebrow'          => '۰۳ — ظرفیت متریال‌ها، روند فعالیت و صنایع مشتری',
+		'field_ahrom_service_facility_eyebrow'        => '۰۴ — تصاویر خط برش لیزر و تجهیزات کارگاه',
+		'field_ahrom_service_faq_eyebrow'             => '۰۶ — سوالات متداول فنی',
+	);
+
+	// Incremental v1 -> v2 upgrade: only add the new photo-based industries section without overwriting edits.
+	if ( '1' === $current ) {
+		$existing_svc = get_page_by_path( 'laser-cutting', OBJECT, 'service' );
+		if ( $existing_svc && 'service' === $existing_svc->post_type ) {
+			foreach ( $industries_fields as $key => $value ) {
+				update_field( $key, $value, $existing_svc->ID );
+			}
+			update_option( 'ahrom_sanat_laser_service_seed_version', $version, false );
+		}
+		delete_transient( 'ahrom_sanat_laser_seed_lock' );
+		return;
+	}
 
 	$img_hero    = ahrom_sanat_seed_import_image(
 		'/assets/images/services/laser-hero-action.jpg',
@@ -263,6 +347,7 @@ function ahrom_sanat_maybe_seed_laser_service() {
 		'field_ahrom_service_cta_button_label'       => 'ثبت درخواست و ارسال نقشه',
 	);
 
+	$fields = array_merge( $fields, $industries_fields );
 	foreach ( $fields as $key => $value ) {
 		update_field( $key, $value, $service_id );
 	}

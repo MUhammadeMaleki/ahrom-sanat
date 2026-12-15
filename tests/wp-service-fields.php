@@ -12,7 +12,7 @@ function ahrom_service_assert( $condition, $message ) {
 $schema = json_decode( file_get_contents( get_template_directory() . '/acf-json/group_ahrom_service.json' ), true );
 $names  = array_column( $schema['fields'], 'name' );
 ahrom_service_assert( array( 'service_content_ready', 'service_eyebrow', 'service_intro', 'service_sections', 'service_related_projects', 'service_cta' ) === array_slice( $names, 0, 6 ), 'Service base model order changed.' );
-foreach ( array( 'service_title_accent', 'service_highlights', 'service_machinery', 'service_matrix_rows', 'service_pillars', 'service_facility_gallery', 'service_faqs', 'service_cta_title' ) as $phase2 ) {
+foreach ( array( 'service_title_accent', 'service_highlights', 'service_industries', 'service_machinery', 'service_matrix_rows', 'service_pillars', 'service_facility_gallery', 'service_faqs', 'service_cta_title' ) as $phase2 ) {
 	ahrom_service_assert( in_array( $phase2, $names, true ), 'Missing Phase 2 service field: ' . $phase2 );
 }
 ahrom_service_assert( 'service' === $schema['location'][0][0]['value'] && ! empty( $schema['show_in_rest'] ), 'Wrong service location/REST.' );

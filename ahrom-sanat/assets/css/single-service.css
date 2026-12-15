@@ -16,7 +16,7 @@
 .service-hero h1 span { color: var(--accent); }
 .service-intro { max-width: 580px; font-size: 16px; color: var(--ink-soft); line-height: 1.9; white-space: pre-line; margin-bottom: 30px; overflow-wrap: anywhere; }
 .service-hero-actions { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
-.service-hero-media { position: relative; padding: 16px; border: 1px dashed var(--accent); }
+.service-hero-media { position: relative; padding: 16px; }
 .service-wire-echo { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; color: var(--accent); opacity: .45; }
 .service-hero-media .as-media-frame__visual { aspect-ratio: 6 / 5; }
 .service-hero-media:hover .as-media-frame__visual img { transform: scale(1.04); }
@@ -45,7 +45,30 @@
 .service-section > * { min-width: 0; }
 .service-section.is-reversed .service-section-media { order: -1; }
 .service-section h2 { font-size: 24px; font-weight: 900; margin-bottom: 18px; }
-.single-service-page :is(.service-section,.service-pending,.service-machinery,.service-matrix,.service-facility,.service-faq-cta) { overflow-wrap: anywhere; }
+.single-service-page :is(.service-section,.service-pending,.service-industries,.service-machinery,.service-matrix,.service-facility,.service-faq-cta) { overflow-wrap: anywhere; }
+
+/* Target Industries Photo Showcase */
+.service-industries { padding-block: 24px 52px; }
+.service-industries-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 28px; }
+.service-industries-head-copy { max-width: 720px; min-width: 0; }
+.service-industries-badge { margin: 0; font-size: 12.5px; font-weight: 800; color: var(--accent-dark); background: var(--surface); border: 1px solid var(--line-strong); padding: 8px 16px; clip-path: var(--clip-button-outline); }
+.service-industries-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 20px; }
+.service-ind-card { position: relative; min-width: 0; aspect-ratio: 4 / 5; overflow: hidden; background: var(--color-night); clip-path: polygon(24px 0,100% 0,100% calc(100% - 24px),calc(100% - 24px) 100%,0 100%,0 24px); display: flex; flex-direction: column; justify-content: flex-end; box-shadow: 0 16px 34px rgba(14,23,29,.12); }
+.service-ind-card.is-no-photo { aspect-ratio: auto; min-height: 240px; }
+.service-ind-card__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 550ms ease; }
+.service-ind-card:hover .service-ind-card__img { transform: scale(1.05); }
+.service-ind-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg,rgba(10,20,25,.08) 0%,rgba(10,20,25,.38) 46%,rgba(10,20,25,.95) 100%); pointer-events: none; }
+.service-ind-card__code { position: absolute; top: 14px; inset-inline-start: 14px; z-index: 3; background: var(--accent-dark); color: var(--accent-ink); font-size: 11px; font-weight: 800; padding: 4px 11px; clip-path: var(--clip-label); }
+.service-ind-card__body { position: relative; z-index: 3; padding: 20px 18px 22px; border-bottom: 3px solid var(--accent); }
+.service-ind-card__body h3 { font-size: 17.5px; font-weight: 900; color: #ffffff; line-height: 1.35; margin: 0 0 8px; }
+.service-ind-card__body p { font-size: 13px; color: #e2e8f0; line-height: 1.75; margin: 0 0 12px; }
+.service-ind-card__tags { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; }
+.service-ind-card__tags li { font-size: 11px; font-weight: 800; color: #5eead4; background: rgba(10,20,25,.72); border: 1px solid rgba(94,234,212,.36); padding: 2px 8px; }
+.service-ind-strip { margin-top: 22px; background: var(--color-night); color: #f8fafc; padding: 20px 26px; border-inline-start: 4px solid var(--accent); clip-path: polygon(18px 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%,0 18px); display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+.service-ind-strip__text { min-width: 0; flex: 1 1 280px; }
+.service-ind-strip__text strong { display: block; font-size: 15.5px; font-weight: 900; color: #ffffff; margin-bottom: 4px; }
+.service-ind-strip__text p { margin: 0; font-size: 13.5px; color: #cbd5e1; line-height: 1.75; }
+.service-ind-strip .as-button:focus-visible { box-shadow: inset 0 0 0 3px #ffffff; }
 
 /* Section Intros & Machinery Chapters */
 .service-band-intro { max-width: 780px; margin-bottom: 36px; }
@@ -145,16 +168,17 @@
 @media (max-width: 1024px) {
   .service-hero-grid, .service-section.has-media, .service-machine-chapter, .service-pillars-grid, .service-facility-grid, .service-faq-cta-grid { grid-template-columns: minmax(0,1fr); gap: 32px; }
   .service-section.is-reversed .service-section-media, .service-machine-chapter.is-reversed .service-machine-media, .service-machine-chapter.is-reversed .service-machine-copy { order: initial; }
-  .service-highlights { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .service-highlights, .service-industries-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
 @media (max-width: 700px) {
   .service-container { padding-inline: var(--spacing-gutter-mobile); }
-  .service-highlights { grid-template-columns: minmax(0,1fr); }
-  .service-native-body, .service-section, .service-table-card, .service-cta-panel { padding: 22px 18px; }
+  .service-highlights, .service-industries-grid { grid-template-columns: minmax(0,1fr); }
+  .service-ind-card { aspect-ratio: 4 / 3.4; }
+  .service-native-body, .service-section, .service-table-card, .service-cta-panel, .service-ind-strip { padding: 22px 18px; }
   .service-projects-grid { grid-template-columns: minmax(0,1fr); }
   .service-fac-main { min-height: 260px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .service-hero-media .as-media-frame__visual img, .service-machine-visual img { transition: none; }
-  .service-hero-media:hover .as-media-frame__visual img, .service-machine-media:hover .service-machine-visual img { transform: none; }
+  .service-hero-media .as-media-frame__visual img, .service-machine-visual img, .service-ind-card__img { transition: none; }
+  .service-hero-media:hover .as-media-frame__visual img, .service-machine-media:hover .service-machine-visual img, .service-ind-card:hover .service-ind-card__img { transform: none; }
 }

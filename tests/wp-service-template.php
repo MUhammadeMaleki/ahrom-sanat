@@ -20,7 +20,7 @@ try {
 	service_template_assert( false !== strpos( $html, 'service-pending' ) && false !== strpos( $html, 'NATIVE-SERVICE-CONTENT' ) && 'خلاصه بومی آزمون' === ahrom_sanat_service_data( $id )['intro'] && false === strpos( $html, 'service-hero-media' ), 'Unapproved content became approved/hidden or empty image appeared.' );
 	$wrong = $make( 'post' ); service_template_assert( array() === ahrom_sanat_service_data( $wrong ), 'Service presentation leaked to another type.' );
 	$empty = $make( 'service' ); $html = service_template_export( $empty, 'empty' );
-	foreach ( array( 'service-native-body', 'class="service-section', 'class="service-projects"', 'class="service-highlights"', 'class="service-machinery"', 'class="service-matrix"', 'class="service-facility"', 'class="service-faq-cta"' ) as $absent ) {
+	foreach ( array( 'service-native-body', 'class="service-section', 'class="service-projects"', 'class="service-highlights"', 'class="service-industries"', 'class="service-machinery"', 'class="service-matrix"', 'class="service-facility"', 'class="service-faq-cta"' ) as $absent ) {
 		service_template_assert( false === strpos( $html, $absent ), 'Empty service produced wrapper: ' . $absent );
 	}
 	service_template_assert( false !== strpos( $html, 'اطلاعات در حال تکمیل' ), 'Empty service missing pending notice.' );
@@ -41,7 +41,20 @@ try {
 			array( 'value' => 'خم برک ۳ متری', 'label' => 'فرم‌دهی ورق فلزی' ),
 			array( 'value' => 'ساخت صفر تا صد', 'label' => 'برش، خم، جوش و مونتاژ' ),
 		) );
-		$set( 'machinery_eyebrow', '۰۱ — ماشین‌آلات خط برش' );
+		$set( 'industries_eyebrow', '۰۱ — صنایع مشتری' );
+		$set( 'industries_title', 'کدام صنایع از برش لیزر استفاده می‌کنند؟' );
+		$set( 'industries_title_accent', 'برش لیزر' );
+		$set( 'industries_badge', 'تک‌قطعه تا تیراژ بالا' );
+		$set( 'industries', array(
+			array( 'code' => 'IND-01', 'title' => 'قطعات صنعتی', 'description' => 'برش فلنج و شاسی.', 'tags' => 'فلنج، شاسی', 'image' => $image ),
+			array( 'code' => 'IND-02', 'title' => 'راهسازی', 'description' => 'ورق تا ۲۰ میل.', 'tags' => 'راهسازی، براکت', 'image' => $image ),
+			array( 'code' => 'IND-03', 'title' => 'کشاورزی', 'description' => 'ادوات کشاورزی.', 'tags' => 'کشاورزی', 'image' => $image ),
+			array( 'code' => 'IND-04', 'title' => 'صنعت مبل', 'description' => 'قطعات ظریف از ۰.۰۵ میل.', 'tags' => 'مبل، ظریف', 'image' => $image ),
+		) );
+		$set( 'industries_cta_title', 'سفارش خاص دارید؟' );
+		$set( 'industries_cta_text', 'مطابق نقشه یا نمونه اجرا می‌کنیم.' );
+		$set( 'industries_cta_label', 'استعلام فنی' );
+		$set( 'machinery_eyebrow', '۰۲ — ماشین‌آلات خط برش' );
 		$set( 'machinery_title', 'تجهیزات برش لیزر و خم برک' );
 		$set( 'machinery', array(
 			array( 'code' => 'UNIT-01 // LASER', 'title' => '۲ دستگاه برش لیزر فایبر', 'description' => 'سرعت و دقت بالا در تحویل قطعات.', 'bullets' => "برش از ۰.۰۵ تا ۲۰ میل\nدقت طبق نقشه و نمونه", 'image' => $image, 'spec_1_label' => 'تعداد', 'spec_1_value' => '۲ دستگاه', 'spec_2_label' => 'ضخامت', 'spec_2_value' => '۰.۰۵ تا ۲۰ میل', 'spec_3_label' => 'دقت', 'spec_3_value' => 'طبق نقشه' ),
@@ -81,10 +94,10 @@ try {
 		$set( 'sections', $rows );
 
 		$data = ahrom_sanat_service_data( $id );
-		service_template_assert( $data['ready'] && 4 === count( $data['highlights'] ) && 2 === count( $data['machinery'] ) && 2 === count( $data['matrix_rows'] ) && 3 === count( $data['pillars'] ) && 1 === count( $data['facility_gallery'] ) && 2 === count( $data['faqs'] ) && 3 === count( $data['sections'] ) && array( $projects[2], $projects[0], $projects[1] ) === $data['projects'], 'Service Phase 2 data parsing or guards failed.' );
+		service_template_assert( $data['ready'] && 4 === count( $data['highlights'] ) && 4 === count( $data['industries'] ) && 2 === count( $data['machinery'] ) && 2 === count( $data['matrix_rows'] ) && 3 === count( $data['pillars'] ) && 1 === count( $data['facility_gallery'] ) && 2 === count( $data['faqs'] ) && 3 === count( $data['sections'] ) && array( $projects[2], $projects[0], $projects[1] ) === $data['projects'], 'Service Phase 2 data parsing or guards failed.' );
 
 		$html = service_template_export( $id, 'rich' );
-		service_template_assert( false === strpos( $html, 'class="service-pending"' ) && 4 === substr_count( $html, 'class="service-tool-chip"' ) && 2 === preg_match_all( '/<article class="service-machine-chapter(?: |")/', $html ) && 3 === substr_count( $html, 'class="service-pillar-box"' ) && 2 === substr_count( $html, 'class="service-faq-item"' ) && false !== strpos( $html, 'class="service-cta-panel"' ) && 3 === substr_count( $html, 'class="project-card"' ) && 3 === preg_match_all( '/<section class="service-section(?: |")/', $html ) && false !== strpos( $html, '<span>لیزر فلزات</span>' ) && false !== strpos( $html, 'srcset=' ), 'Ready Phase 2 service presentation failed.' );
+		service_template_assert( false === strpos( $html, 'class="service-pending"' ) && 4 === substr_count( $html, 'class="service-tool-chip"' ) && 4 === preg_match_all( '/<article class="service-ind-card(?: |")/', $html ) && false !== strpos( $html, 'class="service-ind-strip"' ) && 2 === preg_match_all( '/<article class="service-machine-chapter(?: |")/', $html ) && 3 === substr_count( $html, 'class="service-pillar-box"' ) && 2 === substr_count( $html, 'class="service-faq-item"' ) && false !== strpos( $html, 'class="service-cta-panel"' ) && 3 === substr_count( $html, 'class="project-card"' ) && 3 === preg_match_all( '/<section class="service-section(?: |")/', $html ) && false !== strpos( $html, '<span>لیزر فلزات</span>' ) && false !== strpos( $html, 'srcset=' ), 'Ready Phase 2 service presentation failed.' );
 
 		// Keep the service route as draft, so isolated menu/readiness tests remain unchanged.
 		wp_update_post( array( 'ID' => $id, 'post_status' => 'draft' ) ); $keep = array_merge( array( $id ), array_slice( $projects, 0, 3 ) ); file_put_contents( ABSPATH . 'service-template-route-ci.json', wp_json_encode( array( 'id' => $id ) ) );

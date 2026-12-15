@@ -69,6 +69,9 @@ function ahrom_sanat_service_data( $post_id = 0 ) {
 		'image'            => 0,
 		'hero_badge'       => array(),
 		'highlights'       => array(),
+		'industries_head'  => array(),
+		'industries'       => array(),
+		'industries_cta'   => array(),
 		'machinery_head'   => array(),
 		'machinery'        => array(),
 		'matrix_head'      => array(),
@@ -133,6 +136,53 @@ function ahrom_sanat_service_data( $post_id = 0 ) {
 		if ( '' !== $val && '' !== $lbl ) {
 			$data['highlights'][] = array( 'value' => $val, 'label' => $lbl );
 		}
+	}
+
+	// Target industries photo showcase.
+	$data['industries_head'] = array(
+		'eyebrow' => $text( get_field( 'service_industries_eyebrow', $post->ID ) ),
+		'title'   => $text( get_field( 'service_industries_title', $post->ID ) ),
+		'accent'  => $text( get_field( 'service_industries_title_accent', $post->ID ) ),
+		'intro'   => $text( get_field( 'service_industries_intro', $post->ID ) ),
+		'badge'   => $text( get_field( 'service_industries_badge', $post->ID ) ),
+	);
+	$industries = get_field( 'service_industries', $post->ID, false );
+	foreach ( is_array( $industries ) ? $industries : array() as $row ) {
+		if ( count( $data['industries'] ) >= 8 || ! is_array( $row ) ) {
+			continue;
+		}
+		$i_title = $text( ahrom_sanat_service_row_val( $row, 'title', 'field_ahrom_service_industry_title' ) );
+		$i_desc  = $text( ahrom_sanat_service_row_val( $row, 'description', 'field_ahrom_service_industry_description' ) );
+		$i_code  = $text( ahrom_sanat_service_row_val( $row, 'code', 'field_ahrom_service_industry_code' ) );
+		$i_img   = ahrom_sanat_project_image_id( ahrom_sanat_service_row_val( $row, 'image', 'field_ahrom_service_industry_image' ) );
+		$raw_t   = $text( ahrom_sanat_service_row_val( $row, 'tags', 'field_ahrom_service_industry_tags' ) );
+		$i_tags  = array();
+		if ( '' !== $raw_t ) {
+			foreach ( preg_split( '/[,،]+/u', $raw_t ) as $tag ) {
+				$tag = trim( $tag );
+				if ( '' !== $tag ) {
+					$i_tags[] = $tag;
+				}
+			}
+		}
+		if ( '' !== $i_title || $i_img ) {
+			$data['industries'][] = array(
+				'code'        => $i_code,
+				'title'       => $i_title,
+				'description' => $i_desc,
+				'tags'        => $i_tags,
+				'image'       => $i_img,
+			);
+		}
+	}
+	$ind_cta_title = $text( get_field( 'service_industries_cta_title', $post->ID ) );
+	$ind_cta_text  = $text( get_field( 'service_industries_cta_text', $post->ID ) );
+	if ( '' !== $ind_cta_title || '' !== $ind_cta_text ) {
+		$data['industries_cta'] = array(
+			'title' => $ind_cta_title,
+			'text'  => $ind_cta_text,
+			'label' => $text( get_field( 'service_industries_cta_label', $post->ID ) ),
+		);
 	}
 
 	// Machinery chapters.

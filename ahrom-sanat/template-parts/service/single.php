@@ -86,9 +86,54 @@ $highlight_icons = array(
 					<div class="service-native-body article-prose"><?php echo $content; // Native editor, password form, blocks and shortcodes preserved. ?><?php wp_link_pages(); ?></div>
 				<?php endif; ?>
 
+				<?php if ( $service['industries'] ) : ?>
+					<section class="service-industries" id="service-industries" aria-labelledby="service-industries-title">
+						<?php get_template_part( 'template-parts/global/slot-divider', null, array( 'code' => 'SEC-01 // TARGET INDUSTRIES' ) ); ?>
+						<div class="service-industries-head">
+							<div class="service-industries-head-copy">
+								<?php if ( '' !== $service['industries_head']['eyebrow'] ) : ?><p class="as-kicker"><?php echo esc_html( $service['industries_head']['eyebrow'] ); ?></p><?php endif; ?>
+								<h2 id="service-industries-title" class="as-section-title"><?php echo ahrom_sanat_service_title_html( '' !== $service['industries_head']['title'] ? $service['industries_head']['title'] : 'صنایع هدف و حوزه‌های کاربرد', $service['industries_head']['accent'] ); // Escaped inside helper. ?></h2>
+								<?php if ( '' !== $service['industries_head']['intro'] ) : ?><p class="as-section-description"><?php echo esc_html( $service['industries_head']['intro'] ); ?></p><?php endif; ?>
+							</div>
+							<?php if ( '' !== $service['industries_head']['badge'] ) : ?><p class="service-industries-badge"><?php echo esc_html( $service['industries_head']['badge'] ); ?></p><?php endif; ?>
+						</div>
+						<div class="service-industries-grid">
+							<?php foreach ( $service['industries'] as $ind ) : ?>
+								<article class="service-ind-card<?php echo $ind['image'] ? '' : ' is-no-photo'; ?>">
+									<?php if ( $ind['image'] ) : ?>
+										<?php echo wp_get_attachment_image( $ind['image'], 'ahrom-feature', false, array( 'class' => 'service-ind-card__img', 'loading' => 'lazy', 'decoding' => 'async', 'sizes' => '(max-width: 700px) calc(100vw - 40px), (max-width: 1024px) calc(50vw - 44px), 310px' ) ); ?>
+									<?php endif; ?>
+									<?php if ( '' !== $ind['code'] ) : ?><span class="service-ind-card__code" dir="ltr"><?php echo esc_html( $ind['code'] ); ?></span><?php endif; ?>
+									<div class="service-ind-card__body">
+										<?php if ( '' !== $ind['title'] ) : ?><h3><?php echo esc_html( $ind['title'] ); ?></h3><?php endif; ?>
+										<?php if ( '' !== $ind['description'] ) : ?><p><?php echo esc_html( $ind['description'] ); ?></p><?php endif; ?>
+										<?php if ( $ind['tags'] ) : ?>
+											<ul class="service-ind-card__tags">
+												<?php foreach ( $ind['tags'] as $tag ) : ?><li><?php echo esc_html( $tag ); ?></li><?php endforeach; ?>
+											</ul>
+										<?php endif; ?>
+									</div>
+								</article>
+							<?php endforeach; ?>
+						</div>
+						<?php if ( $service['industries_cta'] ) :
+							$ind_cta_url   = ! empty( $service['cta']['url'] ) ? $service['cta']['url'] : $service['contact_url'];
+							$ind_cta_label = '' !== $service['industries_cta']['label'] ? $service['industries_cta']['label'] : 'استعلام و ارسال نقشه';
+						?>
+							<div class="service-ind-strip">
+								<div class="service-ind-strip__text">
+									<?php if ( '' !== $service['industries_cta']['title'] ) : ?><strong><?php echo esc_html( $service['industries_cta']['title'] ); ?></strong><?php endif; ?>
+									<?php if ( '' !== $service['industries_cta']['text'] ) : ?><p><?php echo esc_html( $service['industries_cta']['text'] ); ?></p><?php endif; ?>
+								</div>
+								<?php if ( $ind_cta_url ) { get_template_part( 'template-parts/global/button', null, array( 'url' => $ind_cta_url, 'label' => $ind_cta_label, 'size' => 'compact', 'arrow' => true ) ); } ?>
+							</div>
+						<?php endif; ?>
+					</section>
+				<?php endif; ?>
+
 				<?php if ( $service['machinery'] ) : ?>
 					<section class="service-machinery" id="service-machinery" aria-labelledby="service-machinery-title">
-						<?php get_template_part( 'template-parts/global/slot-divider', null, array( 'code' => 'SEC-01 // MACHINERY & CAPACITY' ) ); ?>
+						<?php get_template_part( 'template-parts/global/slot-divider', null, array( 'code' => $service['industries'] ? 'SEC-02 // MACHINERY & CAPACITY' : 'SEC-01 // MACHINERY & CAPACITY' ) ); ?>
 						<div class="service-band-intro">
 							<?php if ( '' !== $service['machinery_head']['eyebrow'] ) : ?><p class="as-kicker"><?php echo esc_html( $service['machinery_head']['eyebrow'] ); ?></p><?php endif; ?>
 							<h2 id="service-machinery-title" class="as-section-title"><?php echo esc_html( '' !== $service['machinery_head']['title'] ? $service['machinery_head']['title'] : 'تجهیزات و ماشین‌آلات این خدمت' ); ?></h2>

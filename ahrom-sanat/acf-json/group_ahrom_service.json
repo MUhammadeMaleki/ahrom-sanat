@@ -484,6 +484,118 @@
             "name": "service_cta_button_label",
             "type": "text",
             "required": 0
+        },
+        {
+            "key": "field_ahrom_service_industries_eyebrow",
+            "label": "برچسب بخش صنایع هدف",
+            "name": "service_industries_eyebrow",
+            "type": "text",
+            "required": 0
+        },
+        {
+            "key": "field_ahrom_service_industries_title",
+            "label": "عنوان بخش صنایع هدف",
+            "name": "service_industries_title",
+            "type": "text",
+            "required": 0
+        },
+        {
+            "key": "field_ahrom_service_industries_title_accent",
+            "label": "عبارت رنگی عنوان صنایع هدف",
+            "name": "service_industries_title_accent",
+            "type": "text",
+            "required": 0
+        },
+        {
+            "key": "field_ahrom_service_industries_intro",
+            "label": "توضیح بخش صنایع هدف",
+            "name": "service_industries_intro",
+            "type": "textarea",
+            "required": 0,
+            "rows": 2,
+            "new_lines": ""
+        },
+        {
+            "key": "field_ahrom_service_industries_badge",
+            "label": "برچسب کناری هدر صنایع هدف",
+            "name": "service_industries_badge",
+            "type": "text",
+            "required": 0
+        },
+        {
+            "key": "field_ahrom_service_industries",
+            "label": "کارت‌های صنایع هدف (عکسمحور)",
+            "name": "service_industries",
+            "type": "repeater",
+            "required": 0,
+            "min": 0,
+            "max": 8,
+            "layout": "block",
+            "button_label": "افزودن صنعت",
+            "collapsed": "field_ahrom_service_industry_title",
+            "sub_fields": [
+                {
+                    "key": "field_ahrom_service_industry_code",
+                    "label": "کد صنعت",
+                    "name": "code",
+                    "type": "text",
+                    "required": 0
+                },
+                {
+                    "key": "field_ahrom_service_industry_title",
+                    "label": "نام صنعت / حوزه کاربرد",
+                    "name": "title",
+                    "type": "text",
+                    "required": 0
+                },
+                {
+                    "key": "field_ahrom_service_industry_description",
+                    "label": "توضیح کوتاه کاربرد",
+                    "name": "description",
+                    "type": "textarea",
+                    "required": 0,
+                    "rows": 2,
+                    "new_lines": ""
+                },
+                {
+                    "key": "field_ahrom_service_industry_tags",
+                    "label": "برچسب‌های نمونه قطعه (با ویرگول جدا کنید)",
+                    "name": "tags",
+                    "type": "text",
+                    "required": 0
+                },
+                {
+                    "key": "field_ahrom_service_industry_image",
+                    "label": "تصویر صنعت",
+                    "name": "image",
+                    "type": "image",
+                    "required": 0,
+                    "return_format": "id",
+                    "preview_size": "medium",
+                    "library": "all"
+                }
+            ]
+        },
+        {
+            "key": "field_ahrom_service_industries_cta_title",
+            "label": "عنوان نوار سفارش‌های خاص صنایع",
+            "name": "service_industries_cta_title",
+            "type": "text",
+            "required": 0
+        },
+        {
+            "key": "field_ahrom_service_industries_cta_text",
+            "label": "توضیح نوار سفارش‌های خاص صنایع",
+            "name": "service_industries_cta_text",
+            "type": "text",
+            "required": 0
+        },
+        {
+            "key": "field_ahrom_service_industries_cta_label",
+            "label": "متن دکمه نوار سفارش‌های خاص صنایع",
+            "name": "service_industries_cta_label",
+            "type": "text",
+            "required": 0
         }
     ],
     "location": [
