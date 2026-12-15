@@ -1,6 +1,6 @@
 {
     "key": "group_ahrom_service",
-    "title": "اهرم صنعت — زیرساخت محتوای خدمت",
+    "title": "اهرم صنعت — محتوای تخصصی خدمت",
     "fields": [
         {
             "key": "field_ahrom_service_content_ready",
@@ -39,7 +39,7 @@
             "layout": "block",
             "button_label": "افزودن بخش",
             "collapsed": "field_ahrom_service_section_title",
-            "instructions": "ساختار پایه و قابل توسعه؛ عنوان، متن و تصویر واقعی هر بخش را پس از تأیید مجموعه وارد کنید.",
+            "instructions": "بخش‌های تکمیلی اختیاری؛ عنوان، متن و تصویر واقعی هر بخش را وارد کنید.",
             "sub_fields": [
                 {
                     "key": "field_ahrom_service_section_title",
@@ -102,6 +102,388 @@
             "required": 0,
             "return_format": "array",
             "instructions": "اختیاری؛ لینک واقعی تماس یا استعلام، بدون نشانی نمونه."
+        },
+        {
+            "key": "field_ahrom_service_title_accent",
+            "label": "عبارت رنگی درون تیتر اصلی",
+            "name": "service_title_accent",
+            "type": "text",
+            "required": 0,
+            "instructions": "بخشی از عنوان خدمت که با رنگ پترول برجسته شود (اختیاری)."
+        },
+        {
+            "key": "field_ahrom_service_hero_badge_title",
+            "label": "عنوان پلاک روی تصویر هیرو",
+            "name": "service_hero_badge_title",
+            "type": "text",
+            "required": 0
+        },
+        {
+            "key": "field_ahrom_service_hero_badge_meta",
+            "label": "مشخصه فنی پلاک روی تصویر هیرو",
+            "name": "service_hero_badge_meta",
+            "type": "text",
+            "required": 0
+        },
+        {
+            "key": "field_ahrom_service_highlights",
+            "label": "نوار شاخص‌های کلان خدمت",
+            "name": "service_highlights",
+            "type": "repeater",
+            "required": 0,
+            "min": 0,
+            "max": 4,
+            "layout": "table",
+            "button_label": "افزودن شاخص",
+            "instructions": "حداکثر ۴ شاخص کلیدی (ضخامت، تجهیزات، ظرفیت، دقت).",
+            "sub_fields": [
+                {
+                    "key": "field_ahrom_service_highlight_value",
+                    "label": "مقدار شاخص",
+                    "name": "value",
+                    "type": "text",
+                    "required": 0
+                },
+                {
+                    "key": "field_ahrom_service_highlight_label",
+                    "label": "توضیح شاخص",
+                    "name": "label",
+                    "type": "text",
+                    "required": 0
+                }
+            ]
+        },
+        {
+            "key": "field_ahrom_service_machinery_eyebrow",
+            "label": "برچسب بخش ماشین‌آلات",
+            "name": "service_machinery_eyebrow",
+            "type": "text",
+            "required": 0
+        },
+        {
+            "key": "field_ahrom_service_machinery_title",
+            "label": "عنوان بخش ماشین‌آلات",
+            "name": "service_machinery_title",
+            "type": "text",
+            "required": 0
+        },
+        {
+            "key": "field_ahrom_service_machinery_intro",
+            "label": "توضیح بخش ماشین‌آلات",
+            "name": "service_machinery_intro",
+            "type": "textarea",
+            "required": 0,
+            "rows": 2,
+            "new_lines": ""
+        },
+        {
+            "key": "field_ahrom_service_machinery",
+            "label": "فهرست ماشین‌آلات و تجهیزات",
+            "name": "service_machinery",
+            "type": "repeater",
+            "required": 0,
+            "min": 0,
+            "max": 0,
+            "layout": "block",
+            "button_label": "افزودن دستگاه",
+            "collapsed": "field_ahrom_service_machine_title",
+            "sub_fields": [
+                {
+                    "key": "field_ahrom_service_machine_code",
+                    "label": "کد واحد / دستگاه",
+                    "name": "code",
+                    "type": "text",
+                    "required": 0
+                },
+                {
+                    "key": "field_ahrom_service_machine_title",
+                    "label": "عنوان دستگاه",
+                    "name": "title",
+                    "type": "text",
+                    "required": 0
+                },
+                {
+                    "key": "field_ahrom_service_machine_description",
+                    "label": "معرفی دستگاه",
+                    "name": "description",
+                    "type": "textarea",
+                    "required": 0,
+                    "rows": 3,
+                    "new_lines": ""
+                },
+                {
+                    "key": "field_ahrom_service_machine_bullets",
+                    "label": "قابلیت‌های کلیدی (هر مورد در یک خط)",
+                    "name": "bullets",
+                    "type": "textarea",
+                    "required": 0,
+                    "rows": 3,
+                    "new_lines": ""
+                },
+                {
+                    "key": "field_ahrom_service_machine_image",
+                    "label": "تصویر دستگاه",
+                    "name": "image",
+                    "type": "image",
+                    "required": 0,
+                    "return_format": "id",
+                    "preview_size": "medium",
+                    "library": "all"
+                },
+                {
+                    "key": "field_ahrom_service_machine_spec_1_label",
+                    "label": "عنوان مشخصه ۱",
+                    "name": "spec_1_label",
+                    "type": "text",
+                    "required": 0
+                },
+                {
+                    "key": "field_ahrom_service_machine_spec_1_value",
+                    "label": "مقدار مشخصه ۱",
+                    "name": "spec_1_value",
+                    "type": "text",
+                    "required": 0
+                },
+                {
+                    "key": "field_ahrom_service_machine_spec_2_label",
+                    "label": "عنوان مشخصه ۲",
+                    "name": "spec_2_label",
+                    "type": "text",
+                    "required": 0
+                },
+                {
+                    "key": "field_ahrom_service_machine_spec_2_value",
+                    "label": "مقدار مشخصه ۲",
+                    "type": "text",
+                    "required": 0
+                },
+                {
+                    "key": "field_ahrom_service_machine_spec_3_label",
+                    "label": "عنوان مشخصه ۳",
+                    "name": "spec_3_label",
+                    "type": "text",
+                    "required": 0
+                },
+                {
+                    "key": "field_ahrom_service_machine_spec_3_value",
+                    "label": "مقدار مشخصه ۳",
+                    "name": "spec_3_value",
+                    "type": "text",
+                    "required": 0
+                }
+            ]
+        },
+        {
+            "key": "field_ahrom_service_matrix_eyebrow",
+            "label": "برچسب بخش جدول مشخصات",
+            "name": "service_matrix_eyebrow",
+            "type": "text",
+            "required": 0
+        },
+        {
+            "key": "field_ahrom_service_matrix_title",
+            "label": "عنوان بخش جدول مشخصات",
+            "name": "service_matrix_title",
+            "type": "text",
+            "required": 0
+        },
+        {
+            "key": "field_ahrom_service_matrix_rows",
+            "label": "جدول متریال، ظرفیت و دقت",
+            "name": "service_matrix_rows",
+            "type": "repeater",
+            "required": 0,
+            "min": 0,
+            "max": 0,
+            "layout": "table",
+            "button_label": "افزودن ردیف جدول",
+            "sub_fields": [
+                {
+                    "key": "field_ahrom_service_matrix_material",
+                    "label": "نوع متریال / فلز",
+                    "name": "material",
+                    "type": "text",
+                    "required": 0
+                },
+                {
+                    "key": "field_ahrom_service_matrix_industries",
+                    "label": "کاربرد و صنایع هدف",
+                    "name": "industries",
+                    "type": "text",
+                    "required": 0
+                },
+                {
+                    "key": "field_ahrom_service_matrix_thickness",
+                    "label": "بازه ضخامت / ظرفیت",
+                    "name": "thickness",
+                    "type": "text",
+                    "required": 0
+                },
+                {
+                    "key": "field_ahrom_service_matrix_precision",
+                    "label": "دقت و انطباق",
+                    "name": "precision",
+                    "type": "text",
+                    "required": 0
+                },
+                {
+                    "key": "field_ahrom_service_matrix_secondary",
+                    "label": "خدمات تکمیلی",
+                    "name": "secondary_ops",
+                    "type": "text",
+                    "required": 0
+                }
+            ]
+        },
+        {
+            "key": "field_ahrom_service_pillars",
+            "label": "ستون‌های مهندسی و روند اجرا",
+            "name": "service_pillars",
+            "type": "repeater",
+            "required": 0,
+            "min": 0,
+            "max": 3,
+            "layout": "block",
+            "button_label": "افزودن ستون",
+            "sub_fields": [
+                {
+                    "key": "field_ahrom_service_pillar_title",
+                    "label": "عنوان ستون",
+                    "name": "title",
+                    "type": "text",
+                    "required": 0
+                },
+                {
+                    "key": "field_ahrom_service_pillar_description",
+                    "label": "توضیح",
+                    "name": "description",
+                    "type": "textarea",
+                    "required": 0,
+                    "rows": 3,
+                    "new_lines": ""
+                },
+                {
+                    "key": "field_ahrom_service_pillar_tags",
+                    "label": "برچسب‌ها (با ویرگول جدا کنید)",
+                    "name": "tags",
+                    "type": "text",
+                    "required": 0
+                }
+            ]
+        },
+        {
+            "key": "field_ahrom_service_facility_eyebrow",
+            "label": "برچسب بخش تصاویر کارگاه",
+            "name": "service_facility_eyebrow",
+            "type": "text",
+            "required": 0
+        },
+        {
+            "key": "field_ahrom_service_facility_title",
+            "label": "عنوان بخش تصاویر کارگاه",
+            "name": "service_facility_title",
+            "type": "text",
+            "required": 0
+        },
+        {
+            "key": "field_ahrom_service_facility_gallery",
+            "label": "گالری تصاویر دستگاه و کارگاه (۳ تصویر)",
+            "name": "service_facility_gallery",
+            "type": "gallery",
+            "required": 0,
+            "return_format": "id",
+            "preview_size": "medium",
+            "insert": "append",
+            "library": "all",
+            "min": 0,
+            "max": 3
+        },
+        {
+            "key": "field_ahrom_service_facility_caption_title",
+            "label": "عنوان توضیح تصویر اصلی کارگاه",
+            "name": "service_facility_caption_title",
+            "type": "text",
+            "required": 0
+        },
+        {
+            "key": "field_ahrom_service_facility_caption_text",
+            "label": "متن توضیح تصویر اصلی کارگاه",
+            "name": "service_facility_caption_text",
+            "type": "text",
+            "required": 0
+        },
+        {
+            "key": "field_ahrom_service_faq_eyebrow",
+            "label": "برچسب سوالات متداول",
+            "name": "service_faq_eyebrow",
+            "type": "text",
+            "required": 0
+        },
+        {
+            "key": "field_ahrom_service_faq_title",
+            "label": "عنوان سوالات متداول",
+            "name": "service_faq_title",
+            "type": "text",
+            "required": 0
+        },
+        {
+            "key": "field_ahrom_service_faqs",
+            "label": "سوالات متداول فنی",
+            "name": "service_faqs",
+            "type": "repeater",
+            "required": 0,
+            "min": 0,
+            "max": 0,
+            "layout": "block",
+            "button_label": "افزودن سوال",
+            "sub_fields": [
+                {
+                    "key": "field_ahrom_service_faq_question",
+                    "label": "پرسش",
+                    "name": "question",
+                    "type": "text",
+                    "required": 0
+                },
+                {
+                    "key": "field_ahrom_service_faq_answer",
+                    "label": "پاسخ",
+                    "name": "answer",
+                    "type": "textarea",
+                    "required": 0,
+                    "rows": 3,
+                    "new_lines": ""
+                }
+            ]
+        },
+        {
+            "key": "field_ahrom_service_cta_eyebrow",
+            "label": "برچسب پنل درخواست فنی",
+            "name": "service_cta_eyebrow",
+            "type": "text",
+            "required": 0
+        },
+        {
+            "key": "field_ahrom_service_cta_title",
+            "label": "عنوان پنل درخواست فنی",
+            "name": "service_cta_title",
+            "type": "text",
+            "required": 0
+        },
+        {
+            "key": "field_ahrom_service_cta_text",
+            "label": "توضیح پنل درخواست فنی",
+            "name": "service_cta_text",
+            "type": "textarea",
+            "required": 0,
+            "rows": 3,
+            "new_lines": ""
+        },
+        {
+            "key": "field_ahrom_service_cta_button_label",
+            "label": "متن دکمه پنل درخواست فنی",
+            "name": "service_cta_button_label",
+            "type": "text",
+            "required": 0
         }
     ],
     "location": [
@@ -120,7 +502,7 @@
     "instruction_placement": "label",
     "hide_on_screen": [],
     "active": true,
-    "description": "مدل پایه فاز اول، بدون محتوای قطعی لیزر و ظرفیت‌های فنی؛ بخش‌های تکرارشونده به ACF Pro نیاز دارند.",
+    "description": "مدل کامل صفحه خدمت اهرم صنعت شامل هیرو، شاخص‌ها، ماشین‌آلات، جدول متریال، ستون‌های مهندسی، گالری کارگاه، سوالات متداول و پنل درخواست فنی.",
     "show_in_rest": 1,
-    "modified": 1796486406
+    "modified": 1797365400
 }
