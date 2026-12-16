@@ -13,6 +13,9 @@ require_once __DIR__ . '/inc/content-types.php';
 require_once __DIR__ . '/inc/assets.php';
 require_once __DIR__ . '/inc/acf.php';
 require_once __DIR__ . '/inc/settings.php';
+if ( is_readable( __DIR__ . '/inc/site-maintenance.php' ) ) {
+	require_once __DIR__ . '/inc/site-maintenance.php';
+}
 require_once __DIR__ . '/inc/article.php';
 require_once __DIR__ . '/inc/service.php';
 require_once __DIR__ . '/inc/service-seed.php';
