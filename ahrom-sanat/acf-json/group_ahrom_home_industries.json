@@ -1,0 +1,19 @@
+{
+  "key": "group_ahrom_home_industries",
+  "title": "اهرم صنعت — صنایع هدف صفحه اصلی",
+  "fields": [{
+    "key": "field_ahrom_home_industries", "name": "home_industries", "label": "صنایع هدف", "type": "group", "layout": "block",
+    "sub_fields": [
+      {"key":"field_ahrom_home_industries_title","name":"title","label":"عنوان","type":"text"},
+      {"key":"field_ahrom_home_industries_intro","name":"intro","label":"معرفی کوتاه","type":"textarea","rows":3,"new_lines":""},
+      {"key":"field_ahrom_home_industries_items","name":"items","label":"صنایع","type":"repeater","layout":"block","min":0,"max":8,"button_label":"افزودن صنعت","sub_fields":[
+        {"key":"field_ahrom_home_industries_item_title","name":"title","label":"نام صنعت","type":"text"},
+        {"key":"field_ahrom_home_industries_item_description","name":"description","label":"کاربرد قطعات","type":"textarea","rows":2,"new_lines":""},
+        {"key":"field_ahrom_home_industries_item_processes","name":"processes","label":"فرآیندهای مرتبط","type":"text"},
+        {"key":"field_ahrom_home_industries_item_image","name":"image","label":"تصویر","type":"image","return_format":"id","preview_size":"medium","library":"all"}
+      ]}
+    ]
+  }],
+  "location":[[{"param":"page_type","operator":"==","value":"front_page"}]],
+  "menu_order":1,"position":"normal","style":"default","label_placement":"top","instruction_placement":"label","active":true,"description":"","show_in_rest":0
+}

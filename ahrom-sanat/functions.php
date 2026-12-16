@@ -23,6 +23,9 @@ if ( is_readable( __DIR__ . '/inc/service-machining-seed.php' ) ) {
 require_once __DIR__ . '/inc/navigation.php';
 require_once __DIR__ . '/inc/footer.php';
 require_once __DIR__ . '/inc/home.php';
+if ( is_readable( __DIR__ . '/inc/home-content-seed.php' ) ) {
+	require_once __DIR__ . '/inc/home-content-seed.php';
+}
 require_once __DIR__ . '/inc/project.php';
 require_once __DIR__ . '/inc/journal.php';
 require_once __DIR__ . '/inc/contact.php';

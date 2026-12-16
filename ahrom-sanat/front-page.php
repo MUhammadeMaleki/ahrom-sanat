@@ -13,6 +13,7 @@ if ( 'page' !== get_option( 'show_on_front' ) || post_password_required() ) {
 			get_template_part( 'template-parts/sections/home-hero', null, array( 'data' => $hero, 'fallback_title' => get_the_title() ) );
 			get_template_part( 'template-parts/sections/home-metrics', null, array( 'data' => ahrom_sanat_home_group( 'home_metrics', get_the_ID() ) ) );
 			get_template_part( 'template-parts/sections/home-about', null, array( 'data' => ahrom_sanat_home_group( 'home_about', get_the_ID() ) ) );
+			get_template_part( 'template-parts/sections/home-industries', null, array( 'data' => ahrom_sanat_home_group( 'home_industries', get_the_ID() ) ) );
 			get_template_part( 'template-parts/sections/home-departments', null, array( 'data' => ahrom_sanat_home_group( 'home_departments', get_the_ID() ) ) );
 			get_template_part( 'template-parts/sections/home-projects', null, array( 'data' => ahrom_sanat_home_group( 'home_projects', get_the_ID() ) ) );
 			get_template_part( 'template-parts/sections/home-workflow', null, array( 'data' => ahrom_sanat_home_group( 'home_workflow', get_the_ID() ) ) );
