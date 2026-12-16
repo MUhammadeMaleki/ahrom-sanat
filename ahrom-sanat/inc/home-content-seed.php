@@ -95,3 +95,39 @@ function ahrom_sanat_maybe_update_home_content() {
 	} finally { delete_option( $lock ); }
 }
 add_action( 'wp_loaded', 'ahrom_sanat_maybe_update_home_content', 24 );
+
+/** Apply the supplied workshop visual only to the three requested placements. */
+function ahrom_sanat_maybe_update_workshop_visual() {
+	$option = 'ahrom_sanat_workshop_visual_version';
+	if ( get_option( $option ) || ( defined( 'WP_CLI' ) && WP_CLI ) || wp_doing_ajax() || wp_doing_cron() || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) ) { return; }
+	if ( 'muhammademaleki.ir' !== strtolower( (string) wp_parse_url( home_url(), PHP_URL_HOST ) ) || ! function_exists( 'update_field' ) ) { return; }
+	$home = (int) get_option( 'page_on_front' );
+	$contact = get_page_by_path( 'contact', OBJECT, 'page' );
+	if ( ! $home || ! $contact || ! acf_get_field( 'field_ahrom_contact_hero' ) ) { return; }
+	$lock = $option . '_lock';
+	if ( ! add_option( $lock, time(), '', false ) ) {
+		if ( (int) get_option( $lock ) < time() - 300 ) { delete_option( $lock ); }
+		return;
+	}
+	try {
+		$image = ahrom_sanat_seed_import_image( '/assets/images/services/workshop-overview.webp', 'نمای مجموعه اهرم صنعت', 'نمای معرفی کارگاه با دستگاه‌های برش و ماشین‌کاری — تصویر ارائه‌شده', 'workshop-overview' );
+		if ( ! $image ) { return; }
+		$cta = get_field( 'home_cta', $home );
+		$about = get_field( 'home_about', $home );
+		$hero = get_field( 'contact_hero', $contact->ID );
+		if ( ! is_array( $cta ) || ! is_array( $about ) || ! is_array( $hero ) ) { return; }
+		add_option( 'ahrom_sanat_before_workshop_visual', array( 'cta' => $cta, 'about' => $about, 'contact_hero' => $hero ), '', false );
+		$cta['image'] = $image;
+		$about['image'] = $image;
+		$about['stat_2'] = array( 'value' => '۲۶ سال', 'label' => 'سابقه' );
+		$hero['image'] = $image;
+		update_field( 'field_ahrom_home_cta', $cta, $home );
+		update_field( 'field_ahrom_home_about', $about, $home );
+		update_field( 'field_ahrom_contact_hero', $hero, $contact->ID );
+		$saved_cta = get_field( 'home_cta', $home );
+		$saved_about = get_field( 'home_about', $home );
+		$saved_hero = get_field( 'contact_hero', $contact->ID );
+		if ( (int) ( $saved_cta['image'] ?? 0 ) === $image && (int) ( $saved_about['image'] ?? 0 ) === $image && (int) ( $saved_hero['image'] ?? 0 ) === $image && '۲۶ سال' === ( $saved_about['stat_2']['value'] ?? '' ) ) { update_option( $option, '1', false ); }
+	} finally { delete_option( $lock ); }
+}
+add_action( 'wp_loaded', 'ahrom_sanat_maybe_update_workshop_visual', 25 );
