@@ -15,8 +15,8 @@ if ( ! $rows ) { return; }
 		<ul class="home-industry-grid" role="list">
 			<?php foreach ( $rows as $row ) : ?>
 				<li class="home-industry-panel">
-					<?php if ( ! empty( $row['image'] ) ) : ?><div class="home-industry-photo"><?php echo wp_get_attachment_image( (int) $row['image'], 'medium_large', false, array( 'loading' => 'lazy', 'sizes' => '(max-width: 600px) 112px, 160px' ) ); ?></div><?php endif; ?>
-					<div class="home-industry-copy"><h3><?php echo esc_html( ahrom_sanat_component_text( $row['title'] ?? '' ) ); ?></h3><p><?php echo esc_html( ahrom_sanat_component_text( $row['description'] ?? '' ) ); ?></p><span><?php echo esc_html( ahrom_sanat_component_text( $row['processes'] ?? '' ) ); ?></span></div>
+					<?php if ( ! empty( $row['image'] ) ) : ?><div class="home-industry-photo"><?php echo wp_get_attachment_image( (int) $row['image'], 'medium_large', false, array( 'loading' => 'lazy', 'sizes' => '(max-width: 600px) 44vw, (max-width: 1024px) 29vw, 230px' ) ); ?></div><?php endif; ?>
+					<div class="home-industry-copy"><h3><?php echo esc_html( ahrom_sanat_component_text( $row['title'] ?? '' ) ); ?></h3></div>
 				</li>
 			<?php endforeach; ?>
 		</ul>
