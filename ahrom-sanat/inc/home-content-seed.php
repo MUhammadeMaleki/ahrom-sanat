@@ -150,3 +150,46 @@ function ahrom_sanat_maybe_update_contact_location_visual() {
 	if ( (int) ( $saved['map_image'] ?? 0 ) === (int) $image[0] ) { update_option( $option, '1', false ); }
 }
 add_action( 'wp_loaded', 'ahrom_sanat_maybe_update_contact_location_visual', 26 );
+
+/** Replace the five inset contact photos, keeping banner backgrounds/overlays intact. */
+function ahrom_sanat_maybe_update_contact_inset_photos() {
+	$option = 'ahrom_sanat_contact_inset_photos_version';
+	if ( get_option( $option ) || ( defined( 'WP_CLI' ) && WP_CLI ) || wp_doing_ajax() || wp_doing_cron() || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) ) { return; }
+	if ( 'muhammademaleki.ir' !== strtolower( (string) wp_parse_url( home_url(), PHP_URL_HOST ) ) || ! function_exists( 'update_field' ) ) { return; }
+	$contact = get_page_by_path( 'contact', OBJECT, 'page' );
+	if ( ! $contact ) { return; }
+	$lock = $option . '_lock';
+	if ( ! add_option( $lock, time(), '', false ) ) {
+		if ( (int) get_option( $lock ) < time() - 300 ) { delete_option( $lock ); }
+		return;
+	}
+	try {
+		$images = array();
+		foreach ( array( 'entrance' => 'درب فلزی با طرح اسلیمی', 'rotor' => 'تراشکاری قطعهٔ صنعتی', 'cnc' => 'ماشین‌کاری غلتک روی CNC', 'cad' => 'طراحی سه‌بعدی قطعه در اتوکد' ) as $name => $title ) {
+			$images[$name] = ahrom_sanat_seed_import_image( '/assets/images/services/contact-' . $name . '.webp', $title, $title, 'contact-supplied-' . $name );
+			if ( ! $images[$name] ) { return; }
+		}
+		$hero = get_field( 'contact_hero', $contact->ID );
+		$location = get_field( 'contact_location', $contact->ID );
+		$form = get_field( 'contact_form', $contact->ID );
+		if ( ! is_array( $hero ) || ! is_array( $location ) || ! is_array( $form ) ) { return; }
+		add_option( 'ahrom_sanat_before_contact_inset_photos', array( 'hero' => $hero, 'location' => $location, 'form' => $form ), '', false );
+		$hero['collage_1'] = array( 'image' => $images['entrance'], 'caption' => '' );
+		$hero['collage_2'] = array( 'image' => $images['rotor'], 'caption' => '' );
+		$location['workshop_1'] = array( 'image' => $images['cad'], 'caption' => '' );
+		$location['workshop_2'] = array( 'image' => $images['rotor'], 'caption' => '' );
+		$form['image'] = $images['cnc'];
+		foreach ( array( 'eyebrow', 'panel_eyebrow', 'panel_title', 'panel_description' ) as $key ) {
+			if ( false !== strpos( (string) ( $form[$key] ?? '' ), 'آرشیوی' ) ) { $form[$key] = ''; }
+		}
+		update_field( 'field_ahrom_contact_hero', $hero, $contact->ID );
+		update_field( 'field_ahrom_contact_location', $location, $contact->ID );
+		update_field( 'field_ahrom_contact_form', $form, $contact->ID );
+		$saved = get_field( 'contact_form', $contact->ID );
+		$saved_hero = get_field( 'contact_hero', $contact->ID );
+		$saved_location = get_field( 'contact_location', $contact->ID );
+		if ( (int) ( $saved['image'] ?? 0 ) !== $images['cnc'] || (int) ( $saved_hero['collage_1']['image'] ?? 0 ) !== $images['entrance'] || (int) ( $saved_hero['collage_2']['image'] ?? 0 ) !== $images['rotor'] || (int) ( $saved_location['workshop_1']['image'] ?? 0 ) !== $images['cad'] || (int) ( $saved_location['workshop_2']['image'] ?? 0 ) !== $images['rotor'] ) { return; }
+		update_option( $option, '1', false );
+	} finally { delete_option( $lock ); }
+}
+add_action( 'wp_loaded', 'ahrom_sanat_maybe_update_contact_inset_photos', 27 );
