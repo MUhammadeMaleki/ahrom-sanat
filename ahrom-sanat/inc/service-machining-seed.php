@@ -125,3 +125,46 @@ function ahrom_sanat_maybe_seed_machining_service() {
 	}
 }
 add_action( 'wp_loaded', 'ahrom_sanat_maybe_seed_machining_service', 21 );
+
+/** Replace only the four industry illustrations once; retain all editorial content. */
+function ahrom_sanat_maybe_update_machining_industry_photos() {
+	$version = 'ahrom_sanat_machining_industry_photos_version';
+	if ( get_option( $version ) || ( defined( 'WP_CLI' ) && WP_CLI ) || wp_doing_ajax() || wp_doing_cron() || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) ) { return; }
+	if ( 'muhammademaleki.ir' !== strtolower( (string) wp_parse_url( home_url(), PHP_URL_HOST ) ) || ! function_exists( 'update_field' ) || ! function_exists( 'acf_get_field_type' ) || ! acf_get_field_type( 'repeater' ) ) { return; }
+	$post = get_page_by_path( 'heavy-machining', OBJECT, 'service' );
+	if ( ! $post || ! get_post_meta( $post->ID, '_ahrom_machining_seed', true ) ) { return; }
+	$lock = $version . '_lock';
+	if ( ! add_option( $lock, time(), '', false ) ) {
+		if ( (int) get_option( $lock ) < time() - 300 ) { delete_option( $lock ); }
+		return;
+	}
+	try {
+		$assets = array(
+			'IND-01' => array( 'industrial', 'تجهیزات و قطعات صنعتی' ),
+			'IND-02' => array( 'construction', 'ماشین‌آلات راهسازی و بیل مکانیکی' ),
+			'IND-03' => array( 'agriculture', 'ماشین‌آلات برداشت محصولات کشاورزی' ),
+			'IND-04' => array( 'refinery', 'تأسیسات پالایشگاهی و پتروشیمی' ),
+		);
+		$rows = get_field( 'service_industries', $post->ID );
+		if ( ! is_array( $rows ) || 4 !== count( $rows ) || count( array_unique( array_column( $rows, 'code' ) ) ) !== 4 || array_diff( array_keys( $assets ), array_column( $rows, 'code' ) ) ) { return; }
+		$images = array();
+		foreach ( $assets as $code => $asset ) {
+			$slug = 'machining-industry-' . $asset[0];
+			$images[$code] = ahrom_sanat_seed_import_image( '/assets/images/services/' . $slug . '.webp', $asset[1], $asset[1] . ' — تصویر آرشیوی برای معرفی حوزهٔ کاربرد، نه نمونه‌کار کارگاه', $slug );
+			if ( ! $images[$code] ) { return; }
+		}
+		add_option( 'ahrom_sanat_machining_industry_photos_before', $rows, '', false );
+		foreach ( $rows as &$row ) { $row['image'] = $images[$row['code']]; }
+		unset( $row );
+		update_field( 'field_ahrom_service_industries', $rows, $post->ID );
+		$saved = get_field( 'service_industries', $post->ID );
+		if ( ! is_array( $saved ) || count( $saved ) !== count( $rows ) ) { return; }
+		foreach ( $saved as $row ) {
+			if ( ! isset( $images[$row['code']] ) || (int) $row['image'] !== (int) $images[$row['code']] ) { return; }
+		}
+		update_option( $version, '1', false );
+	} finally {
+		delete_option( $lock );
+	}
+}
+add_action( 'wp_loaded', 'ahrom_sanat_maybe_update_machining_industry_photos', 22 );

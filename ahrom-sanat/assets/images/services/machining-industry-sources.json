@@ -1,0 +1,11 @@
+{
+  "purpose": "Illustrative stock photographs for industry cards, not client facilities or completed projects.",
+  "license": "https://www.pexels.com/license/",
+  "retrieved": "2026-12-16",
+  "images": [
+    {"file": "machining-industry-industrial.webp", "photographer": "Mike van Schoonderwalt", "source": "https://www.pexels.com/photo/metal-constructions-and-technologies-5503874/"},
+    {"file": "machining-industry-construction.webp", "photographer": "Jeffry Surianto", "source": "https://www.pexels.com/photo/yellow-excavator-on-construction-site-in-countryside-36102634/"},
+    {"file": "machining-industry-agriculture.webp", "photographer": "Tom Fisk", "source": "https://www.pexels.com/photo/a-tractor-on-an-agricultural-field-10213233/"},
+    {"file": "machining-industry-refinery.webp", "photographer": "Tom Fisk", "source": "https://www.pexels.com/photo/illuminated-industrial-buildings-10396415/"}
+  ]
+}
