@@ -16,7 +16,12 @@ if ( ! $rows ) { return; }
 			<?php foreach ( $rows as $row ) : ?>
 				<li class="home-industry-panel">
 					<?php if ( ! empty( $row['image'] ) ) : ?><div class="home-industry-photo"><?php echo wp_get_attachment_image( (int) $row['image'], 'full', false, array( 'loading' => 'lazy', 'sizes' => '(max-width: 600px) calc(100vw - 40px), (max-width: 1024px) 46vw, 600px' ) ); ?></div><?php endif; ?>
-					<div class="home-industry-copy"><h3><?php echo esc_html( ahrom_sanat_component_text( $row['title'] ?? '' ) ); ?></h3></div>
+					<div class="home-industry-copy">
+						<h3><?php echo esc_html( ahrom_sanat_component_text( $row['title'] ?? '' ) ); ?></h3>
+						<p><?php echo esc_html( ahrom_sanat_component_text( $row['description'] ?? '' ) ); ?></p>
+						<?php $processes = array_filter( array_map( 'trim', explode( '•', ahrom_sanat_component_text( $row['processes'] ?? '' ) ) ) ); ?>
+						<?php if ( $processes ) : ?><ul class="home-industry-tags" role="list"><?php foreach ( $processes as $process ) : ?><li><?php echo esc_html( $process ); ?></li><?php endforeach; ?></ul><?php endif; ?>
+					</div>
 				</li>
 			<?php endforeach; ?>
 		</ul>
