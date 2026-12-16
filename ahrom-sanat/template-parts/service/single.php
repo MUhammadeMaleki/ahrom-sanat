@@ -189,7 +189,7 @@ $highlight_icons = array(
 											<tr>
 												<th scope="col">مواد اولیه / نوع قطعه</th>
 												<th scope="col">صنایع هدف</th>
-												<th scope="col">ظرفیت و بازه ضخامت</th>
+												<th scope="col">ظرفیت / ابعاد قابل اجرا</th>
 												<th scope="col">دقت و انطباق</th>
 												<th scope="col">خدمات تکمیلی</th>
 											</tr>
