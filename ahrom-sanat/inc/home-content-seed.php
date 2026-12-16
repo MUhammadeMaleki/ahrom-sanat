@@ -131,3 +131,22 @@ function ahrom_sanat_maybe_update_workshop_visual() {
 	} finally { delete_option( $lock ); }
 }
 add_action( 'wp_loaded', 'ahrom_sanat_maybe_update_workshop_visual', 25 );
+
+/** Additional requested placement; preserve address, routing and the existing overlay. */
+function ahrom_sanat_maybe_update_contact_location_visual() {
+	$option = 'ahrom_sanat_contact_location_workshop_version';
+	if ( get_option( $option ) || ( defined( 'WP_CLI' ) && WP_CLI ) || wp_doing_ajax() || wp_doing_cron() || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) ) { return; }
+	if ( 'muhammademaleki.ir' !== strtolower( (string) wp_parse_url( home_url(), PHP_URL_HOST ) ) || ! function_exists( 'update_field' ) ) { return; }
+	$contact = get_page_by_path( 'contact', OBJECT, 'page' );
+	if ( ! $contact ) { return; }
+	$location = get_field( 'contact_location', $contact->ID );
+	if ( ! is_array( $location ) ) { return; }
+	$image = get_posts( array( 'post_type' => 'attachment', 'post_status' => 'inherit', 'posts_per_page' => 1, 'meta_key' => '_ahrom_seed_asset', 'meta_value' => 'workshop-overview', 'fields' => 'ids' ) );
+	if ( empty( $image ) || ! wp_attachment_is_image( $image[0] ) ) { return; }
+	add_option( 'ahrom_sanat_contact_location_before_workshop', $location, '', false );
+	$location['map_image'] = (int) $image[0];
+	update_field( 'field_ahrom_contact_location', $location, $contact->ID );
+	$saved = get_field( 'contact_location', $contact->ID );
+	if ( (int) ( $saved['map_image'] ?? 0 ) === (int) $image[0] ) { update_option( $option, '1', false ); }
+}
+add_action( 'wp_loaded', 'ahrom_sanat_maybe_update_contact_location_visual', 26 );
