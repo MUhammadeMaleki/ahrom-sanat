@@ -21,18 +21,23 @@ function ahrom_sanat_canonicalize_stored_url( $value ) {
 function ahrom_sanat_site_setup( $request ) {
 	if ( 'POST' === $request->get_method() ) {
 		if ( true !== $request->get_param( 'apply' ) && true !== $request->get_param( 'rollback' ) ) { return new WP_Error( 'explicit_action_required', 'Specify apply or rollback.', array( 'status' => 400 ) ); }
+		require_once ABSPATH . 'wp-admin/includes/file.php';
+		require_once ABSPATH . 'wp-admin/includes/misc.php';
+		global $wp_rewrite;
 		if ( true === $request->get_param( 'rollback' ) ) {
 			$before = get_option( 'ahrom_sanat_permalink_setup_before' );
 			if ( ! is_array( $before ) ) { return new WP_Error( 'no_backup', 'No previous configuration.', array( 'status' => 409 ) ); }
-			update_option( 'permalink_structure', $before['structure'] );
+			$wp_rewrite->set_permalink_structure( $before['structure'] );
 			foreach ( get_option( 'ahrom_sanat_permalink_meta_before', array() ) as $meta ) { update_post_meta( $meta['id'], $meta['key'], $meta['value'] ); }
 			flush_rewrite_rules( true );
 		} else {
 			$icon = ahrom_sanat_seed_import_image( '/assets/images/site-icon.png', 'نشان اهرم صنعت', 'نشان اهرم صنعت', 'ahrom-site-icon-v1' );
 			if ( ! $icon ) { return new WP_Error( 'missing_icon', 'Site icon import failed.', array( 'status' => 500 ) ); }
 			add_option( 'ahrom_sanat_permalink_setup_before', array( 'structure' => get_option( 'permalink_structure' ), 'site_icon' => get_option( 'site_icon' ) ), '', false );
+			$htaccess = get_home_path() . '.htaccess';
+			if ( is_readable( $htaccess ) ) { add_option( 'ahrom_sanat_htaccess_before_pretty_links', file_get_contents( $htaccess ), '', false ); }
 			update_option( 'site_icon', $icon );
-			update_option( 'permalink_structure', '/%postname%/' );
+			$wp_rewrite->set_permalink_structure( '/%postname%/' );
 			flush_rewrite_rules( true );
 			$backup = get_option( 'ahrom_sanat_permalink_meta_before', array() );
 			$updates = array();
