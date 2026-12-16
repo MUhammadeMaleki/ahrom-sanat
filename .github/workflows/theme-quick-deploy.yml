@@ -1,0 +1,44 @@
+name: Build and deploy theme (light checks)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: theme-skeleton-upload
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Install build dependencies
+        run: npm ci
+      - name: Build CSS and check PHP syntax
+        run: |
+          npm run build
+          find ahrom-sanat -name '*.php' -print0 | xargs -0 -n1 php -l
+      - name: Package and verify file hashes
+        run: |
+          npm run release:package
+          npm run test:release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ahrom-sanat-release
+          path: dist/ahrom-sanat-1.0.0.*
+      - name: Upload only theme files over FTP
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_PORT: ${{ secrets.FTP_PORT }}
+          FTP_SERVER_DIR: ${{ secrets.FTP_SERVER_DIR }}
+        run: python scripts/deploy-ftp.py
