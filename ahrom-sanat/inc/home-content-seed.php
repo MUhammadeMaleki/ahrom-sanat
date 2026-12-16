@@ -193,3 +193,13 @@ function ahrom_sanat_maybe_update_contact_inset_photos() {
 	} finally { delete_option( $lock ); }
 }
 add_action( 'wp_loaded', 'ahrom_sanat_maybe_update_contact_inset_photos', 27 );
+
+/** Replace the placeholder footer introduction once; keep it editable in settings. */
+function ahrom_sanat_maybe_update_footer_intro() {
+	if ( get_option( 'ahrom_sanat_footer_intro_version' ) || ( defined( 'WP_CLI' ) && WP_CLI ) || wp_doing_ajax() || wp_doing_cron() || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) || 'muhammademaleki.ir' !== strtolower( (string) wp_parse_url( home_url(), PHP_URL_HOST ) ) ) { return; }
+	$fields = ahrom_sanat_setting_fields();
+	add_option( 'ahrom_sanat_footer_intro_before', get_option( 'options_site_footer_intro', '' ), '', false );
+	update_option( 'options_site_footer_intro', $fields['site_footer_intro']['default'] );
+	update_option( 'ahrom_sanat_footer_intro_version', '1', false );
+}
+add_action( 'wp_loaded', 'ahrom_sanat_maybe_update_footer_intro', 28 );

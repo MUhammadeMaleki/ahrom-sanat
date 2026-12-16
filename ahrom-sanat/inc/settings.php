@@ -12,7 +12,7 @@ function ahrom_sanat_setting_fields() {
 		'site_address' => array( 'label' => __( 'نشانی دفتر مرکزی', 'ahrom-sanat' ), 'type' => 'textarea', 'default' => 'تهران، بازار آهن شاد آباد، بلوار مدائن، میدان شهیدان انصاری و رامندی' ),
 		'site_hours' => array( 'label' => __( 'ساعات پاسخگویی', 'ahrom-sanat' ), 'type' => 'text', 'default' => '' ),
 		'site_copyright' => array( 'label' => __( 'کپی‌رایت', 'ahrom-sanat' ), 'type' => 'text', 'default' => 'تمامی حقوق برای اهرم صنعت محفوظ است.' ),
-		'site_footer_intro' => array( 'label' => __( 'معرفی کوتاه فوتر', 'ahrom-sanat' ), 'type' => 'textarea', 'default' => 'معرفی خدمات ساخت قطعات صنعتی و ارتباط مستقیم با واحد فنی و فروش.' ),
+		'site_footer_intro' => array( 'label' => __( 'معرفی کوتاه فوتر', 'ahrom-sanat' ), 'type' => 'textarea', 'default' => 'اهرم صنعت با ۲۶ سال سابقه، همراه شما در ساخت قطعات صنعتی است؛ از برش لیزر، خم ورق، جوش و مونتاژ تا سنگین‌تراشی، تراش و فرز CNC. طراحی و ساخت بر اساس نقشه یا نمونه، همراه با مهندسی معکوس قطعات.' ),
 	);
 }
 
