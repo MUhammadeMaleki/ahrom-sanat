@@ -10,7 +10,10 @@ const assert=require('node:assert/strict'),fs=require('node:fs');
   await expect(page.locator('.service-tool-chip')).toHaveCount(4);
   await expect(page.locator('.service-ind-card')).toHaveCount(4);
   await expect(page.locator('.service-ind-strip')).toHaveCount(1);
-  await expect(page.locator('.service-hero-media')).toHaveCSS('border-top-style','none');
+  // Tailwind Preflight sets border-style: solid even when no border is painted.
+  for (const side of ['top','right','bottom','left']) {
+    await expect(page.locator('.service-hero-media')).toHaveCSS(`border-${side}-width`,'0px');
+  }
   await expect(page.locator('.service-machine-chapter')).toHaveCount(2);
   await expect(page.locator('.service-tool-table tbody tr')).toHaveCount(2);
   await expect(page.locator('.service-pillar-box')).toHaveCount(3);
